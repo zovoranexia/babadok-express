@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ArrowUp, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { createT, type Locale } from "@babadok/shared";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
 import { FlameBand } from "@/components/flame-band";
 import { Logo } from "@/components/logo";
 import { EMAIL, FACEBOOK, INSTAGRAM, PHONES, whatsappLink } from "@/lib/contact";
@@ -111,9 +112,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p>
             © {new Date().getUTCFullYear()} Babadok Express. {t("landing.rights")}
           </p>
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-100 hover:text-white">Instagram</a>
-            <a href={FACEBOOK.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-100 hover:text-white">Facebook</a>
+          <p className="flex items-center gap-2.5">
+            <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" aria-label={`Instagram @${INSTAGRAM.handle}`} title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-[#feda75] hover:via-[#d62976] hover:to-[#4f5bd5]">
+              <InstagramIcon className="h-5 w-5" />
+            </a>
+            <a href={FACEBOOK.url} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${FACEBOOK.name}`} title="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-[#1877f2]">
+              <FacebookIcon className="h-[21px] w-[21px]" />
+            </a>
           </p>
           <a href="#" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-semibold text-white ring-1 ring-white/15 transition hover:bg-flame-500 hover:text-ink-950">
             <ArrowUp className="h-4 w-4" aria-hidden />

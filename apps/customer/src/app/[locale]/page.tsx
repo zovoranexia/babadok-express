@@ -4,8 +4,11 @@ import {
   ArrowRight,
   Armchair,
   BadgeDollarSign,
+  ArrowUpRight,
   Baby,
+  Banknote,
   BellRing,
+  Bus,
   Ban,
   CigaretteOff,
   ClipboardCheck,
@@ -34,6 +37,8 @@ import {
 import { createT, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
 import { notFound } from "next/navigation";
 import { CoachStage } from "@/components/coach-stage";
+import { Flag } from "@/components/flags";
+import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
 import { IntroLoader } from "@/components/intro-loader";
 import { Reveal } from "@/components/reveal";
 import { ScrollScene } from "@/components/scroll-scene";
@@ -552,21 +557,47 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="border" className="soft-backdrop scroll-mt-24 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHead center eyebrow={t("nav.immigration")} title={t("visa.title")} sub={t("visa.sub")} />
-          <ul className="mt-14 grid gap-5 md:grid-cols-3">
+
+          {/* two countries, one gate between them */}
+          <div className="mt-14 grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch lg:gap-0">
             {[
-              { icon: Landmark, title: t("visa.idTitle"), body: t("visa.idBody") },
-              { icon: Landmark, title: t("visa.tlTitle"), body: t("visa.tlBody") },
-              { icon: FileText, title: t("visa.docsTitle"), body: t("visa.docsBody") },
+              { flag: "id" as const, title: t("visa.idTitle"), body: t("visa.idBody"), fee: "≈ US$35" },
+              { flag: "tet" as const, title: t("visa.tlTitle"), body: t("visa.tlBody"), fee: "≈ US$30" },
             ].map((c, i) => (
-              <Reveal as="li" index={i} key={c.title} className="rounded-3xl bg-white p-7 shadow-card ring-1 ring-ink-900/5">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-flame-100 text-flame-700">
-                  <c.icon className="h-6 w-6" aria-hidden />
-                </span>
-                <h3 className="mt-5 font-display text-xl font-bold text-ink-950">{c.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{c.body}</p>
-              </Reveal>
+              <div key={c.flag} className="contents">
+                {i === 1 ? (
+                  <div aria-hidden className="flex flex-col items-center justify-center py-1 lg:flex-row lg:px-1 lg:py-0">
+                    <span className="h-8 w-px border-l-2 border-dashed border-brand-300 lg:h-px lg:w-10 lg:border-l-0 lg:border-t-2" />
+                    <span className="animate-pulse-soft flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lift ring-4 ring-white">
+                      <Landmark className="h-6 w-6" />
+                    </span>
+                    <span className="h-8 w-px border-l-2 border-dashed border-brand-300 lg:h-px lg:w-10 lg:border-l-0 lg:border-t-2" />
+                  </div>
+                ) : null}
+                <Reveal index={i} className="group relative flex flex-col overflow-hidden rounded-3xl bg-white p-8 shadow-card ring-1 ring-ink-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                  <div aria-hidden className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-brand-50 transition duration-500 group-hover:scale-125" />
+                  <Flag locale={c.flag} className="relative h-14 w-14 shadow-md" />
+                  <h3 className="relative mt-6 font-display text-2xl font-extrabold tracking-tight text-ink-950">{c.title}</h3>
+                  <p className="relative mt-3 flex-1 text-[15px] leading-relaxed text-ink-500">{c.body}</p>
+                  <span className="relative mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-flame-50 px-4 py-2 font-display text-lg font-extrabold text-flame-800 ring-1 ring-flame-200">
+                    <Banknote className="h-5 w-5" aria-hidden />
+                    {c.fee}
+                  </span>
+                </Reveal>
+              </div>
             ))}
-          </ul>
+          </div>
+
+          {/* documents */}
+          <Reveal className="mt-6 flex flex-col gap-5 rounded-3xl border-l-4 border-flame-500 bg-white p-7 shadow-card ring-1 ring-ink-900/5 sm:flex-row sm:items-center sm:gap-7 sm:p-8">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-flame-100 text-flame-700">
+              <FileText className="h-7 w-7" aria-hidden />
+            </span>
+            <div>
+              <h3 className="font-display text-xl font-bold text-ink-950">{t("visa.docsTitle")}</h3>
+              <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-ink-500">{t("visa.docsBody")}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -574,54 +605,96 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
         <Reveal className="night-backdrop relative isolate overflow-hidden rounded-[2rem] text-white shadow-lift">
           <div aria-hidden className="absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-flame-500/20 blur-3xl" />
-          <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="grid gap-12 p-8 sm:p-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <div>
               <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-300">
                 <span aria-hidden className="h-px w-8 bg-flame-400" />
                 {t("nav.contact")}
               </p>
               <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t("contact.title")}</h2>
-              <p className="mt-4 max-w-md text-lg text-brand-100/90">{t("contact.sub")}</p>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-brand-100/90">{t("contact.sub")}</p>
 
-              <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.phoneTitle")}</p>
-              <ul className="mt-3 flex flex-wrap gap-3">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "gold", size: "lg" }), "mt-8")}>
+                <MessageCircle className="h-5 w-5" aria-hidden />
+                {t("landing.whatsapp")}
+              </a>
+
+              <p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.phoneTitle")}</p>
+              <ul className="mt-3 grid max-w-md gap-2.5">
                 {PHONES.map((p) => (
                   <li key={p.wa}>
-                    <a href={whatsappLink(p.wa)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/20 transition hover:bg-flame-500 hover:text-ink-950">
-                      <MessageCircle className="h-4 w-4" aria-hidden />
-                      {p.display}
+                    <a href={whatsappLink(p.wa)} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3.5 rounded-2xl bg-white/8 px-4 py-3 ring-1 ring-white/15 transition hover:bg-white/14 hover:ring-flame-300/50">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 text-flame-300 transition group-hover:bg-flame-500 group-hover:text-ink-950">
+                        <MessageCircle className="h-4 w-4" aria-hidden />
+                      </span>
+                      <span className="flex-1 font-display text-[17px] font-bold tabular-nums">{p.display}</span>
+                      <ArrowUpRight className="h-4 w-4 text-brand-200 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden />
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href={`mailto:${EMAIL}`} className="group flex items-center gap-3.5 rounded-2xl bg-white/8 px-4 py-3 ring-1 ring-white/15 transition hover:bg-white/14 hover:ring-flame-300/50">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 text-flame-300 transition group-hover:bg-flame-500 group-hover:text-ink-950">
+                      <Mail className="h-4 w-4" aria-hidden />
+                    </span>
+                    <span className="flex-1 break-all text-[15px] font-semibold">{EMAIL}</span>
+                    <ArrowUpRight className="h-4 w-4 text-brand-200 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden />
+                  </a>
+                </li>
               </ul>
 
-              <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.emailTitle")}</p>
-              <a href={`mailto:${EMAIL}`} className="mt-2 inline-flex items-center gap-2 break-all text-lg font-semibold hover:text-flame-300">
-                <Mail className="h-5 w-5 shrink-0 text-flame-300" aria-hidden />
-                {EMAIL}
-              </a>
-
-              <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.socialTitle")}</p>
-              <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
-                <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="hover:text-flame-300">Instagram · @{INSTAGRAM.handle}</a>
-                <a href={FACEBOOK.url} target="_blank" rel="noopener noreferrer" className="hover:text-flame-300">Facebook · {FACEBOOK.name}</a>
-              </p>
+              <p className="mt-9 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.socialTitle")}</p>
+              <ul className="mt-3 flex flex-wrap gap-3">
+                <li>
+                  <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" aria-label={`Instagram @${INSTAGRAM.handle}`} className="group inline-flex items-center gap-3 rounded-full bg-white/10 py-1.5 pl-1.5 pr-5 text-sm font-bold ring-1 ring-white/20 transition hover:bg-white/16 hover:ring-flame-300/60">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#feda75] via-[#d62976] to-[#4f5bd5] text-white shadow-md transition group-hover:scale-105">
+                      <InstagramIcon className="h-[18px] w-[18px]" />
+                    </span>
+                    @{INSTAGRAM.handle}
+                  </a>
+                </li>
+                <li>
+                  <a href={FACEBOOK.url} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${FACEBOOK.name}`} className="group inline-flex items-center gap-3 rounded-full bg-white/10 py-1.5 pl-1.5 pr-5 text-sm font-bold ring-1 ring-white/20 transition hover:bg-white/16 hover:ring-flame-300/60">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-md transition group-hover:scale-105">
+                      <FacebookIcon className="h-[19px] w-[19px]" />
+                    </span>
+                    {FACEBOOK.name}
+                  </a>
+                </li>
+              </ul>
             </div>
 
-            <div className="space-y-4">
-              <div className="rounded-2xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
-                <p className="flex items-center gap-2 font-display text-lg font-bold">
-                  <MapPin className="h-5 w-5 text-flame-300" aria-hidden />
+            <div className="space-y-5">
+              {/* where to board, as a small timeline */}
+              <div className="rounded-3xl bg-white/8 p-7 ring-1 ring-white/15 backdrop-blur-sm">
+                <p className="font-display text-lg font-bold">{t("contact.pickupTitle")}</p>
+                <ol className="relative mt-6 space-y-7 pl-12">
+                  <span aria-hidden className="absolute bottom-4 left-[17px] top-4 w-px bg-gradient-to-b from-flame-400 to-white/40" />
+                  {[
+                    { name: t("contact.pickupDili"), time: "07:00", zone: "TLT", dot: "bg-flame-500 text-ink-950" },
+                    { name: t("contact.pickupKupang"), time: "07:00", zone: "WITA", dot: "bg-white text-brand-800" },
+                  ].map((st) => (
+                    <li key={st.name} className="relative">
+                      <span className={cn("absolute -left-12 top-0 flex h-9 w-9 items-center justify-center rounded-full shadow-md ring-4 ring-brand-900", st.dot)}>
+                        <Bus className="h-4 w-4" aria-hidden />
+                      </span>
+                      <p className="font-display text-2xl font-extrabold tabular-nums leading-none">
+                        {st.time} <span className="text-sm font-bold tracking-wider text-flame-300">{st.zone}</span>
+                      </p>
+                      <p className="mt-1.5 text-[15px] text-brand-100/90">{st.name}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="rounded-3xl bg-white/8 p-7 ring-1 ring-white/15 backdrop-blur-sm">
+                <p className="flex items-center gap-3 font-display text-lg font-bold">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame-500 text-ink-950">
+                    <MapPin className="h-4 w-4" aria-hidden />
+                  </span>
                   {t("contact.officeTitle")}
                 </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-brand-100/90">{t("contact.officeBody")}</p>
-              </div>
-              <div className="rounded-2xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
-                <p className="font-display text-lg font-bold">{t("contact.pickupTitle")}</p>
-                <ul className="mt-3 space-y-2 text-[15px]">
-                  <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-flame-400" />{t("contact.pickupDili")} <span className="ml-auto text-brand-200">07:00 TLT</span></li>
-                  <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-white" />{t("contact.pickupKupang")} <span className="ml-auto text-brand-200">07:00 WITA</span></li>
-                </ul>
+                <p className="mt-3 text-[15px] leading-relaxed text-brand-100/90">{t("contact.officeBody")}</p>
               </div>
             </div>
           </div>
