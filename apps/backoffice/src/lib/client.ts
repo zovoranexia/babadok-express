@@ -87,6 +87,16 @@ export function explain(e: unknown): string {
     case "NO_CHANGE": return "Nothing was changed.";
     case "TEMPLATE_ENDED": return "That departure has already ended.";
     case "UNKNOWN_TEMPLATE": return "That departure no longer exists. Refresh the page.";
+    case "CREW_EXISTS": return `${b.name ?? "That person"} is already on the list in this role.`;
+    case "CREW_HAS_TRIPS": return `${b.name} is still assigned to ${b.trips} upcoming trip${Number(b.trips) === 1 ? "" : "s"}. Reassign ${Number(b.trips) === 1 ? "it" : "them"} in Schedules & crew first.`;
+    case "BAD_NAME": return "Enter a name between 2 and 80 characters.";
+    case "BAD_PLATE": return "Enter a plate of 2–12 letters, numbers, spaces or dashes, for example BDK-04.";
+    case "PLATE_TAKEN": return `${b.plate ?? "That plate"} is already used by another bus.`;
+    case "GPS_TAKEN": return "That GPS device is already fitted to another bus.";
+    case "BUS_IN_USE": return `${b.plate} is still the default coach of ${b.defaults} departure${Number(b.defaults) === 1 ? "" : "s"} and on ${b.trips} upcoming trip${Number(b.trips) === 1 ? "" : "s"}. Move them to another coach first (Timetable, Schedules & crew).`;
+    case "UNKNOWN_LOGIN": return "That login does not exist or is not a conductor-app account.";
+    case "LOGIN_TAKEN": return "That login is already linked to someone else.";
+    case "UNKNOWN_CREW": return "That person no longer exists. Refresh the page.";
     case "TOO_MANY_ATTEMPTS": return "Too many attempts. Please wait a few minutes.";
     case "INVALID_CREDENTIALS": return "Email or password is incorrect.";
     case "API_UNREACHABLE": return "The server can't be reached right now.";

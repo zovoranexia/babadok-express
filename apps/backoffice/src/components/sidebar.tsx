@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Banknote, Bus, CalendarClock, CalendarDays, LayoutDashboard, LogOut, Mail, Map, ScrollText, ShieldCheck, Ticket } from "lucide-react";
+import { Activity, Banknote, Bus, CalendarClock, CalendarDays, LayoutDashboard, LogOut, Mail, Map, ScrollText, ShieldCheck, Ticket, UsersRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ const ITEMS = [
   { key: "dashboard", href: "/", label: "Dashboard", icon: LayoutDashboard },
   { key: "schedules", href: "/schedules", label: "Schedules & crew", icon: CalendarClock },
   { key: "timetable", href: "/timetable", label: "Timetable", icon: CalendarDays },
+  { key: "fleet", href: "/fleet", label: "Fleet & crew", icon: UsersRound },
   { key: "routes", href: "/routes", label: "Routes & fares", icon: Map },
   { key: "manifests", href: "/manifests", label: "Manifests", icon: ShieldCheck },
   { key: "pos", href: "/pos", label: "Loket (POS)", icon: Ticket },

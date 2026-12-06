@@ -9,6 +9,7 @@ import { BookingsService } from "../bookings/bookings.service";
 import { renderTicketPdf } from "../bookings/ticket-pdf";
 import { AdminService } from "./admin.service";
 import { AUTHORITIES, CONTENT_TYPE, toCsv, toPdf, toXlsx, type Authority, type ExportFormat } from "./manifest-export";
+import { FleetService } from "./fleet.service";
 import { NetworkService } from "./network.service";
 import { TimetableService } from "./timetable.service";
 
@@ -28,7 +29,11 @@ const changeDepartureSchema = z.object({ time: z.string().max(5).optional(), wee
 const endDepartureSchema = z.object({ lastDay: dayStr.optional() });
 const skipSchema = z.object({ date: dayStr, reason: z.string().trim().max(120).optional() });
 const unskipSchema = z.object({ date: dayStr });
-const reviewSchema =z.object({ status: z.enum(["VERIFIED", "REJECTED", "PENDING_REVIEW"]), note: z.string().max(500).optional() });
+const newCrewSchema = z.object({ name: z.string().max(120), role: z.enum(["DRIVER", "CONDUCTOR"]), licenceNo: z.string().max(60).nullable().optional() });
+const crewPatchSchema = z.object({ name: z.string().max(120).optional(), licenceNo: z.string().max(60).nullable().optional(), active: z.boolean().optional(), userId: z.string().uuid().nullable().optional() });
+const newBusSchema = z.object({ plate: z.string().max(30), gpsDeviceId: z.string().max(60).nullable().optional() });
+const busPatchSchema = z.object({ plate: z.string().max(30).optional(), gpsDeviceId: z.string().max(60).nullable().optional(), active: z.boolean().optional() });
+const reviewSchema = z.object({ status: z.enum(["VERIFIED", "REJECTED", "PENDING_REVIEW"]), note: z.string().max(500).optional() });
 const posSchema = z.object({
   tripId: z.string().min(5).max(80),
   from: z.string().length(3),
@@ -47,6 +52,7 @@ export class AdminController {
     private readonly admin: AdminService,
     private readonly network: NetworkService,
     private readonly timetables: TimetableService,
+    private readonly roster: FleetService,
     private readonly bookings: BookingsService,
     private readonly store: BookingStore,
     private readonly audit: AuditService,
@@ -67,6 +73,52 @@ export class AdminController {
   @Get("fleet")
   fleet() {
     return { buses: this.network.buses, crew: this.network.crew };
+  }
+
+  // ── fleet & crew roster ──
+  @Get("roster")
+  rosterView() {
+    return this.roster.view();
+  }
+
+  @Post("roster/crew")
+  @Roles(...OPS)
+  async addCrew(@Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = newCrewSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.roster.addCrew(p.data);
+    await this.audit.log(staff, "crew.create", "crew", undefined, { name: p.data.name, role: p.data.role }, ip);
+    return res;
+  }
+
+  @Post("roster/crew/:id")
+  @Roles(...OPS)
+  async updateCrew(@Param("id") id: string, @Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = crewPatchSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.roster.updateCrew(id, p.data);
+    await this.audit.log(staff, "crew.update", "crew", id, p.data, ip);
+    return res;
+  }
+
+  @Post("roster/buses")
+  @Roles(...OPS)
+  async addBus(@Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = newBusSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.roster.addBus(p.data);
+    await this.audit.log(staff, "bus.create", "bus", undefined, p.data, ip);
+    return res;
+  }
+
+  @Post("roster/buses/:id")
+  @Roles(...OPS)
+  async updateBus(@Param("id") id: string, @Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = busPatchSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.roster.updateBus(id, p.data);
+    await this.audit.log(staff, "bus.update", "bus", id, p.data, ip);
+    return res;
   }
 
   @Get("fleet/status")

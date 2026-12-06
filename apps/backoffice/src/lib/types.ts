@@ -79,6 +79,31 @@ export interface Timetable {
   buses: Array<{ id: string; plate: string }>;
 }
 
+export interface RosterBus {
+  id: string;
+  plate: string;
+  active: boolean;
+  gpsDeviceId: string | null;
+  capacity: number;
+  tripsAhead: number;
+  defaultFor: number;
+}
+export interface RosterCrew {
+  id: string;
+  name: string;
+  role: "DRIVER" | "CONDUCTOR";
+  licenceNo: string | null;
+  active: boolean;
+  tripsAhead: number;
+  userId: string | null;
+  loginEmail: string | null;
+}
+export interface Roster {
+  buses: RosterBus[];
+  crew: RosterCrew[];
+  logins: Array<{ id: string; email: string; name: string }>;
+}
+
 export interface BusStatus {
   bus: Bus;
   position: { lat: number; lng: number; speedKmh?: number; recordedAt: string } | null;

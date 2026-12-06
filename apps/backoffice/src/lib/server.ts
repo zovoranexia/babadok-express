@@ -31,11 +31,12 @@ export const ROLE_LABEL: Record<Staff["role"], string> = {
   CONDUCTOR: "Conductor",
 };
 
-export type NavKey = "dashboard" | "schedules" | "timetable" | "routes" | "manifests" | "pos" | "messages" | "workers" | "fx" | "audit";
+export type NavKey = "dashboard" | "schedules" | "timetable" | "fleet" | "routes" | "manifests" | "pos" | "messages" | "workers" | "fx" | "audit";
 export const CAN: Record<NavKey, Staff["role"][]> = {
   dashboard: ["SUPER_ADMIN", "OPERATOR_ADMIN", "MANIFEST_ADMIN", "AGENT"],
   schedules: ["SUPER_ADMIN", "OPERATOR_ADMIN", "MANIFEST_ADMIN", "AGENT"],
   timetable: ["SUPER_ADMIN", "OPERATOR_ADMIN", "MANIFEST_ADMIN", "AGENT"],
+  fleet: ["SUPER_ADMIN", "OPERATOR_ADMIN"],
   routes: ["SUPER_ADMIN", "OPERATOR_ADMIN", "MANIFEST_ADMIN", "AGENT"],
   manifests: ["SUPER_ADMIN", "OPERATOR_ADMIN", "MANIFEST_ADMIN"],
   pos: ["SUPER_ADMIN", "OPERATOR_ADMIN", "AGENT"],
