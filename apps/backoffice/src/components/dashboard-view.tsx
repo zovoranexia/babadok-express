@@ -128,7 +128,7 @@ export function DashboardView({ role }: { role: Role }) {
   );
 }
 
-const ACCENT = { blue: "bg-brand-600 text-white", gold: "bg-flame-500 text-ink-950", ink: "bg-ink-900 text-flame-400", green: "bg-emerald-600 text-white" } as const;
+const ACCENT = { blue: "bg-brand-600 text-white", gold: "bg-flame-500 text-ink-950", ink: "bg-brand-900 text-flame-400", green: "bg-emerald-600 text-white" } as const;
 function Kpi({ icon: Icon, label, value, sub, accent, children }: { icon: typeof Ticket; label: string; value: string; sub?: string; accent: keyof typeof ACCENT; children?: React.ReactNode }) {
   return (
     <Card className="h-full p-5 transition hover:ring-flame-500/60">

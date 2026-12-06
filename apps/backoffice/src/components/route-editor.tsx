@@ -94,7 +94,7 @@ export function RouteEditor({ role }: { role: Role }) {
             <dl className="mt-3 grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl bg-mist-100 p-3"><dt className="text-[11px] font-bold uppercase text-ink-500">Driving</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.run)}</dd></div>
               <div className="rounded-xl bg-flame-100 p-3"><dt className="text-[11px] font-bold uppercase text-flame-700">Border</dt><dd className="font-display text-2xl font-extrabold tabular-nums text-flame-700">{formatDuration(preview!.border)}</dd></div>
-              <div className="rounded-xl bg-ink-900 p-3 text-white"><dt className="text-[11px] font-bold uppercase text-flame-400">Door to door</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.total)}</dd></div>
+              <div className="rounded-xl bg-brand-800 p-3 text-white"><dt className="text-[11px] font-bold uppercase text-flame-400">Door to door</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.total)}</dd></div>
             </dl>
           </Card>
 

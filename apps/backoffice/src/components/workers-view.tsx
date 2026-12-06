@@ -112,7 +112,7 @@ export function WorkersView() {
           <h2 className="mb-3 mt-8 font-display text-2xl font-extrabold text-ink-950">Recent runs</h2>
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200"><tr><th className="px-4 py-3">Started (UTC)</th><th className="px-4 py-3">Job</th><th className="px-4 py-3">Outcome</th><th className="px-4 py-3">Result</th></tr></thead>
+              <thead className="bg-gradient-to-r from-brand-800 to-brand-900 text-xs uppercase tracking-wider text-brand-100"><tr><th className="px-4 py-3">Started (UTC)</th><th className="px-4 py-3">Job</th><th className="px-4 py-3">Outcome</th><th className="px-4 py-3">Result</th></tr></thead>
               <tbody className="divide-y divide-ink-100">
                 {data.runs.length === 0 ? <tr><td colSpan={4} className="px-4 py-8 text-center font-semibold text-ink-300">Nothing noteworthy yet. Idle message checks are not listed.</td></tr> : null}
                 {data.runs.map((r) => (

@@ -10,8 +10,8 @@ export const buttonVariants = cva(
         gold: "bg-flame-500 text-ink-950 hover:bg-flame-400",
         crimson: "bg-danger-600 text-white hover:bg-danger-700",
         green: "bg-emerald-600 text-white hover:bg-emerald-700",
-        dark: "bg-ink-900 text-white hover:bg-ink-700",
-        outline: "border-2 border-ink-900/20 bg-white text-ink-900 hover:border-ink-900",
+        dark: "bg-brand-700 text-white shadow-sm hover:bg-brand-600",
+        outline: "border-2 border-brand-700/20 bg-white text-brand-800 hover:border-brand-700 hover:bg-brand-50",
         ghost: "text-ink-700 hover:bg-ink-900/5",
       },
       size: { sm: "h-8 px-3", md: "h-10 px-4", lg: "h-12 px-6 text-base" },
@@ -24,7 +24,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, ...p }, ref) => <button ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...p} />);
 Button.displayName = "Button";
 
-export const inputCls = "h-10 w-full rounded-lg border border-ink-900/15 bg-white px-3 text-sm font-medium outline-none transition focus:border-flame-500 focus:ring-4 focus:ring-flame-400/30 disabled:bg-ink-100";
+export const inputCls = "h-10 w-full rounded-lg border border-ink-900/15 bg-white px-3 text-sm font-medium outline-none transition focus:border-brand-600 focus:ring-4 focus:ring-brand-500/20 disabled:bg-ink-100";
 
 export function Card({ className, children, ...p }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5", className)} {...p}>{children}</div>;
@@ -34,6 +34,7 @@ export function PageTitle({ title, sub, children }: { title: string; sub?: strin
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
+        <span aria-hidden className="mb-3 block h-1 w-10 rounded-full bg-gradient-to-r from-flame-500 to-flame-300" />
         <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink-950">{title}</h1>
         {sub ? <p className="mt-1 text-sm font-medium text-ink-500">{sub}</p> : null}
       </div>

@@ -82,7 +82,7 @@ export function ManifestVerifier({ tripId }: { tripId: string }) {
 
       <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Filter passengers">
         {([["ALL", `All ${s.total}`], ["PENDING_REVIEW", `Pending ${s.pending}`], ["VERIFIED", `Verified ${s.verified}`], ["REJECTED", `Rejected ${s.rejected}`]] as const).map(([k, label]) => (
-          <button key={k} role="tab" aria-selected={filter === k} onClick={() => setFilter(k)} className={cn("rounded-full px-4 py-1.5 text-sm font-bold transition", filter === k ? "bg-ink-900 text-white" : "bg-white text-ink-700 ring-1 ring-ink-900/10 hover:ring-ink-900/40")}>{label}</button>
+          <button key={k} role="tab" aria-selected={filter === k} onClick={() => setFilter(k)} className={cn("rounded-full px-4 py-1.5 text-sm font-bold transition", filter === k ? "bg-brand-700 text-white shadow-sm" : "bg-white text-ink-700 ring-1 ring-ink-900/10 hover:ring-ink-900/40")}>{label}</button>
         ))}
         {s.missingDocuments > 0 ? <Badge tone="amber" className="self-center">{s.missingDocuments} without a photo</Badge> : null}
       </div>
@@ -109,7 +109,7 @@ function PassengerRow({ p, active, onSelect }: { p: ManifestPassenger; active: b
   return (
     <li>
       <button type="button" onClick={onSelect} aria-current={active} className={cn("flex w-full items-center gap-3 px-4 py-3 text-left transition", active ? "bg-flame-100" : "hover:bg-mist-50")}>
-        <span className="grid h-9 w-11 shrink-0 place-items-center rounded-lg bg-ink-900 font-display text-lg font-extrabold text-flame-400">{p.seat}</span>
+        <span className="grid h-9 w-11 shrink-0 place-items-center rounded-lg bg-brand-800 font-display text-lg font-extrabold text-flame-300">{p.seat}</span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-bold">{p.fullName}</span>
           <span className="block text-xs font-medium text-ink-500">{p.nationality} · {p.reference} · {p.fromCode}→{p.toCode}{p.channel === "POS" ? " · loket" : ""}</span>
@@ -160,7 +160,7 @@ function Detail({ passengerId, onChanged, onNext }: { passengerId: string; onCha
 
   return (
     <Card className="overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-ink-950 px-5 py-4 text-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-brand-800 to-brand-900 px-5 py-4 text-white">
         <div><p className="font-display text-2xl font-extrabold">{d.fullName}</p><p className="text-xs font-medium text-mist-200/70">Seat {d.seat} · {d.booking.reference} · {d.booking.from}→{d.booking.to}</p></div>
         <Badge tone={st.tone}><st.icon className="h-3.5 w-3.5" aria-hidden />{st.label}</Badge>
       </div>

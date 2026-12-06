@@ -7,7 +7,7 @@ export function SignOutButton() {
   return (
     <button
       type="button"
-      className="rounded-lg bg-ink-900 px-5 py-2.5 font-bold text-white hover:bg-ink-700"
+      className="rounded-lg bg-brand-700 px-5 py-2.5 font-bold text-white hover:bg-brand-600"
       onClick={async () => {
         await fetch("/api/auth/logout", { method: "POST" });
         router.replace("/login");

@@ -122,7 +122,7 @@ export function FxView() {
 
           <Card className="overflow-x-auto lg:col-span-2">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200"><tr><th className="px-4 py-3">From (UTC)</th><th className="px-4 py-3 text-right">IDR per USD</th><th className="px-4 py-3">Source</th><th className="px-4 py-3">Set by</th></tr></thead>
+              <thead className="bg-gradient-to-r from-brand-800 to-brand-900 text-xs uppercase tracking-wider text-brand-100"><tr><th className="px-4 py-3">From (UTC)</th><th className="px-4 py-3 text-right">IDR per USD</th><th className="px-4 py-3">Source</th><th className="px-4 py-3">Set by</th></tr></thead>
               <tbody className="divide-y divide-ink-100">
                 {fx.history.map((h, i) => (
                   <tr key={h.id} className={i === 0 ? "bg-flame-100/40" : ""}>

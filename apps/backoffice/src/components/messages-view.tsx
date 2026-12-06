@@ -120,7 +120,7 @@ export function MessagesView() {
       {data ? (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[920px] text-left text-sm">
-            <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200">
+            <thead className="bg-gradient-to-r from-brand-800 to-brand-900 text-xs uppercase tracking-wider text-brand-100">
               <tr><th className="px-4 py-3">Queued (UTC)</th><th className="px-4 py-3">Booking</th><th className="px-4 py-3">Message</th><th className="px-4 py-3">To</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">What happened</th><th className="px-4 py-3" /></tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
