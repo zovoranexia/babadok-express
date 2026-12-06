@@ -21,7 +21,7 @@ export const pt: Dictionary = {
   hero: {
     title1: "De Díli a Kupang,",
     title2: "com segurança e conforto.",
-    sub: "Um autocarro, um bilhete, dois países. Partida por volta das 07:00 do Timor Plaza, em Díli, ou do Terminal Bimoku, em Kupang, com almoço incluído.",
+    sub: "Um autocarro, um bilhete, dois países. Partida por volta das {time} do Timor Plaza, em Díli, ou do Terminal Bimoku, em Kupang, com almoço incluído.",
   },
   search: {
     oneWay: "Ida",
@@ -219,7 +219,7 @@ export const pt: Dictionary = {
     f4Body: "Ajuda em inglês, tétum, português e indonésio, por WhatsApp e no nosso escritório em Díli.",
     stat1V: "33",
     stat1L: "lugares por autocarro",
-    stat2V: "≈ 07:00",
+    stat2V: "≈ {time}",
     stat2L: "partida de ambas as cidades",
     stat3V: "12–15 h",
     stat3L: "incluindo a passagem da fronteira",
@@ -232,7 +232,7 @@ export const pt: Dictionary = {
     routeTitle: "A rota, paragem a paragem",
     routeSub: "Díli, Atambua, Kefamenanu, Soe e Kupang, com a passagem da fronteira em Mota'ain.",
     s1Title: "Apresentação",
-    s1Body: "Esteja no Timor Plaza (Díli) ou no Terminal Bimoku (Kupang) 30 minutos antes, com o bilhete. O autocarro parte por volta das 07:00.",
+    s1Body: "Esteja no Timor Plaza (Díli) ou no Terminal Bimoku (Kupang) 30 minutos antes, com o bilhete. O autocarro parte por volta das {time}.",
     s2Title: "Na estrada",
     s2Body: "Atambua, Kefamenanu e Soe, com paragem para almoço e tempo para trocar dinheiro. Leve dinheiro vivo: não há ATM nas paragens.",
     s3Title: "Fronteira de Mota'ain",
@@ -327,7 +327,7 @@ export const pt: Dictionary = {
   faq: {
     title: "Bom saber",
     q1: "Quando e onde parte o autocarro?",
-    a1: "Por volta das 07:00, do Timor Plaza em Díli e do Terminal Bimoku em Kupang. Chegue 30 minutos antes.",
+    a1: "Por volta das {time}, do Timor Plaza em Díli e do Terminal Bimoku em Kupang. Chegue 30 minutos antes.",
     q2: "Quanto tempo demora a viagem?",
     a2: "Cerca de 12–15 horas, consoante os atrasos na passagem da fronteira.",
     q3: "A refeição está incluída?",

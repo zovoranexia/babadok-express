@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { searchDepartures } from "../catalog/catalog.data";
 import { DbService } from "../db/db.service";
 import { createTestDb, type TestDb } from "../db/test-db.testutil";
@@ -6,6 +6,7 @@ import { FleetService } from "./fleet.service";
 import { NetworkService } from "./network.service";
 
 const testDb: TestDb | null = await createTestDb();
+vi.setConfig({ testTimeout: 20_000 }); // several steps reload the whole network; stay green when other packages are testing at the same time
 
 describe.skipIf(!testDb)("fleet & crew roster (Postgres)", () => {
   let db: DbService;

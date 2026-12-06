@@ -26,7 +26,7 @@ export const tet: Dictionary = {
   hero: {
     title1: "Dili ba Kupang,",
     title2: "seguru no konfortável.",
-    sub: "Otobus ida, bilete ida, nasaun rua. Sai oras 07:00 resin husi Timor Plaza iha Dili ka Terminal Bimoku iha Kupang, han meiu-loron inklui ona.",
+    sub: "Otobus ida, bilete ida, nasaun rua. Sai oras {time} resin husi Timor Plaza iha Dili ka Terminal Bimoku iha Kupang, han meiu-loron inklui ona.",
   },
   search: {
     oneWay: "Dalan Ida",
@@ -224,7 +224,7 @@ export const tet: Dictionary = {
     f4Body: "Ajuda iha Inglés, Tetun, Portugés no Indonézia, liu husi WhatsApp no iha ami-nia eskritóriu iha Dili.",
     stat1V: "33",
     stat1L: "kadeira ba otobus ida",
-    stat2V: "≈ 07:00",
+    stat2V: "≈ {time}",
     stat2L: "sai husi sidade rua",
     stat3V: "12–15 oras",
     stat3L: "inklui liu fronteira",
@@ -237,7 +237,7 @@ export const tet: Dictionary = {
     routeTitle: "Dalan, hapara ba hapara",
     routeSub: "Dili, Atambua, Kefamenanu, Soe no Kupang, ho liu fronteira iha Mota'ain.",
     s1Title: "Tama lista",
-    s1Body: "To'o iha Timor Plaza (Dili) ka Terminal Bimoku (Kupang) minutu 30 molok, ho bilete. Otobus sai oras 07:00 resin.",
+    s1Body: "To'o iha Timor Plaza (Dili) ka Terminal Bimoku (Kupang) minutu 30 molok, ho bilete. Otobus sai oras {time} resin.",
     s2Title: "Iha dalan",
     s2Body: "Atambua, Kefamenanu no Soe, ho hapara atu han meiu-loron no troka osan. Lori osan kontante: la iha ATM iha fatin hapara.",
     s3Title: "Fronteira Mota'ain",
@@ -332,7 +332,7 @@ export const tet: Dictionary = {
   faq: {
     title: "Di'ak atu hatene",
     q1: "Bainhira no iha ne'ebé otobus sai?",
-    a1: "Oras 07:00 resin husi Timor Plaza iha Dili no husi Terminal Bimoku iha Kupang. Favór to'o minutu 30 molok.",
+    a1: "Oras {time} resin husi Timor Plaza iha Dili no husi Terminal Bimoku iha Kupang. Favór to'o minutu 30 molok.",
     q2: "Viajen naruk hira?",
     a2: "Oras 12–15 resin, depende ba atrazu iha fronteira.",
     q3: "Han inklui ka lae?",

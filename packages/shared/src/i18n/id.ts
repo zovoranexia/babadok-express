@@ -21,7 +21,7 @@ export const id: Dictionary = {
   hero: {
     title1: "Dili ke Kupang,",
     title2: "aman dan nyaman.",
-    sub: "Satu bus, satu tiket, dua negara. Berangkat sekitar pukul 07.00 dari Timor Plaza di Dili atau Terminal Bimoku di Kupang, sudah termasuk makan siang.",
+    sub: "Satu bus, satu tiket, dua negara. Berangkat sekitar pukul {time} dari Timor Plaza di Dili atau Terminal Bimoku di Kupang, sudah termasuk makan siang.",
   },
   search: {
     oneWay: "Sekali Jalan",
@@ -219,7 +219,7 @@ export const id: Dictionary = {
     f4Body: "Bantuan dalam bahasa Inggris, Tetun, Portugis, dan Indonesia, lewat WhatsApp dan di kantor kami di Dili.",
     stat1V: "33",
     stat1L: "kursi per bus",
-    stat2V: "± 07.00",
+    stat2V: "± {time}",
     stat2L: "berangkat dari kedua kota",
     stat3V: "12–15 jam",
     stat3L: "termasuk melewati perbatasan",
@@ -232,7 +232,7 @@ export const id: Dictionary = {
     routeTitle: "Rute, dari pemberhentian ke pemberhentian",
     routeSub: "Dili, Atambua, Kefamenanu, Soe, dan Kupang, dengan lintas batas di Mota'ain.",
     s1Title: "Lapor diri",
-    s1Body: "Tiba di Timor Plaza (Dili) atau Terminal Bimoku (Kupang) 30 menit lebih awal dengan tiket Anda. Bus berangkat sekitar pukul 07.00.",
+    s1Body: "Tiba di Timor Plaza (Dili) atau Terminal Bimoku (Kupang) 30 menit lebih awal dengan tiket Anda. Bus berangkat sekitar pukul {time}.",
     s2Title: "Di perjalanan",
     s2Body: "Atambua, Kefamenanu, dan Soe, dengan istirahat makan siang dan waktu menukar uang. Bawa uang tunai: tidak ada ATM di tempat pemberhentian.",
     s3Title: "Perbatasan Mota'ain",
@@ -327,7 +327,7 @@ export const id: Dictionary = {
   faq: {
     title: "Perlu diketahui",
     q1: "Kapan dan di mana bus berangkat?",
-    a1: "Sekitar pukul 07.00 dari Timor Plaza di Dili dan dari Terminal Bimoku di Kupang. Mohon tiba 30 menit lebih awal.",
+    a1: "Sekitar pukul {time} dari Timor Plaza di Dili dan dari Terminal Bimoku di Kupang. Mohon tiba 30 menit lebih awal.",
     q2: "Berapa lama perjalanannya?",
     a2: "Sekitar 12–15 jam, tergantung keterlambatan di perbatasan.",
     q3: "Apakah sudah termasuk makan?",

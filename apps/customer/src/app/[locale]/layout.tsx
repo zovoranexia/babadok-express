@@ -2,7 +2,8 @@ import "../globals.css";
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
-import { LOCALES, createT, isLocale } from "@babadok/shared";
+import { LOCALES, createT, departureTimeLabel, isLocale } from "@babadok/shared";
+import { getDepartureTimes } from "@/lib/api";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -19,9 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = createT(locale);
+  const when = { time: departureTimeLabel(await getDepartureTimes(), locale) };
   return {
     title: { default: `${t("brand.name")} — ${t("brand.tagline")}`, template: `%s · ${t("brand.name")}` },
-    description: `${t("brand.corridor")}. ${t("hero.sub")}`,
+    description: `${t("brand.corridor")}. ${t("hero.sub", when)}`,
     alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])) },
   };
 }

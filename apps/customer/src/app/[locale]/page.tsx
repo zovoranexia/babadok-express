@@ -35,7 +35,7 @@ import {
   Utensils,
   Wifi,
 } from "lucide-react";
-import { LOCALES, LOCALE_LABELS, createT, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
+import { LOCALES, LOCALE_LABELS, createT, departureTimeLabel, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
 import { notFound } from "next/navigation";
 import { CoachStage } from "@/components/coach-stage";
 import { Flag } from "@/components/flags";
@@ -129,6 +129,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const fx = await getFx();
   const times = await getDepartureTimes();
   const timesLabel = (list: string[]) => list.join(" · ");
+  /** "around {time}" in the running text follows the timetable too. */
+  const when = { time: departureTimeLabel(times, locale) };
 
   const today = localDateKey(new Date(), "WITA");
   const tomorrow = localDateKey(new Date(Date.now() + 86_400_000), "WITA");
@@ -142,12 +144,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   ];
   const stats = [
     { v: t("landing.stat1V"), l: t("landing.stat1L") },
-    { v: t("landing.stat2V"), l: t("landing.stat2L") },
+    { v: t("landing.stat2V", when), l: t("landing.stat2L") },
     { v: t("landing.stat3V"), l: t("landing.stat3L") },
     { v: t("landing.stat4V"), l: t("landing.stat4L") },
   ];
   const steps = [
-    { icon: Clock, title: t("landing.s1Title"), body: t("landing.s1Body") },
+    { icon: Clock, title: t("landing.s1Title"), body: t("landing.s1Body", when) },
     { icon: MapPin, title: t("landing.s2Title"), body: t("landing.s2Body") },
     { icon: Landmark, title: t("landing.s3Title"), body: t("landing.s3Body") },
     { icon: ShieldCheck, title: t("landing.s4Title"), body: t("landing.s4Body") },
@@ -206,7 +208,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <br />
               <span className="text-flame-gradient">{t("hero.title2")}</span>
             </h1>
-            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-brand-100/90" style={{ "--rd": "0.3s" } as React.CSSProperties}>{t("hero.sub")}</p>
+            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-brand-100/90" style={{ "--rd": "0.3s" } as React.CSSProperties}>{t("hero.sub", when)}</p>
             <p className="rise mt-5 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-flame-300" style={{ "--rd": "0.4s" } as React.CSSProperties}>
               <span aria-hidden className="h-px w-10 bg-flame-400/70" />
               {t("brand.tagline")}
@@ -632,7 +634,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                           <Plus className="faq-plus h-4 w-4 transition-transform duration-300" aria-hidden />
                         </span>
                       </summary>
-                      <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-500">{t(`faq.a${n}` as TranslationKey)}</p>
+                      <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-500">{t(`faq.a${n}` as TranslationKey, when)}</p>
                     </details>
                   </Reveal>
                 ))}
@@ -814,7 +816,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-brand-100">
               {[
-                { icon: Clock, label: `${t("landing.stat2V")} · ${t("landing.stat2L")}` },
+                { icon: Clock, label: `${t("landing.stat2V", when)} · ${t("landing.stat2L")}` },
                 { icon: Armchair, label: `${t("landing.stat1V")} ${t("landing.stat1L")}` },
                 { icon: Utensils, label: t("facility.lunch") },
               ].map(({ icon: Icon, label }) => (

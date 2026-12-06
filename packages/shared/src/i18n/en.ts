@@ -19,7 +19,7 @@ export const en = {
   hero: {
     title1: "Dili to Kupang,",
     title2: "safe and comfortable.",
-    sub: "One coach, one ticket, two countries. Leave around 07:00 from Timor Plaza in Dili or Bimoku Terminal in Kupang, with lunch included.",
+    sub: "One coach, one ticket, two countries. Leave around {time} from Timor Plaza in Dili or Bimoku Terminal in Kupang, with lunch included.",
   },
   search: {
     oneWay: "One Way",
@@ -217,7 +217,7 @@ export const en = {
     f4Body: "Help in English, Tetun, Português and Indonesian, by WhatsApp and at our Dili office.",
     stat1V: "33",
     stat1L: "seats per coach",
-    stat2V: "≈ 07:00",
+    stat2V: "≈ {time}",
     stat2L: "departure from both cities",
     stat3V: "12–15 h",
     stat3L: "including the border crossing",
@@ -230,7 +230,7 @@ export const en = {
     routeTitle: "The route, stop by stop",
     routeSub: "Dili, Atambua, Kefamenanu, Soe and Kupang, with the border crossing at Mota'ain.",
     s1Title: "Check in",
-    s1Body: "Be at Timor Plaza (Dili) or Bimoku Terminal (Kupang) 30 minutes early with your ticket. The coach leaves around 07:00.",
+    s1Body: "Be at Timor Plaza (Dili) or Bimoku Terminal (Kupang) 30 minutes early with your ticket. The coach leaves around {time}.",
     s2Title: "On the road",
     s2Body: "Atambua, Kefamenanu and Soe, with a lunch break and time to change money. Bring cash: there are no ATMs at the stops.",
     s3Title: "Border at Mota'ain",
@@ -325,7 +325,7 @@ export const en = {
   faq: {
     title: "Good to know",
     q1: "When and where does the coach leave?",
-    a1: "Around 07:00 from Timor Plaza in Dili and from Bimoku Terminal in Kupang. Please arrive 30 minutes early.",
+    a1: "Around {time} from Timor Plaza in Dili and from Bimoku Terminal in Kupang. Please arrive 30 minutes early.",
     q2: "How long does the journey take?",
     a2: "Roughly 12–15 hours, depending on delays at the border crossing.",
     q3: "Is food included?",

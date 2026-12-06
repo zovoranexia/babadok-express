@@ -5,3 +5,4 @@ export * from "./passport";
 export * from "./seats";
 export * from "./journey";
 export * from "./i18n";
+export * from "./schedule-label";

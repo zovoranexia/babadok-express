@@ -21,6 +21,7 @@ import {
   statusOf,
   reconcile,
   busStageIndex,
+  departureTimeLabel,
   type JourneyStage,
 } from "./index";
 
@@ -142,5 +143,25 @@ describe("i18n", () => {
     expect(negotiateLocale("tet-TL,pt;q=0.8")).toBe("tet");
     expect(negotiateLocale("in-ID")).toBe("id");
     expect(negotiateLocale("fr-FR")).toBe("en");
+  });
+});
+
+describe("departure time in running text", () => {
+  const same = { ID_TO_TL: ["07:00"], TL_TO_ID: ["07:00"] };
+  it("is the one shared time, in the language's clock style", () => {
+    expect(departureTimeLabel(same, "en")).toBe("07:00");
+    expect(departureTimeLabel(same, "id")).toBe("07.00");
+    expect(departureTimeLabel({ ID_TO_TL: ["07:00", "13:00"], TL_TO_ID: ["07:00", "13:00"] }, "pt")).toBe("07:00 / 13:00");
+  });
+  it("names each side when the two cities differ", () => {
+    expect(departureTimeLabel({ ID_TO_TL: ["07:30"], TL_TO_ID: ["08:00"] }, "en")).toBe("Kupang 07:30 · Dili 08:00");
+  });
+  it("every language uses the {time} placeholder where the clock used to be hard-coded", () => {
+    for (const l of LOCALES) {
+      const out = translate(l, "hero.sub", { time: "09:15" });
+      expect(out).toContain("09:15");
+      expect(out).not.toContain("{time}");
+      expect(dictionaries[l].landing.stat2V).toContain("{time}");
+    }
   });
 });
