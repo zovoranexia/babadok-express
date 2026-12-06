@@ -34,7 +34,7 @@ import {
   Utensils,
   Wifi,
 } from "lucide-react";
-import { createT, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
+import { LOCALES, LOCALE_LABELS, createT, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
 import { notFound } from "next/navigation";
 import { CoachStage } from "@/components/coach-stage";
 import { Flag } from "@/components/flags";
@@ -227,9 +227,30 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* ───────────── Why Babadok ───────────── */}
       <section id="why" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
         <SectionHead center eyebrow={t("brand.name")} title={t("landing.whyTitle")} sub={t("landing.whySub")} />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map(({ icon: Icon, title, body }, i) => (
-            <Reveal as="li" index={i} key={title} className="group rounded-3xl bg-white p-7 shadow-card ring-1 ring-ink-900/5 hover:-translate-y-1 hover:shadow-lift [transition-property:opacity,transform,box-shadow]">
+        {/* a bento: one tall feature on navy, two cards, and a wide one with the four languages */}
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+          <Reveal as="li" className="night-backdrop relative isolate flex min-h-[24rem] flex-col overflow-hidden rounded-3xl p-8 text-white shadow-lift sm:col-span-2 lg:col-span-1 lg:row-span-2">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-flame-500 text-ink-950 shadow-glow">
+              {(() => {
+                const Icon = features[0]!.icon;
+                return <Icon className="h-7 w-7" aria-hidden />;
+              })()}
+            </span>
+            <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight">{features[0]!.title}</h3>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-brand-100/90">{features[0]!.body}</p>
+            <Image
+              src="/brand/bus-left-clear.webp"
+              alt=""
+              width={1000}
+              height={647}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="pointer-events-none absolute -bottom-6 -right-[38%] -z-10 w-[135%] max-w-none opacity-50 [mask-image:linear-gradient(to_top,#000_40%,transparent_92%)] sm:-right-[22%] sm:w-[85%] lg:-right-[40%] lg:w-[140%]"
+            />
+          </Reveal>
+
+          {features.slice(1, 3).map(({ icon: Icon, title, body }, i) => (
+            <Reveal as="li" index={i + 1} key={title} className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-card ring-1 ring-ink-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-flame-500 to-flame-300 transition duration-500 group-hover:scale-x-100" />
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-md shadow-brand-700/30 transition group-hover:scale-105">
                 <Icon className="h-6 w-6" aria-hidden />
               </span>
@@ -237,6 +258,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{body}</p>
             </Reveal>
           ))}
+
+          <Reveal as="li" index={3} className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-card ring-1 ring-ink-900/5 sm:col-span-2 lg:col-span-2">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-flame-500 to-flame-300 transition duration-500 group-hover:scale-x-100" />
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-md">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-md shadow-brand-700/30">
+                  <Headset className="h-6 w-6" aria-hidden />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold text-ink-950">{features[3]!.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{features[3]!.body}</p>
+              </div>
+              <ul className="grid grid-cols-2 gap-3 text-nowrap sm:min-w-[21rem]">
+                {LOCALES.map((l) => (
+                  <li key={l} className="flex items-center gap-2.5 rounded-xl bg-mist-100 px-3 py-2.5 text-sm font-bold text-ink-800 ring-1 ring-ink-900/5">
+                    <Flag locale={l} className="h-6 w-6 shrink-0" />
+                    {LOCALE_LABELS[l].native}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </ul>
       </section>
 
