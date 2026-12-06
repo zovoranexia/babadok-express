@@ -21,7 +21,7 @@ Languages: **English · Tetun · Português · Bahasa Indonesia**. Times shown i
 
 - **Palette** (from the coach livery and the brand banners): royal blue `brand-*` (500 `#2563D6`, 600 `#174DB4`, 800 `#0E2D6B`, 950 `#06143A`), silver/mist neutrals, and the logo's **flame orange** `flame-*` (400 `#FF944B`, 500 `#F26B21`) as the single accent. Error states use a separate red `danger-*` so blue never means "wrong". Tokens live in each app's `@theme` block.
 - **Logo.** `apps/customer/public/brand/logo-{color,dark,white}.svg` and `mark-{color,white}.svg` are clean vector traces (potrace) of the supplied logo: flame "B", brush script, EXPRESS and the babadok drum. `color` is for light backgrounds, `dark` (white EXPRESS) for blue ones. App icons (`icon.svg`, `apple-icon.png`, conductor PWA icons) and the PDF ticket header are rendered from the same paths.
-- **Type.** Plus Jakarta Sans for headings, Inter for text. **Motif.** flowing contour lines and orange rings, as on the banners. **Photography.** the road scene from the banner (hero), the real coach (on board), and the crew photo.
+- **Type.** Plus Jakarta Sans for headings, Inter for text. **Motif.** flowing contour lines and orange rings, as on the banners. **Photography.** the real coach photos cut out of their white backgrounds (hero, route cards, fares, route line), the coach on the lot (on board), and the crew photo.
 - **Motion** is optional: everything respects `prefers-reduced-motion`. A logo intro plays once per browser session.
 
 ## Run it

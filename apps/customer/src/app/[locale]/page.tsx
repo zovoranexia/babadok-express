@@ -128,15 +128,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* ───────────── Hero ───────────── */}
       <ScrollScene as="section" className="night-backdrop relative isolate overflow-hidden text-white">
-        {/* the coach on the road: bleeds off the right edge and dissolves into the blue on its left */}
-        <div className="relative -z-10 aspect-[974/672] w-full lg:absolute lg:right-0 lg:top-[6%] lg:w-[62%] lg:max-w-[1000px]">
-          <div className="plx absolute inset-0" style={{ "--y": "50px", "--s": 0.05 } as React.CSSProperties}>
-            <div className="photo-enter photo-fade absolute inset-0">
-              <Image src="/brand/hero-road.webp" alt={busAlt} fill priority sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
-            </div>
-          </div>
-          {/* orange rings, as on the brand banners */}
-          <svg aria-hidden viewBox="0 0 1000 1000" className="ring-pulse pointer-events-none absolute left-[60%] top-[48%] hidden h-[118%] w-auto -translate-x-1/2 -translate-y-1/2 overflow-visible lg:block">
+        {/* the coach itself, cut out and lit: it drives in, idles with a slow float, its headlights blink, and rings turn behind it */}
+        <div className="relative -z-10 mx-auto mt-4 aspect-[1000/700] w-[92%] max-w-[640px] lg:mt-0 lg:absolute lg:right-[2%] lg:top-[10%] lg:mx-0 lg:w-[48%] lg:max-w-[760px]">
+          <svg aria-hidden viewBox="0 0 1000 1000" className="ring-pulse pointer-events-none absolute left-1/2 top-[50%] h-[128%] w-auto -translate-x-1/2 -translate-y-1/2 overflow-visible">
             <defs>
               <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#ff944b" />
@@ -151,6 +145,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <circle cx="500" cy="500" r="455" strokeWidth="2" pathLength="100" strokeDasharray="22 78" />
             </g>
           </svg>
+          {/* light on the road under the coach, and a few streaks trailing behind it */}
+          <div aria-hidden className="absolute inset-x-[8%] bottom-[7%] h-[14%] rounded-[50%] bg-flame-400/25 blur-2xl" />
+          {[["70%", "0s", "26%"], ["79%", "0.9s", "34%"], ["87%", "1.7s", "20%"]].map(([top, delay, w]) => (
+            <span key={top} aria-hidden className="speed-line absolute right-[-4%] h-px bg-gradient-to-l from-white/70 to-transparent" style={{ top, width: w, animationDelay: delay }} />
+          ))}
+          <div className="plx absolute inset-x-0 bottom-[9%]" style={{ "--y": "40px", "--x": "-60px", "--s": 0.05 } as React.CSSProperties}>
+            <div className="bus-enter">
+              <div className="bus-float">
+                <GlowBus>
+                  <Image src="/brand/bus-left.webp" alt={busAlt} width={1000} height={647} priority sizes="(min-width: 1024px) 48vw, 100vw" className="relative h-auto w-full drop-shadow-[0_24px_30px_rgba(2,10,40,0.45)]" />
+                </GlowBus>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-28 pt-12 sm:px-6 lg:grid-cols-[minmax(0,640px)_1fr] lg:pb-36 lg:pt-16">
@@ -174,9 +182,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </div>
 
-          {/* floating chips over the photo (desktop) */}
+          {/* floating chip beside the coach (desktop) */}
           <div className="relative hidden lg:col-start-2 lg:block">
-            <div className="plx absolute right-[6%] top-[8%] rounded-2xl bg-white/95 px-5 py-4 text-ink-900 shadow-lift" style={{ "--y": "-50px" } as React.CSSProperties}>
+            <div className="plx absolute bottom-[9%] right-[10%] rounded-2xl bg-white/95 px-5 py-4 text-ink-900 shadow-lift" style={{ "--y": "-40px" } as React.CSSProperties}>
               <div className="rise" style={{ "--rd": "1s" } as React.CSSProperties}>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-500">{t("trip.departs")}</p>
                 <p className="mt-1 font-display text-lg font-extrabold tabular-nums leading-tight">

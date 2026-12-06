@@ -166,22 +166,6 @@ html:not([data-intro="seen"]) { --d: 2.1s; }
 }
 .plx-fade { opacity: calc(1 - var(--so, 0) * 1.6); }
 
-/* The hero photo slides in from the right; its left edge dissolves into the blue stage */
-@keyframes photo-in {
-  from { opacity: 0; transform: translate3d(5%, 0, 0) scale(1.03); }
-  to   { opacity: 1; transform: none; }
-}
-.photo-enter { animation: photo-in 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.1s); }
-.photo-fade {
-  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
-}
-@media (min-width: 1024px) {
-  .photo-fade {
-    mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
-    mask-composite: intersect;
-  }
-}
-
 /* Bus cut-out: drives in, then idles with a slow float */
 @keyframes bus-in {
   from { opacity: 0; transform: translate3d(14%, 0, 0) scale(0.96); }
@@ -194,7 +178,15 @@ html:not([data-intro="seen"]) { --d: 2.1s; }
 .bus-enter { animation: bus-in 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
 .bus-float { animation: float 6.5s ease-in-out infinite; animation-delay: calc(var(--d) + 1.6s); }
 
-/* Concentric rings behind the hero photo and the final call to action */
+/* Streaks that trail the coach: they slide away to the right as it drives left */
+@keyframes streak {
+  0%   { transform: translate3d(-30px, 0, 0); opacity: 0; }
+  25%  { opacity: 0.9; }
+  100% { transform: translate3d(140px, 0, 0); opacity: 0; }
+}
+.speed-line { animation: streak 2.6s linear infinite; }
+
+/* Concentric rings behind the hero coach and the final call to action */
 @keyframes ring-turn { to { transform: rotate(360deg); } }
 .ring-turn { animation: ring-turn 90s linear infinite; }
 .ring-turn-rev { animation: ring-turn 140s linear infinite reverse; }
