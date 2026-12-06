@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { createT, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
 import { notFound } from "next/navigation";
-import { GlowBus } from "@/components/glow-bus";
+import { CoachStage } from "@/components/coach-stage";
 import { IntroLoader } from "@/components/intro-loader";
 import { Reveal } from "@/components/reveal";
 import { ScrollScene } from "@/components/scroll-scene";
@@ -128,45 +128,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* ───────────── Hero ───────────── */}
       <ScrollScene as="section" className="night-backdrop relative isolate overflow-hidden text-white">
-        {/* The hero stage: a soft halo, an orbit under the coach, a moving road and the coach itself.
-            The coach settles in once, then idles; a glint sweeps its paint every few seconds and the headlights blink. */}
-        <div className="relative -z-10 mx-auto mb-20 mt-4 aspect-[1000/700] w-[92%] max-w-[640px] lg:absolute lg:right-[2%] lg:top-[10%] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[48%] lg:max-w-[760px]">
-          <div aria-hidden className="hero-halo absolute inset-[-4%] rounded-full bg-[radial-gradient(closest-side,rgb(255_148_75/0.40),rgb(37_99_214/0.42)_50%,transparent_72%)] blur-xl" />
-
-          <svg aria-hidden viewBox="0 0 1000 700" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
-            <defs>
-              <linearGradient id="orbit-a" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#ff944b" stopOpacity="0" />
-                <stop offset="0.5" stopColor="#ff944b" />
-                <stop offset="1" stopColor="#f26b21" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="road-fade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#fff" stopOpacity="0" />
-                <stop offset="0.2" stopColor="#fff" stopOpacity="0.65" />
-                <stop offset="0.8" stopColor="#fff" stopOpacity="0.65" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {/* a platform of two orbit lines under the coach: only their lower arcs show below the wheels */}
-            <ellipse cx="500" cy="622" rx="478" ry="66" fill="none" stroke="url(#orbit-a)" strokeWidth="3.5" strokeLinecap="round" pathLength="400" strokeDasharray="130 70" className="orbit" />
-            <ellipse cx="500" cy="622" rx="520" ry="92" fill="none" stroke="#fff" strokeOpacity="0.32" strokeWidth="1.6" strokeLinecap="round" pathLength="400" strokeDasharray="46 154" className="orbit-rev" />
-          </svg>
-
-          {/* soft contact shadow */}
-          <div aria-hidden className="absolute inset-x-[10%] bottom-[5%] h-[9%] rounded-[50%] bg-brand-950/70 blur-xl" />
-
-          <div className="plx absolute inset-x-0 bottom-[9%]" style={{ "--y": "40px", "--x": "-60px", "--s": 0.05 } as React.CSSProperties}>
-            <div className="bus-settle">
-              <div className="bus-float">
-                <GlowBus>
-                  <Image src="/brand/bus-left-clear.webp" alt={busAlt} width={1000} height={647} priority sizes="(min-width: 1024px) 48vw, 100vw" className="relative h-auto w-full drop-shadow-[0_22px_26px_rgba(2,10,40,0.45)]" />
-                  <span aria-hidden className="bus-glint" />
-                </GlowBus>
-              </div>
-            </div>
-          </div>
-
-          {/* glass chips */}
+        {/* The hero stage. The coach decelerates in once, then idles; a glint sweeps its paint every few seconds. */}
+        <CoachStage
+          alt={busAlt}
+          priority
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          className="-z-10 mx-auto mb-20 mt-4 w-[92%] max-w-[640px] lg:absolute lg:right-[2%] lg:top-[10%] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[48%] lg:max-w-[760px]"
+        >
           <div className="plx absolute -bottom-16 right-[2%] max-lg:right-0" style={{ "--y": "-30px" } as React.CSSProperties}>
             <div className="rise rounded-2xl bg-white/12 px-5 py-3.5 text-white shadow-lift ring-1 ring-white/25 backdrop-blur-xl" style={{ "--rd": "1.1s" } as React.CSSProperties}>
               <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-flame-300">
@@ -191,7 +159,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </span>
             </div>
           </div>
-        </div>
+        </CoachStage>
 
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-28 pt-12 sm:px-6 lg:grid-cols-[minmax(0,640px)_1fr] lg:pb-36 lg:pt-16">
           <div className="lg:col-start-1">
@@ -607,45 +575,53 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* ───────────── Closing call to action ───────────── */}
-      <ScrollScene as="section" className="flush-footer night-backdrop relative isolate overflow-hidden text-white">
-        <div aria-hidden className="plx absolute -left-20 top-0 -z-10 h-80 w-80 rounded-full bg-flame-400/25 blur-3xl" style={{ "--so": "var(--sp)", "--y": "120px" } as React.CSSProperties} />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2">
+      <ScrollScene as="section" range={[0.1, 0.5]} className="flush-footer night-backdrop relative isolate overflow-hidden text-white">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_1.1fr] lg:gap-8 lg:py-28">
           <Reveal>
-            <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-flame-200 ring-1 ring-white/20 backdrop-blur">
+              <span className="h-2 w-2 animate-pulse-soft rounded-full bg-flame-400" />
+              {t("brand.corridor")}
+            </p>
+            <h2 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.25rem]">
               <span className="text-flame-gradient">{t("landing.ctaTitle")}</span>
             </h2>
-            <p className="mt-4 max-w-md text-lg text-brand-100/90">{t("landing.ctaBody")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/${locale}#book`} className={cn(buttonVariants({ variant: "gold", size: "lg" }))}>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-brand-100/90">{t("landing.ctaBody")}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href={`/${locale}#book`} className={cn(buttonVariants({ variant: "gold", size: "lg" }), "group")}>
                 {t("nav.bookNow")}
-                <ArrowRight className="h-5 w-5" aria-hidden />
+                <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" aria-hidden />
               </Link>
               <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "onDark", size: "lg" }))}>
                 <MessageCircle className="h-5 w-5" aria-hidden />
                 {t("landing.whatsapp")}
               </a>
             </div>
+            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-brand-100">
+              {[
+                { icon: Clock, label: `${t("landing.stat2V")} · ${t("landing.stat2L")}` },
+                { icon: Armchair, label: `${t("landing.stat1V")} ${t("landing.stat1L")}` },
+                { icon: Utensils, label: t("facility.lunch") },
+              ].map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-flame-300 ring-1 ring-white/20">
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
-          <Reveal index={1} className="relative">
-            <div className="relative mx-auto aspect-[1000/640] w-full max-w-[640px]">
-              <svg aria-hidden viewBox="0 0 1000 1000" className="ring-pulse absolute left-1/2 top-1/2 h-[135%] w-auto -translate-x-1/2 -translate-y-1/2 overflow-visible">
-                <g className="ring-turn" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="#ff944b" strokeLinecap="round" strokeOpacity="0.8">
-                  <circle cx="500" cy="500" r="330" strokeWidth="9" pathLength="100" strokeDasharray="62 38" />
-                  <circle cx="500" cy="500" r="395" strokeWidth="3" pathLength="100" strokeDasharray="30 70" />
-                </g>
-                <g className="ring-turn-rev" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="#fff" strokeOpacity="0.3" strokeLinecap="round">
-                  <circle cx="500" cy="500" r="455" strokeWidth="2" pathLength="100" strokeDasharray="22 78" />
-                </g>
-              </svg>
-              <div className="plx absolute inset-x-0" style={{ bottom: "6%", "--so": "var(--sp)", "--x": "-50px", "--s": 0.06 } as React.CSSProperties}>
-                <GlowBus>
-                  <Image src="/brand/bus-left-clear.webp" alt="" width={1000} height={647} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
-                </GlowBus>
+          {/* the coach arrives as this section scrolls into view */}
+          <CoachStage motion="arrive" alt="" sizes="(min-width: 1024px) 600px, 92vw" className="mx-auto mb-14 w-[94%] max-w-[680px] lg:mb-0 lg:w-full">
+            <div className="absolute -bottom-10 right-[2%]">
+              <div className="rounded-2xl bg-white/12 px-5 py-3.5 text-white shadow-lift ring-1 ring-white/25 backdrop-blur-xl">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-flame-300">{t("landing.from")}</p>
+                <p className="font-display text-3xl font-extrabold leading-none">{t("landing.stat4V")}</p>
+                <p className="mt-1 text-[12px] font-medium text-brand-100/90">{t("landing.stat4L")}</p>
               </div>
             </div>
-          </Reveal>
+          </CoachStage>
         </div>
       </ScrollScene>
     </>

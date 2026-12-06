@@ -200,6 +200,13 @@ html:not([data-intro="seen"]) { --d: 2.1s; }
 }
 .bus-settle { animation: bus-settle 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
 
+/* the coach slides in from the right as its section scrolls into view (--k is set by <ScrollScene/>, 0 → 1) */
+.coach-arrive {
+  transform: translate3d(calc((1 - var(--k, 1)) * 24%), 0, 0);
+  opacity: calc(0.2 + var(--k, 1) * 0.8);
+  will-change: transform, opacity;
+}
+
 /* a band of light crosses the paint every few seconds; it is clipped to the coach's own silhouette */
 @keyframes glint {
   0%       { background-position: 100% 0; }
