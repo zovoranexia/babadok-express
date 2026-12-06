@@ -4,7 +4,16 @@ import {
   ArrowRight,
   Armchair,
   BadgeDollarSign,
+  Baby,
+  BellRing,
+  Ban,
   CigaretteOff,
+  ClipboardCheck,
+  HeartPulse,
+  Luggage,
+  ScrollText,
+  Ticket,
+  Users,
   Clapperboard,
   Clock,
   FileText,
@@ -66,7 +75,18 @@ const FACILITIES = [
   { key: "facility.lunch", icon: Utensils },
 ] as const satisfies ReadonlyArray<{ key: TranslationKey; icon: unknown }>;
 
-const RULE_KEYS = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"] as const;
+const RULES = [
+  { k: "r1", icon: Ticket },
+  { k: "r2", icon: Clock },
+  { k: "r3", icon: ClipboardCheck },
+  { k: "r4", icon: Ban },
+  { k: "r5", icon: HeartPulse },
+  { k: "r6", icon: Luggage },
+  { k: "r7", icon: CigaretteOff },
+  { k: "r8", icon: Landmark },
+  { k: "r9", icon: FileText },
+  { k: "r10", icon: BellRing },
+] as const;
 const FAQ_KEYS = ["1", "2", "3", "4", "5"] as const;
 
 /** Set before first paint: returning visitors (intro already played this session) skip the intro and its delays. */
@@ -453,43 +473,77 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* ───────────── Rules & FAQ ───────────── */}
-      <section id="faq" className="mx-auto grid max-w-7xl scroll-mt-24 gap-14 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
-        <div>
-          <SectionHead eyebrow={t("nav.about")} title={t("rules.title")} sub={t("rules.sub")} />
-          <ol className="mt-9 grid gap-x-8 gap-y-1 sm:grid-cols-2">
-            {RULE_KEYS.map((k, i) => (
-              <Reveal as="li" index={i % 4} key={k} className="flex gap-4 border-b border-ink-900/8 py-4">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-extrabold text-brand-700 ring-1 ring-brand-100">{i + 1}</span>
-                <p className="text-[15px] leading-relaxed text-ink-700">{t(`rules.${k}` as TranslationKey)}</p>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal className="mt-8 rounded-2xl bg-flame-50 p-6 ring-1 ring-flame-200">
-            <p className="flex items-center gap-2 font-display text-base font-bold text-flame-800">
-              <CigaretteOff className="h-5 w-5" aria-hidden />
-              {t("rules.specialTitle")}
-            </p>
-            <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-ink-700">
-              <li className="flex gap-3"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500" />{t("rules.sp1")}</li>
-              <li className="flex gap-3"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500" />{t("rules.sp2")}</li>
-            </ul>
-          </Reveal>
-        </div>
+      <section id="faq" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
+        <SectionHead center eyebrow={t("nav.about")} title={t("rules.title")} sub={t("rules.sub")} />
 
-        <div>
-          <SectionHead eyebrow="FAQ" title={t("faq.title")} />
-          <div className="mt-9 space-y-3">
-            {FAQ_KEYS.map((n, i) => (
-              <Reveal index={i} key={n}>
-                <details className="faq group rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5 open:ring-brand-500/30">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-4 font-display text-[17px] font-bold text-ink-950">
-                    {t(`faq.q${n}` as TranslationKey)}
-                    <Plus className="faq-plus h-5 w-5 shrink-0 text-flame-600 transition-transform" aria-hidden />
-                  </summary>
-                  <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-500">{t(`faq.a${n}` as TranslationKey)}</p>
-                </details>
+        <div className="mt-14 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+          {/* the ten rules: one tidy panel */}
+          <Reveal className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-ink-900/5">
+            <div className="night-backdrop flex items-center justify-between px-6 py-4 text-white">
+              <p className="flex items-center gap-3 font-display text-lg font-bold">
+                <ScrollText className="h-5 w-5 text-flame-300" aria-hidden />
+                {t("rules.title")}
+              </p>
+              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wider ring-1 ring-white/20">{RULES.length}</span>
+            </div>
+            <ol className="divide-y divide-ink-900/8">
+              {RULES.map(({ k, icon: Icon }, i) => (
+                <li key={k} className="group flex items-start gap-4 px-6 py-4 transition-colors hover:bg-brand-50/70">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition duration-300 group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <p className="flex-1 pt-2 text-[15px] leading-relaxed text-ink-700">{t(`rules.${k}` as TranslationKey)}</p>
+                  <span aria-hidden className="pt-2.5 font-display text-sm font-extrabold tabular-nums text-ink-300 transition-colors group-hover:text-flame-600">{String(i + 1).padStart(2, "0")}</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          <div className="space-y-8 lg:sticky lg:top-28">
+            {/* the two special cases */}
+            <Reveal index={1} className="night-backdrop relative isolate overflow-hidden rounded-3xl p-7 text-white shadow-lift">
+              <div aria-hidden className="absolute -right-12 -top-12 -z-10 h-44 w-44 rounded-full bg-flame-400/25 blur-3xl" />
+              <h3 className="font-display text-xl font-bold">{t("rules.specialTitle")}</h3>
+              <ul className="mt-5 space-y-4">
+                {[
+                  { icon: Baby, text: t("rules.sp1") },
+                  { icon: Users, text: t("rules.sp2") },
+                ].map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex items-start gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-flame-500 text-ink-950 shadow-glow">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <p className="pt-1.5 text-[15px] leading-relaxed text-brand-100/95">{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            {/* frequently asked */}
+            <div>
+              <Reveal>
+                <p className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-700">
+                  <span aria-hidden className="h-px w-8 bg-flame-600" />
+                  FAQ
+                </p>
+                <h3 className="font-display text-2xl font-extrabold tracking-tight text-ink-950">{t("faq.title")}</h3>
               </Reveal>
-            ))}
+              <div className="mt-5 space-y-3">
+                {FAQ_KEYS.map((n, i) => (
+                  <Reveal index={i} key={n}>
+                    <details open={n === "1"} className="faq group rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5 transition-shadow open:shadow-lift open:ring-brand-500/30">
+                      <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-4 font-display text-[16px] font-bold leading-snug text-ink-950">
+                        {t(`faq.q${n}` as TranslationKey)}
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-flame-50 text-flame-700 ring-1 ring-flame-200 transition group-open:bg-flame-500 group-open:text-ink-950">
+                          <Plus className="faq-plus h-4 w-4 transition-transform duration-300" aria-hidden />
+                        </span>
+                      </summary>
+                      <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-500">{t(`faq.a${n}` as TranslationKey)}</p>
+                    </details>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
