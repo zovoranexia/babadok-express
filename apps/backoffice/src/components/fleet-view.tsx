@@ -168,7 +168,7 @@ function BusRow({ b, run }: { b: RosterBus; run: Run }) {
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-800 text-flame-300"><Bus className="h-5 w-5" aria-hidden /></span>
           <div className="min-w-0">
             <p className="font-display text-lg font-extrabold leading-tight">{b.plate}</p>
-            <p className="text-xs font-semibold text-ink-500">{b.capacity} seats{b.gpsDeviceId ? ` · GPS ${b.gpsDeviceId}` : " · no GPS device"}</p>
+            <p className="text-xs font-semibold text-ink-500">{b.capacity} seats{b.gpsDeviceId ? ` · ${b.gpsDeviceId}` : " · no GPS device"}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -271,7 +271,7 @@ export function FleetView() {
         {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <div className="space-y-6">
           <Card className="p-5">
             <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold"><Bus className="h-5 w-5 text-flame-600" aria-hidden />Coaches<span className="text-base font-bold text-ink-400">{roster.buses.filter((b) => b.active).length}/{roster.buses.length}</span></h2>

@@ -282,7 +282,7 @@ export function TimetableView({ role }: { role: Role }) {
         {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           {live.map((d) => <DepartureCard key={d.id} d={d} tt={tt} canEdit={canEdit} run={run} />)}
           {live.length === 0 ? <Card className="p-6 text-sm font-semibold text-ink-500">No departures are scheduled. Add one below.</Card> : null}
