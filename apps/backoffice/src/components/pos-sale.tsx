@@ -270,11 +270,17 @@ export function PosSale() {
 
           <Card className="h-fit p-5 xl:sticky xl:top-6">
             <h2 className="font-display text-2xl font-extrabold">Cash received</h2>
-            <div role="radiogroup" className="mt-3 grid grid-cols-2 gap-2">
+            {/* one option per row: the label on the left and the amount on the right, so even Rp 10.000.000 fits this narrow panel */}
+            <div role="radiogroup" className="mt-3 grid gap-2">
               {(["USD", "IDR"] as const).map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={cash === c} onClick={() => setCash(c)} className={cn("rounded-xl border-2 p-3 text-left transition", cash === c ? "border-brand-600 bg-brand-50" : "border-ink-900/10 hover:border-flame-500")}>
-                  <span className="text-xs font-bold uppercase text-ink-500">{c === "USD" ? "US dollars" : "Rupiah"}</span>
-                  <span className="block font-display text-2xl font-extrabold tabular-nums text-brand-600">{c === "USD" ? usd(total.usdCents) : idr(total.idr)}</span>
+                <button key={c} type="button" role="radio" aria-checked={cash === c} onClick={() => setCash(c)} className={cn("flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition", cash === c ? "border-brand-600 bg-brand-50" : "border-ink-900/10 hover:border-flame-500")}>
+                  <span className="flex items-center gap-2.5">
+                    <span aria-hidden className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2", cash === c ? "border-brand-600" : "border-ink-300")}>
+                      <span className={cn("h-2.5 w-2.5 rounded-full transition", cash === c ? "bg-brand-600" : "bg-transparent")} />
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-wide text-ink-500">{c === "USD" ? "US dollars" : "Rupiah"}</span>
+                  </span>
+                  <span className="whitespace-nowrap font-display text-lg font-extrabold tabular-nums text-brand-600">{c === "USD" ? usd(total.usdCents) : idr(total.idr)}</span>
                 </button>
               ))}
             </div>

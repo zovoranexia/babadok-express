@@ -151,7 +151,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
         {/* ── currency choice ── */}
         <section className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-ink-900/5">
           <h2 className="font-display text-2xl font-extrabold text-ink-950">{t("payment.payIn")}</h2>
-          <div role="radiogroup" className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div role="radiogroup" className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(11.5rem,1fr))] gap-3">
             {([
               ["usd", t("payment.payUsd"), formatUsd(booking.due.usdCents)],
               ["idr", t("payment.payIdr"), formatIdr(booking.due.idr)],
@@ -167,7 +167,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
                 className={cn("rounded-xl border-2 p-4 text-left transition disabled:opacity-40", mode === m ? "border-brand-600 bg-brand-50" : "border-ink-900/10 hover:border-flame-500")}
               >
                 <span className="block text-sm font-bold text-ink-800">{label}</span>
-                <span className="mt-1 block font-display text-xl font-extrabold text-brand-600 tabular-nums">{sub}</span>
+                <span className="mt-1 block whitespace-nowrap font-display text-lg font-extrabold text-brand-600 tabular-nums">{sub}</span>
               </button>
             ))}
           </div>
