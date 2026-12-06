@@ -84,7 +84,7 @@ export function RouteEditor({ role }: { role: Role }) {
             <span className="flex items-center gap-1.5"><i className="bb-pin terminal inline-block" />Terminal</span>
             <span className="flex items-center gap-1.5"><i className="bb-pin border inline-block" />Border post</span>
             <span className="flex items-center gap-1.5"><i className="bb-pin waypoint inline-block" />Waypoint</span>
-            <span className="ml-auto font-medium">Stop coordinates are approximate placeholders.</span>
+            <span className="ml-auto font-medium">Stop positions are approximate (checked against OpenStreetMap).</span>
           </div>
         </Card>
 

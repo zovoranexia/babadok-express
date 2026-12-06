@@ -34,12 +34,12 @@ export interface Stop {
  * also calls at Soe, Kefamenanu and Atambua. Mota'ain (Indonesian post) and Batugade (Timorese post) are the border.
  */
 export const STOPS: readonly Stop[] = [
-  { code: "KPG", name: "Terminal Bimoku", city: "Kupang", country: "ID", kind: "terminal", timezone: TZ.WITA, zone: "WITA", lat: -10.1396, lng: 123.6446 },
+  { code: "KPG", name: "Terminal Bimoku", city: "Kupang", country: "ID", kind: "terminal", timezone: TZ.WITA, zone: "WITA", lat: -10.1397, lng: 123.6763 },
   { code: "SOE", name: "Soe", city: "Soe", country: "ID", kind: "terminal", timezone: TZ.WITA, zone: "WITA", lat: -9.8605, lng: 124.2833 },
   { code: "KEF", name: "Kefamenanu", city: "Kefa", country: "ID", kind: "terminal", timezone: TZ.WITA, zone: "WITA", lat: -9.4469, lng: 124.4786 },
   { code: "ATB", name: "Atambua", city: "Atambua", country: "ID", kind: "terminal", timezone: TZ.WITA, zone: "WITA", lat: -9.1062, lng: 124.8927 },
-  { code: "MOT", name: "PLBN Mota'ain", city: "Mota'ain", country: "ID", kind: "border", timezone: TZ.WITA, zone: "WITA", lat: -9.2087, lng: 124.9482 },
-  { code: "BTG", name: "Batugade Border (TL)", city: "Batugade", country: "TL", kind: "border", timezone: TZ.TLT, zone: "TLT", lat: -8.9486, lng: 125.0987 },
+  { code: "MOT", name: "PLBN Mota'ain", city: "Mota'ain", country: "ID", kind: "border", timezone: TZ.WITA, zone: "WITA", lat: -8.9599, lng: 124.9512 },
+  { code: "BTG", name: "Batugade Border (TL)", city: "Batugade", country: "TL", kind: "border", timezone: TZ.TLT, zone: "TLT", lat: -8.9584, lng: 124.953 },
   { code: "MLN", name: "Maliana", city: "Maliana", country: "TL", kind: "waypoint", timezone: TZ.TLT, zone: "TLT", lat: -8.9928, lng: 125.2192 },
   { code: "DIL", name: "Timor Plaza", city: "Dili", country: "TL", kind: "terminal", timezone: TZ.TLT, zone: "TLT", lat: -8.5529, lng: 125.544 },
 ] as const;
