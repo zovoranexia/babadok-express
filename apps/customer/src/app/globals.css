@@ -238,9 +238,11 @@ html:not([data-intro="seen"]) { --d: 2.1s; }
   filter: blur(1px);
   animation: blink 1.6s steps(1, end) infinite;
 }
-/* centres as fractions of bus.webp (1000 × 627): corner lamp (8.6 %, 76.2 %), main lamp (31.0 %, 80.2 %) */
-.glow-bus__lamp--corner { left: calc(8.7% - 3%); top: calc(76.2% - 4.8%); width: 6%; }
-.glow-bus__lamp--main   { left: calc(31% - 4.2%); top: calc(80.2% - 6.7%); width: 8.4%; }
+/* centres as fractions of the 1000 × 647 cut-outs. Facing left: main lamp (33.4 %, 80.1 %), corner lamp (8.8 %, 75.4 %). Facing right: (66.5 %, 79.9 %) and (91.0 %, 75.7 %). */
+.glow-bus[data-facing="left"] .glow-bus__lamp--corner { left: calc(8.8% - 3%); top: calc(75.4% - 4.6%); width: 6%; }
+.glow-bus[data-facing="left"] .glow-bus__lamp--main { left: calc(33.4% - 4.2%); top: calc(80.1% - 6.5%); width: 8.4%; }
+.glow-bus[data-facing="right"] .glow-bus__lamp--corner { left: calc(91% - 3%); top: calc(75.7% - 4.6%); width: 6%; }
+.glow-bus[data-facing="right"] .glow-bus__lamp--main { left: calc(66.5% - 4.2%); top: calc(79.9% - 6.5%); width: 8.4%; }
 
 /* a page that ends in a full-bleed section sits directly on the footer: no gap */
 main:has(.flush-footer) + footer { margin-top: 0; }

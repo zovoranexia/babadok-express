@@ -253,10 +253,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       <span className="absolute left-5 top-4 z-10 hidden" />
                       <span className="absolute right-4 top-4 z-10 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur">{r.hours}</span>
                       <Image
-                        src="/brand/bus.webp"
+                        src="/brand/bus-left.webp"
                         alt=""
                         width={1000}
-                        height={627}
+                        height={647}
                         sizes="(min-width: 1024px) 200px, 55vw"
                         className="pointer-events-none absolute -bottom-3 -right-5 z-10 w-[62%] max-w-none transition duration-500 group-hover:-translate-x-2 group-hover:scale-[1.04]"
                       />
@@ -268,7 +268,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         <p className="mt-1 text-sm font-semibold text-ink-500">{p.idrLabel}</p>
                       </div>
                       <span className="flex items-center gap-1 text-sm font-bold text-ink-700 group-hover:text-brand-700">
-                        <span className="max-xl:sr-only min-[640px]:max-lg:not-sr-only">{t("landing.viewDepartures")}</span>
+                        <span className="lg:max-[1535px]:sr-only">{t("landing.viewDepartures")}</span>
                         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                       </span>
                     </div>
@@ -298,7 +298,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   {s.note ? <span className="mt-0.5 whitespace-nowrap text-[11px] text-brand-200/70">{s.note}</span> : null}
                 </span>
               ))}
-              <Image src="/brand/bus.webp" alt="" width={1000} height={627} sizes="120px" className="route-bus absolute top-[1.1rem] w-[7rem] drop-shadow-[0_10px_14px_rgba(0,0,0,0.4)]" />
+              <Image src="/brand/bus-right.webp" alt="" width={1000} height={647} sizes="120px" className="route-bus absolute top-[1.1rem] w-[7rem] drop-shadow-[0_10px_14px_rgba(0,0,0,0.4)]" />
             </div>
 
             <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -367,25 +367,35 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
           <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.25fr]">
             {/* headline fare */}
-            <Reveal className="night-backdrop relative isolate flex flex-col overflow-hidden rounded-3xl p-8 text-white shadow-lift">
+            <Reveal className="night-backdrop relative isolate flex min-h-[32rem] flex-col overflow-hidden rounded-3xl p-8 text-white shadow-lift">
               <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-flame-400/25 blur-3xl" />
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-flame-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink-950">
-                <Utensils className="h-3.5 w-3.5" aria-hidden />
-                {t("facility.lunch")}
-              </span>
-              <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-brand-200">{t("fares.oneWay")}</p>
-              <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
-                <div>
-                  <p className="font-display text-6xl font-extrabold leading-none tracking-tight">${f.oneWay.usd}</p>
-                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-flame-200">{t("fares.fromDili")}</p>
+              {/* close-up of the coach, half-transparent so it melts into the blue */}
+              <Image
+                src="/brand/bus-left.webp"
+                alt=""
+                width={1000}
+                height={647}
+                sizes="(min-width: 1024px) 760px, 140vw"
+                className="pointer-events-none absolute -bottom-6 -right-[30%] z-0 w-[150%] max-w-none opacity-55 [mask-image:linear-gradient(to_top,#000_45%,transparent_92%)] sm:-right-[22%] sm:w-[125%] lg:-right-[26%] lg:w-[135%]"
+              />
+              <div className="relative z-10">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-flame-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink-950">
+                  <Utensils className="h-3.5 w-3.5" aria-hidden />
+                  {t("facility.lunch")}
+                </span>
+                <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-brand-200">{t("fares.oneWay")}</p>
+                <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
+                  <div>
+                    <p className="font-display text-6xl font-extrabold leading-none tracking-tight">${f.oneWay.usd}</p>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-flame-200">{t("fares.fromDili")}</p>
+                  </div>
+                  <div>
+                    <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-flame-300">{idr(f.oneWay.idr)}</p>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-flame-200">{t("fares.fromKupang")}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-flame-300">{idr(f.oneWay.idr)}</p>
-                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-flame-200">{t("fares.fromKupang")}</p>
-                </div>
+                <p className="mt-4 text-brand-100/85">{t("fares.oneWayNote")}</p>
               </div>
-              <p className="mt-4 text-brand-100/85">{t("fares.oneWayNote")}</p>
-              <Image src="/brand/bus.webp" alt="" width={1000} height={627} sizes="380px" className="pointer-events-none mt-auto -mb-6 ml-auto w-[92%] max-w-none translate-x-8 pt-8" />
             </Reveal>
 
             {/* the price list */}
@@ -605,7 +615,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </svg>
               <div className="plx absolute inset-x-0" style={{ bottom: "6%", "--so": "var(--sp)", "--x": "-50px", "--s": 0.06 } as React.CSSProperties}>
                 <GlowBus>
-                  <Image src="/brand/bus.webp" alt="" width={1000} height={627} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
+                  <Image src="/brand/bus-left.webp" alt="" width={1000} height={647} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
                 </GlowBus>
               </div>
             </div>
