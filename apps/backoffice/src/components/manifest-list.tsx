@@ -39,7 +39,7 @@ export function ManifestList() {
                 <Card className="flex flex-wrap items-center justify-between gap-4 p-4 transition hover:ring-flame-500">
                   <div>
                     <p className="font-display text-2xl font-extrabold leading-none">{t.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-flame-600" aria-hidden /> {t.to.city}</p>
-                    <p className="mt-1 text-sm font-semibold tabular-nums text-ink-500">{formatDateIn(t.departsAt, t.from.zone, "en-GB")} · {formatTimeIn(t.departsAt, t.from.zone)} {t.from.zone} · {t.busPlate} · {t.busClass.toLowerCase()}</p>
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-ink-500">{formatDateIn(t.departsAt, t.from.zone, "en-GB")} · {formatTimeIn(t.departsAt, t.from.zone)} {t.from.zone} · {t.busPlate}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <Badge tone={r.bookings.passengers ? "gold" : "gray"}>{r.bookings.passengers} passengers</Badge>

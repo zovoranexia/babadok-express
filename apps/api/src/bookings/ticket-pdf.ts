@@ -100,12 +100,12 @@ export async function renderTicketPdf(input: TicketInput): Promise<Buffer> {
     };
     field(36, 430, t("ticket.passengerLabel"), p.fullName, 330);
     field(380, 430, t("ticket.seat"), p.seat, 80);
-    field(470, 430, t("search.busClass"), t(trip.busClass === "EXECUTIVE" ? "search.executive" : "search.economy"), 100);
     field(36, 474, t("ticket.reference"), input.reference, 160);
     field(204, 474, t("ticket.bus"), trip.busPlate, 160);
     field(380, 474, t("search.operator"), trip.operator.name, 190);
     field(36, 518, t("passenger.nationality"), p.nationality, 160);
     field(204, 518, t("ticket.passportLabel"), p.passportMasked, 160);
+    if (trip.facilities.includes("LUNCH")) field(380, 518, t("nav.services"), t("facility.lunch"), 190);
 
     // ── passport status ──
     const st = STATUS_STYLE[p.passportStatus];

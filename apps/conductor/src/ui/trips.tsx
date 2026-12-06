@@ -74,7 +74,7 @@ export function Trips({ onOpen }: { onOpen: (t: TripSummary) => void }) {
                     <span className="text-ink-300"> → </span>
                     {clock(trip.arrivesAt, trip.to.zone)} {trip.to.zone}
                   </p>
-                  <p className="text-xs font-medium text-ink-500">{trip.busPlate} · {trip.busClass.toLowerCase()} · {fmtDuration(Math.round((+new Date(trip.arrivesAt) - +new Date(trip.departsAt)) / 60000))}</p>
+                  <p className="text-xs font-medium text-ink-500">{trip.busPlate} · {fmtDuration(Math.round((+new Date(trip.arrivesAt) - +new Date(trip.departsAt)) / 60000))}</p>
                 </div>
                 <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold uppercase", ready ? "bg-emerald-100 text-emerald-800" : "bg-flame-100 text-flame-700")}>{ready ? t("conductor.readyOffline") : t("conductor.notDownloaded")}</span>
               </div>

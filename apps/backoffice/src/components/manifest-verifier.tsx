@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Download, FileSpreadsheet, FileText, FileType2, Loader2, ShieldAlert, ShieldCheck, ShieldQuestion, X, ZoomIn } from "lucide-react";
+import { ArrowLeft, Check, FileSpreadsheet, FileText, FileType2, Loader2, ShieldAlert, ShieldCheck, ShieldQuestion, X, ZoomIn } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { MIN_PASSPORT_VALIDITY_MONTHS, formatTimeIn, isPassportValidForTravel, localDateKey } from "@babadok/shared";

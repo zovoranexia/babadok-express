@@ -13,8 +13,6 @@ export interface SearchDefaults {
   date: string;
   returnDate?: string;
   pax: number;
-  cls?: string;
-  operator?: string;
 }
 
 interface Props {
@@ -22,13 +20,12 @@ interface Props {
   defaults: SearchDefaults;
   minDate: string;
   variant?: "hero" | "side";
-  operators?: ReadonlyArray<{ id: string; name: string }>;
 }
 
 const field =
   "h-12 w-full rounded-xl border border-ink-900/12 bg-mist-50 px-3 text-[15px] font-medium text-ink-900 outline-none transition hover:border-brand-500/40 focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-500/20";
 
-export function SearchForm({ locale, defaults, minDate, variant = "hero", operators = [] }: Props) {
+export function SearchForm({ locale, defaults, minDate, variant = "hero" }: Props) {
   const t = createT(locale);
   const router = useRouter();
   const uid = useId();
@@ -38,8 +35,6 @@ export function SearchForm({ locale, defaults, minDate, variant = "hero", operat
   const [date, setDate] = useState(defaults.date);
   const [returnDate, setReturnDate] = useState(defaults.returnDate ?? "");
   const [pax, setPax] = useState(defaults.pax);
-  const [cls, setCls] = useState(defaults.cls ?? "");
-  const [operator, setOperator] = useState(defaults.operator ?? "");
 
   const hero = variant === "hero";
 
@@ -47,8 +42,6 @@ export function SearchForm({ locale, defaults, minDate, variant = "hero", operat
     e.preventDefault();
     const q = new URLSearchParams({ from, to, date, pax: String(pax) });
     if (trip === "round" && returnDate) q.set("return", returnDate);
-    if (cls) q.set("class", cls);
-    if (operator) q.set("operator", operator);
     router.push(`/${locale}/search?${q.toString()}`);
   }
 

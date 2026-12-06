@@ -238,7 +238,7 @@ function TripSummary({ trip, intl, t }: { trip: Departure; intl: string; t: Retu
   const other = (z: "WITA" | "TLT") => (z === "WITA" ? "TLT" : "WITA");
   return (
     <section className="night-backdrop overflow-hidden rounded-2xl p-6 text-white shadow-card">
-      <p className="text-xs font-bold uppercase tracking-wider text-flame-300">{trip.operator.name} · {t(trip.busClass === "EXECUTIVE" ? "search.executive" : "search.economy")} · {formatDateIn(trip.departsAt, trip.from.zone, intl)}</p>
+      <p className="text-xs font-bold uppercase tracking-wider text-flame-300">{trip.operator.name} · {formatDateIn(trip.departsAt, trip.from.zone, intl)}</p>
       <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div>
           <p className="font-display text-4xl font-extrabold tabular-nums">{formatTimeIn(trip.departsAt, trip.from.zone)}<span className="ml-1 text-base text-flame-300">{trip.from.zone}</span></p>

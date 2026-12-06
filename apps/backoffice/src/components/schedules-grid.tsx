@@ -78,8 +78,7 @@ export function SchedulesGrid({ role }: { role: Role }) {
                       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)]">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge tone={t.busClass === "EXECUTIVE" ? "gold" : "gray"}>{t.busClass.toLowerCase()}</Badge>
-                            {t.crossesBorder ? <Badge tone="amber"><Landmark className="h-3 w-3" aria-hidden />border</Badge> : null}
+                                                        {t.crossesBorder ? <Badge tone="amber"><Landmark className="h-3 w-3" aria-hidden />border</Badge> : null}
                             <span className="text-xs font-semibold text-ink-500">{t.operator.name}</span>
                           </div>
                           <p className="mt-2 font-display text-2xl font-extrabold leading-none">{t.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-flame-600" aria-hidden /> {t.to.city}</p>

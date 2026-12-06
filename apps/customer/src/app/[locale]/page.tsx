@@ -395,8 +395,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <thead>
                   <tr className="bg-mist-100 text-xs font-bold uppercase tracking-[0.16em] text-ink-500">
                     <th scope="col" className="px-6 py-4" />
-                    <th scope="col" className="px-4 py-4 text-right">{t("fares.fromDili")} · USD</th>
-                    <th scope="col" className="px-6 py-4 text-right">{t("fares.fromKupang")} · IDR</th>
+                    <th scope="col" className="px-3 py-4 text-right sm:px-4">{t("fares.fromDili")} <span className="hidden sm:inline">· USD</span></th>
+                    <th scope="col" className="px-4 py-4 text-right sm:px-6">{t("fares.fromKupang")} <span className="hidden sm:inline">· IDR</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ink-900/8">
@@ -407,12 +407,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     { label: t("fares.atambua"), note: t("fares.atambuaNote"), usd: f.diliAtambua.usd, rp: f.kupangAtambua.idr },
                   ].map((r) => (
                     <tr key={r.label}>
-                      <th scope="row" className="px-6 py-5 align-top font-normal">
+                      <th scope="row" className="px-4 py-5 align-top font-normal sm:px-6">
                         <span className="block font-display text-base font-bold text-ink-950">{r.label}</span>
                         <span className="mt-0.5 block text-sm text-ink-500">{r.note}</span>
                       </th>
-                      <td className="px-4 py-5 text-right align-top font-display text-2xl font-extrabold tabular-nums text-brand-700">${r.usd}</td>
-                      <td className="px-6 py-5 text-right align-top font-display text-2xl font-extrabold tabular-nums text-ink-800">{idr(r.rp)}</td>
+                      <td className="whitespace-nowrap px-3 py-5 text-right align-top font-display text-xl font-extrabold tabular-nums text-brand-700 sm:px-4 sm:text-2xl">${r.usd}</td>
+                      <td className="whitespace-nowrap px-4 py-5 text-right align-top font-display text-xl font-extrabold tabular-nums text-ink-800 sm:px-6 sm:text-2xl">{idr(r.rp)}</td>
                     </tr>
                   ))}
                 </tbody>

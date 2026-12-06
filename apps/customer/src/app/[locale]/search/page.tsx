@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SearchX, TriangleAlert } from "lucide-react";
-import { STOPS, createT, isLocale, localDateKey, stopByCode, type Locale } from "@babadok/shared";
+import { createT, isLocale, localDateKey, stopByCode, type Locale } from "@babadok/shared";
 import { SearchForm } from "@/components/search-form";
 import { PageHero } from "@/components/page-hero";
 import { TripCard } from "@/components/trip-card";
@@ -25,14 +25,10 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   const date = one(sp.date) ?? localDateKey(new Date(Date.now() + 86_400_000), "WITA");
   const returnDate = one(sp.return);
   const pax = Math.min(6, Math.max(1, Number(one(sp.pax) ?? 1) || 1));
-  const cls = one(sp.class);
-  const operator = one(sp.operator);
 
   const validStops = !!stopByCode(from) && !!stopByCode(to) && from !== to;
 
   const base: Record<string, string> = { passengers: String(pax) };
-  if (cls) base.class = cls;
-  if (operator) base.operator = operator;
 
   const [outbound, inbound] = await Promise.all([
     validStops ? searchDepartures({ ...base, from, to, date }) : Promise.resolve(null),
@@ -54,7 +50,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
             locale={locale}
             variant="side"
             minDate={today}
-            defaults={{ from, to, date, returnDate, pax, cls, operator }}
+            defaults={{ from, to, date, returnDate, pax }}
           />
           <p className="mt-3 text-center text-xs text-ink-500">{t("landing.clockNote")}</p>
         </aside>
