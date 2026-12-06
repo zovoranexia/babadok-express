@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowRight, CalendarClock, Check, CircleAlert, Download, Loader2, ShieldAlert, ShieldCheck, ShieldQuestion, TriangleAlert, Undo2, X } from "lucide-react";
+import { ArrowRight, CalendarClock, Check, CircleAlert, Download, Loader2, SearchX, ShieldAlert, ShieldCheck, ShieldQuestion, TriangleAlert, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { LOCALE_LABELS, createT, formatDateIn, formatDuration, formatTimeIn, type Locale, type TranslationKey } from "@babadok/shared";
 import { QrImage } from "@/components/qr-image";
+import { StatusPanel } from "@/components/status-panel";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { API_URL, type Departure } from "@/lib/api";
 import { api, moneyLabel, tokenFor, type PassportStatus, type PublicBooking } from "@/lib/bookings";
@@ -69,10 +70,15 @@ export function TicketView({ locale, reference }: { locale: Locale; reference: s
 
   if (error) {
     return (
-      <div role="alert" className="rounded-2xl bg-danger-50 p-8 text-danger-700">
-        <p className="font-semibold">{t("common.error")}</p>
-        <Link href={`/${locale}/account`} className="mt-2 inline-block underline">{t("account.title")}</Link>
-      </div>
+<StatusPanel
+        tone="warn"
+        icon={<SearchX className="h-8 w-8" aria-hidden />}
+        title={t("notFound.bookingTitle")}
+        body={t("notFound.bookingBody")}
+      >
+        <Link href={`/${locale}/account`} className={buttonVariants({ variant: "gold" })}>{t("account.title")}</Link>
+        <Link href={`/${locale}#book`} className={buttonVariants({ variant: "outline" })}>{t("notFound.search")}</Link>
+      </StatusPanel>
     );
   }
   if (!b) return <p className="animate-pulse-soft text-ink-500">{t("common.loading")}</p>;

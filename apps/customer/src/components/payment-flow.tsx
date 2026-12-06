@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowRight, Banknote, Building2, CreditCard, Loader2, QrCode, Smartphone, Timer, TriangleAlert } from "lucide-react";
+import { ArrowRight, Banknote, Building2, CreditCard, Loader2, QrCode, SearchX, Smartphone, Timer, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createT, formatIdr, formatRate, formatTimeIn, formatUsd, splitCheckout, type Locale } from "@babadok/shared";
 import { QrImage } from "@/components/qr-image";
-import { Button } from "@/components/ui/button";
+import { StatusPanel } from "@/components/status-panel";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { ApiError, api, tokenFor, type Instructions, type PaymentMethod, type PublicBooking } from "@/lib/bookings";
 import { cn } from "@/lib/utils";
 
@@ -133,10 +134,15 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
 
   if (loadError) {
     return (
-      <div role="alert" className="rounded-2xl bg-danger-50 p-8 text-danger-700">
-        <p className="font-semibold">{t("common.error")}</p>
-        <Link href={`/${locale}/account`} className="mt-2 inline-block underline">{t("account.title")}</Link>
-      </div>
+<StatusPanel
+        tone="warn"
+        icon={<SearchX className="h-8 w-8" aria-hidden />}
+        title={t("notFound.bookingTitle")}
+        body={t("notFound.bookingBody")}
+      >
+        <Link href={`/${locale}/account`} className={buttonVariants({ variant: "gold" })}>{t("account.title")}</Link>
+        <Link href={`/${locale}#book`} className={buttonVariants({ variant: "outline" })}>{t("notFound.search")}</Link>
+      </StatusPanel>
     );
   }
   if (!booking) return <p className="animate-pulse-soft text-ink-500">{t("common.loading")}</p>;

@@ -342,6 +342,14 @@ export const tet: Dictionary = {
     q5: "Bele rezerva ba-mai ka ba grupu?",
     a5: "Bele. Iha bilete ba-mai no presu grupu ba viajante 10: haruka mensajen ba ami iha WhatsApp.",
   },
+  notFound: {
+    title: "Pájina la hetan",
+    body: "Ligasaun bele sala, ka pájina muda ona. Hahú fali husi pájina inísiu ka buka pártida.",
+    home: "Fila ba pájina inísiu",
+    search: "Buka pártida",
+    bookingTitle: "Ami la hetan rezerva ida ne'e",
+    bookingBody: "Verifika kódigu rezerva, no loke iha navegadór hanesan ne'ebé ita uza atu rezerva. Viajen ne'ebé rai hela iha Viajen Hau-nian.",
+  },
   conductor: {
     appName: "Babadok Kondutór",
     signIn: "Tama",

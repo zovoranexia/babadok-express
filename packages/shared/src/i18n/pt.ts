@@ -337,6 +337,14 @@ export const pt: Dictionary = {
     q5: "Posso reservar ida e volta ou para um grupo?",
     a5: "Sim. Há bilhetes de ida e volta e tarifa de grupo para 10 viajantes: escreva-nos por WhatsApp para combinar.",
   },
+  notFound: {
+    title: "Não foi possível encontrar esta página",
+    body: "A ligação pode estar errada ou a página mudou de sítio. Recomece na página inicial ou pesquise uma partida.",
+    home: "Voltar ao início",
+    search: "Procurar partidas",
+    bookingTitle: "Não encontrámos esta reserva",
+    bookingBody: "Confirme a referência da reserva e abra-a no mesmo navegador em que reservou. As suas viagens guardadas estão em As minhas viagens.",
+  },
   conductor: {
     appName: "Babadok Cobrador",
     signIn: "Entrar",

@@ -4,6 +4,7 @@ import { ArrowRight, Bus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LOCALE_LABELS, createT, formatDateIn, formatTimeIn, type Locale, type TranslationKey } from "@babadok/shared";
+import { StatusPanel } from "@/components/status-panel";
 import { buttonVariants } from "@/components/ui/button";
 import { api, loadStored, type PublicBooking } from "@/lib/bookings";
 import { cn } from "@/lib/utils";
@@ -32,11 +33,9 @@ export function AccountList({ locale }: { locale: Locale }) {
     <div className="space-y-5">
       <p className="rounded-xl bg-flame-100 px-4 py-3 text-sm font-semibold text-flame-700">{t("account.notice")}</p>
       {items.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-ink-900/15 bg-white p-10 text-center">
-          <Bus className="h-10 w-10 text-flame-600" aria-hidden />
-          <p className="font-semibold text-ink-700">{t("account.empty")}</p>
-          <Link href={`/${locale}#book`} className={buttonVariants({ variant: "gold" })}>{t("nav.bookNow")}</Link>
-        </div>
+        <StatusPanel icon={<Bus className="h-8 w-8" aria-hidden />} title={t("account.title")} body={t("account.empty")}>
+          <Link href={`/${locale}#book`} className={buttonVariants({ variant: "gold", size: "lg" })}>{t("nav.bookNow")}</Link>
+        </StatusPanel>
       ) : (
         <ul className="space-y-4">
           {items.map((b) => (

@@ -337,6 +337,14 @@ export const id: Dictionary = {
     q5: "Bisakah memesan pulang-pergi atau rombongan?",
     a5: "Bisa. Tiket pulang-pergi dan tarif rombongan 10 orang tersedia: hubungi kami lewat WhatsApp untuk mengaturnya.",
   },
+  notFound: {
+    title: "Halaman tidak ditemukan",
+    body: "Tautannya mungkin salah, atau halamannya sudah pindah. Mulai lagi dari beranda atau cari jadwal keberangkatan.",
+    home: "Kembali ke beranda",
+    search: "Cari keberangkatan",
+    bookingTitle: "Pemesanan ini tidak ditemukan",
+    bookingBody: "Periksa kode pemesanan, dan buka di peramban yang sama dengan saat memesan. Perjalanan yang tersimpan ada di Perjalanan saya.",
+  },
   conductor: {
     appName: "Babadok Kondektur",
     signIn: "Masuk",

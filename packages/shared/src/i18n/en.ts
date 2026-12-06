@@ -335,6 +335,14 @@ export const en = {
     q5: "Can I book a round trip or a group?",
     a5: "Yes. Round-trip tickets and group rates for 10 travellers are available: message us on WhatsApp to arrange them.",
   },
+  notFound: {
+    title: "This page could not be found",
+    body: "The link may be wrong, or the page has moved. Start again from the home page or search for a departure.",
+    home: "Back to home",
+    search: "Search departures",
+    bookingTitle: "We could not find this booking",
+    bookingBody: "Check the booking reference, and open it in the same browser you booked with. Your saved trips are listed under My trips.",
+  },
   conductor: {
     appName: "Babadok Conductor",
     signIn: "Sign in",
