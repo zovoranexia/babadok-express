@@ -1,9 +1,8 @@
 /**
  * Canonical stop catalogue for the Dili ⇄ Kupang corridor (via the Mota'ain border).
  *
- * NOTE: coordinates are approximate placeholders suitable for map pins and ETA
- * estimation. Operations staff correct them via the Route & Schedule configurator
- * (stored as PostGIS geography(Point,4326) in the `stops` table).
+ * NOTE: coordinates are approximate (checked against OpenStreetMap) and suitable for map pins and ETA
+ * estimation; the `stops` table (PostGIS geography(Point,4326)) mirrors them via migrations.
  */
 
 export type Country = "ID" | "TL";
