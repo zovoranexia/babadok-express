@@ -41,9 +41,9 @@ export function RouteMap({ stops, buses = [], height = 420, className, label }: 
     g.clearLayers();
     const { stops: s, buses: b } = latest.current;
     if (s.length > 1) L.polyline(s.map((x) => [x.lat, x.lng] as [number, number]), { color: "#174DB4", weight: 5, opacity: 0.85 }).addTo(g);
-    for (const x of s) {
-      L.marker([x.lat, x.lng], { icon: L.divIcon({ className: "", html: `<div class="bb-pin ${x.kind}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] }), title: x.name })
-        .bindTooltip(`<b>${escapeHtml(x.name)}</b>${x.note ? `<br>${escapeHtml(x.note)}` : ""}`, { direction: "top", offset: [0, -8] })
+    for (const x of groupPins(s)) {
+      L.marker([x.lat, x.lng], { icon: L.divIcon({ className: "", html: `<div class="bb-pin ${x.kind}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] }), title: x.title })
+        .bindTooltip(`<b>${escapeHtml(x.title)}</b>${x.lines.map((l) => `<br>${escapeHtml(l)}`).join("")}`, { direction: "top", offset: [0, -8] })
         .addTo(g);
     }
     for (const x of b) {
@@ -82,6 +82,37 @@ export function RouteMap({ stops, buses = [], height = 420, className, label }: 
   useEffect(draw, [stops, buses]);
 
   return <div ref={el} role="img" aria-label={label} style={{ height }} className={cn("w-full bg-mist-100", className)} />;
+}
+
+/**
+ * One pin per place. The two sides of a border crossing (Mota'ain and Batugade) are a few hundred metres apart, so on the
+ * map they would sit on top of each other; they are drawn as a single border pin that lists both posts.
+ */
+const BORDER_MERGE_KM = 1.5;
+function groupPins(stops: MapStop[]): Array<{ lat: number; lng: number; kind: MapStop["kind"]; title: string; lines: string[] }> {
+  const km = (a: MapStop, b: MapStop) => {
+    const k = 111.32;
+    return Math.hypot((a.lat - b.lat) * 110.57, (a.lng - b.lng) * k * Math.cos(((a.lat + b.lat) / 2) * (Math.PI / 180)));
+  };
+  const out: ReturnType<typeof groupPins> = [];
+  for (let i = 0; i < stops.length; i++) {
+    const x = stops[i]!;
+    const next = stops[i + 1];
+    if (x.kind === "border" && next?.kind === "border" && km(x, next) < BORDER_MERGE_KM) {
+      const city = x.name.replace(/^PLBN\s+/i, "").replace(/\s*border.*$/i, "").trim() || x.name;
+      out.push({
+        lat: (x.lat + next.lat) / 2,
+        lng: (x.lng + next.lng) / 2,
+        kind: "border",
+        title: `${city} border`,
+        lines: [x, next].map((p) => (p.note ? `${p.name} — ${p.note.replace(/^Border post · /, "")}` : p.name)),
+      });
+      i++;
+    } else {
+      out.push({ lat: x.lat, lng: x.lng, kind: x.kind, title: x.name, lines: x.note ? [x.note] : [] });
+    }
+  }
+  return out;
 }
 
 /** Stop names come from an admin-editable catalogue; never inject them into HTML unescaped. */
