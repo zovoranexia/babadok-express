@@ -70,7 +70,7 @@ export function RouteEditor({ role }: { role: Role }) {
 
   return (
     <div>
-      <PageTitle title="Routes & fares" sub="Kupang ⇄ Atambua ⇄ Mota'ain border (ID ⇄ TL) ⇄ Atabae ⇄ Liquiçá ⇄ Dili">
+      <PageTitle title="Routes & fares" sub="Kupang ⇄ Atambua ⇄ Mota'ain (ID) ⇄ Batugade (TL) ⇄ Atabae ⇄ Liquiçá ⇄ Dili">
         {canEdit ? (
           <Button onClick={save} disabled={!dirty || busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Save changes</Button>
         ) : <Badge tone="gray">read-only for your role</Badge>}
