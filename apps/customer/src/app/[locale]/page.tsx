@@ -128,35 +128,67 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* ───────────── Hero ───────────── */}
       <ScrollScene as="section" className="night-backdrop relative isolate overflow-hidden text-white">
-        {/* the coach itself, cut out and lit: it drives in, idles with a slow float, its headlights blink, and rings turn behind it */}
-        <div className="relative -z-10 mx-auto mt-4 aspect-[1000/700] w-[92%] max-w-[640px] lg:mt-0 lg:absolute lg:right-[2%] lg:top-[10%] lg:mx-0 lg:w-[48%] lg:max-w-[760px]">
-          <svg aria-hidden viewBox="0 0 1000 1000" className="ring-pulse pointer-events-none absolute left-1/2 top-[50%] h-[128%] w-auto -translate-x-1/2 -translate-y-1/2 overflow-visible">
+        {/* The hero stage: a soft halo, an orbit under the coach, a moving road and the coach itself.
+            The coach settles in once, then idles; a glint sweeps its paint every few seconds and the headlights blink. */}
+        <div className="relative -z-10 mx-auto mb-20 mt-4 aspect-[1000/700] w-[92%] max-w-[640px] lg:absolute lg:right-[2%] lg:top-[10%] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[48%] lg:max-w-[760px]">
+          <div aria-hidden className="hero-halo absolute inset-[-4%] rounded-full bg-[radial-gradient(closest-side,rgb(255_148_75/0.40),rgb(37_99_214/0.42)_50%,transparent_72%)] blur-xl" />
+
+          <svg aria-hidden viewBox="0 0 1000 700" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
             <defs>
-              <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#ff944b" />
-                <stop offset="1" stopColor="#f26b21" stopOpacity="0.2" />
+              <linearGradient id="orbit-a" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#ff944b" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#ff944b" />
+                <stop offset="1" stopColor="#f26b21" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="road-fade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fff" stopOpacity="0" />
+                <stop offset="0.2" stopColor="#fff" stopOpacity="0.65" />
+                <stop offset="0.8" stopColor="#fff" stopOpacity="0.65" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <g className="ring-turn" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="url(#ringg)" strokeLinecap="round">
-              <circle cx="500" cy="500" r="330" strokeWidth="9" pathLength="100" strokeDasharray="62 38" />
-              <circle cx="500" cy="500" r="395" strokeWidth="3" pathLength="100" strokeDasharray="30 70" />
-            </g>
-            <g className="ring-turn-rev" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="#fff" strokeOpacity="0.35" strokeLinecap="round">
-              <circle cx="500" cy="500" r="455" strokeWidth="2" pathLength="100" strokeDasharray="22 78" />
-            </g>
+            {/* a platform of two orbit lines under the coach: only their lower arcs show below the wheels */}
+            <ellipse cx="500" cy="622" rx="478" ry="66" fill="none" stroke="url(#orbit-a)" strokeWidth="3.5" strokeLinecap="round" pathLength="400" strokeDasharray="130 70" className="orbit" />
+            <ellipse cx="500" cy="622" rx="520" ry="92" fill="none" stroke="#fff" strokeOpacity="0.32" strokeWidth="1.6" strokeLinecap="round" pathLength="400" strokeDasharray="46 154" className="orbit-rev" />
           </svg>
-          {/* light on the road under the coach, and a few streaks trailing behind it */}
-          <div aria-hidden className="absolute inset-x-[8%] bottom-[7%] h-[14%] rounded-[50%] bg-flame-400/25 blur-2xl" />
-          {[["70%", "0s", "26%"], ["79%", "0.9s", "34%"], ["87%", "1.7s", "20%"]].map(([top, delay, w]) => (
-            <span key={top} aria-hidden className="speed-line absolute right-[-4%] h-px bg-gradient-to-l from-white/70 to-transparent" style={{ top, width: w, animationDelay: delay }} />
-          ))}
+
+          {/* soft contact shadow */}
+          <div aria-hidden className="absolute inset-x-[10%] bottom-[5%] h-[9%] rounded-[50%] bg-brand-950/70 blur-xl" />
+
           <div className="plx absolute inset-x-0 bottom-[9%]" style={{ "--y": "40px", "--x": "-60px", "--s": 0.05 } as React.CSSProperties}>
-            <div className="bus-enter">
+            <div className="bus-settle">
               <div className="bus-float">
                 <GlowBus>
-                  <Image src="/brand/bus-left-clear.webp" alt={busAlt} width={1000} height={647} priority sizes="(min-width: 1024px) 48vw, 100vw" className="relative h-auto w-full drop-shadow-[0_24px_30px_rgba(2,10,40,0.45)]" />
+                  <Image src="/brand/bus-left-clear.webp" alt={busAlt} width={1000} height={647} priority sizes="(min-width: 1024px) 48vw, 100vw" className="relative h-auto w-full drop-shadow-[0_22px_26px_rgba(2,10,40,0.45)]" />
+                  <span aria-hidden className="bus-glint" />
                 </GlowBus>
               </div>
+            </div>
+          </div>
+
+          {/* glass chips */}
+          <div className="plx absolute -bottom-16 right-[2%] max-lg:right-0" style={{ "--y": "-30px" } as React.CSSProperties}>
+            <div className="rise rounded-2xl bg-white/12 px-5 py-3.5 text-white shadow-lift ring-1 ring-white/25 backdrop-blur-xl" style={{ "--rd": "1.1s" } as React.CSSProperties}>
+              <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-flame-300">
+                <Clock className="h-3.5 w-3.5" aria-hidden />
+                {t("trip.departs")}
+              </p>
+              <p className="mt-1.5 font-display text-[17px] font-extrabold tabular-nums leading-tight">
+                Dili 07:00 <span className="text-flame-300">TLT</span>
+              </p>
+              <p className="font-display text-[17px] font-extrabold tabular-nums leading-tight">
+                Kupang 07:00 <span className="text-brand-200">WITA</span>
+              </p>
+            </div>
+          </div>
+          <div className="plx absolute -bottom-12 left-[0%] max-sm:hidden" style={{ "--y": "-20px" } as React.CSSProperties}>
+            <div className="rise flex items-center gap-3 rounded-2xl bg-white/12 px-4 py-3 text-white shadow-lift ring-1 ring-white/25 backdrop-blur-xl" style={{ "--rd": "1.3s" } as React.CSSProperties}>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame-500 text-ink-950"><Wifi className="h-4 w-4" aria-hidden /></span>
+              <span className="text-[13px] font-semibold leading-snug">
+                {t("facility.wifi")} · {t("facility.ac")}
+                <br />
+                <span className="text-flame-200">{t("facility.lunch")}</span>
+              </span>
             </div>
           </div>
         </div>
@@ -182,20 +214,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </div>
 
-          {/* floating chip beside the coach (desktop) */}
-          <div className="relative hidden lg:col-start-2 lg:block">
-            <div className="plx absolute bottom-[9%] right-[10%] rounded-2xl bg-white/95 px-5 py-4 text-ink-900 shadow-lift" style={{ "--y": "-40px" } as React.CSSProperties}>
-              <div className="rise" style={{ "--rd": "1s" } as React.CSSProperties}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-500">{t("trip.departs")}</p>
-                <p className="mt-1 font-display text-lg font-extrabold tabular-nums leading-tight">
-                  Dili 07:00 <span className="text-flame-700">TLT</span>
-                </p>
-                <p className="font-display text-lg font-extrabold tabular-nums leading-tight">
-                  Kupang 07:00 <span className="text-brand-600">WITA</span>
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </ScrollScene>
 

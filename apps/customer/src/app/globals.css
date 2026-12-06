@@ -178,6 +178,48 @@ html:not([data-intro="seen"]) { --d: 2.1s; }
 .bus-enter { animation: bus-in 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
 .bus-float { animation: float 6.5s ease-in-out infinite; animation-delay: calc(var(--d) + 1.6s); }
 
+
+/* ───────── Hero stage ───────── */
+@keyframes halo {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.05); }
+}
+.hero-halo { animation: halo 9s ease-in-out infinite; }
+
+/* dashes travel along the orbit ellipses; the road dashes slide to the right as the coach drives left */
+@keyframes orbit { to { stroke-dashoffset: -400; } }
+.orbit { animation: orbit 16s linear infinite; }
+.orbit-rev { animation: orbit 26s linear infinite reverse; }
+@keyframes road-run { to { stroke-dashoffset: -58; } }
+.road-run { animation: road-run 1s linear infinite; }
+
+/* the coach decelerates into place, out of a soft blur */
+@keyframes bus-settle {
+  from { opacity: 0; transform: translate3d(16%, 0, 0) scale(0.97); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.bus-settle { animation: bus-settle 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
+
+/* a band of light crosses the paint every few seconds; it is clipped to the coach's own silhouette */
+@keyframes glint {
+  0%       { background-position: 100% 0; }
+  32%, 100% { background-position: 0% 0; }
+}
+.bus-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: url("/brand/bus-left-clear.webp");
+  mask-image: url("/brand/bus-left-clear.webp");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.5) 50%, transparent 60%) 100% 0 / 280% 100% no-repeat;
+  animation: glint 7s ease-in-out infinite;
+  animation-delay: calc(var(--d) + 2.4s);
+}
+
 /* Streaks that trail the coach: they slide away to the right as it drives left */
 @keyframes streak {
   0%   { transform: translate3d(-30px, 0, 0); opacity: 0; }
