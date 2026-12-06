@@ -2,6 +2,7 @@ import { Controller, Get, Module } from "@nestjs/common";
 import { AdminController } from "./admin/admin.controller";
 import { AdminService } from "./admin/admin.service";
 import { NetworkService } from "./admin/network.service";
+import { TimetableService } from "./admin/timetable.service";
 import { TelemetryController } from "./admin/telemetry.controller";
 import { AuditService } from "./auth/audit.service";
 import { StaffGuard } from "./auth/auth.guard";
@@ -38,6 +39,6 @@ class HealthController {
 @Module({
   imports: [DbModule, RedisModule],
   controllers: [HealthController, CatalogController, SeatsController, PassengersController, BookingsController, AuthController, AdminController, TelemetryController, ConductorController, WorkersAdminController],
-  providers: [FxService, SeatEventsHub, BookingStore, SeatsService, ObjectStore, BookingsService, StaffService, StaffGuard, AuditService, NetworkService, JourneyStore, ConductorService, AdminService, CommsWorker, RetentionWorker, WorkersService],
+  providers: [FxService, SeatEventsHub, BookingStore, SeatsService, ObjectStore, BookingsService, StaffService, StaffGuard, AuditService, NetworkService, TimetableService, JourneyStore, ConductorService, AdminService, CommsWorker, RetentionWorker, WorkersService],
 })
 export class AppModule {}

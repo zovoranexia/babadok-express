@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException, type OnModuleInit } from "@nestjs/common";
 import { STOPS, haversineKm, localDateKey, stopByCode, type BusClass } from "@babadok/shared";
-import { BORDER_BUFFER_MIN, FULL_FARE_USD_CENTS, LEGS, TEMPLATES, findDeparture, invalidateNetworkCache, parseScheduleId, searchDepartures, setPlateResolver, type DepartureDto } from "../catalog/catalog.data";
+import { BORDER_BUFFER_MIN, FULL_FARE_USD_CENTS, LEGS, OPERATORS, findDeparture, setTemplates, invalidateNetworkCache, parseScheduleId, searchDepartures, setPlateResolver, templateForTrip, type DepartureDto } from "../catalog/catalog.data";
 import { DbService, PG, isPgError } from "../db/db.service";
 import { ensureSchedule } from "../db/schedules";
 
@@ -96,6 +96,34 @@ export class NetworkService implements OnModuleInit {
     for (const r of asg) this.assignments.set(r.id, { busId: r.bus_is_default ? undefined : r.bus_id, driverId: r.driver ?? undefined, conductorId: r.conductor ?? undefined });
 
     await this.loadNetwork();
+    await this.loadTemplates();
+  }
+
+  /** Read the editable timetable (departure templates and their skipped days) into the catalog. */
+  async loadTemplates() {
+    const rows = await this.db.query<{ id: string; direction: "ID_TO_TL" | "TL_TO_ID"; time: string; weekdays: number; plate_no: string; bus_class: BusClass; valid_from: string | null; valid_to: string | null }>(
+      `SELECT t.id, t.direction, to_char(t.depart_time, 'HH24:MI') AS time, t.weekdays, b.plate_no, t.bus_class,
+              to_char(t.valid_from, 'YYYY-MM-DD') AS valid_from, to_char(t.valid_to, 'YYYY-MM-DD') AS valid_to
+       FROM timetable_templates t JOIN buses b ON b.id = t.default_bus_id
+       ORDER BY t.direction, t.depart_time, t.valid_from NULLS FIRST`,
+    );
+    const skips = await this.db.query<{ template_id: string; day: string }>("SELECT template_id, to_char(service_date, 'YYYY-MM-DD') AS day FROM timetable_exceptions");
+    const byTemplate = new Map<string, Set<string>>();
+    for (const s of skips) (byTemplate.get(s.template_id) ?? byTemplate.set(s.template_id, new Set()).get(s.template_id)!).add(s.day);
+    setTemplates(
+      rows.map((r) => ({
+        id: r.id,
+        direction: r.direction,
+        time: r.time,
+        cls: r.bus_class,
+        operator: OPERATORS[0],
+        bus: r.plate_no,
+        weekdays: r.weekdays,
+        validFrom: r.valid_from,
+        validTo: r.valid_to,
+        skip: byTemplate.get(r.id) ?? new Set<string>(),
+      })),
+    );
   }
 
   private async loadNetwork() {
@@ -125,7 +153,7 @@ export class NetworkService implements OnModuleInit {
   private defaultBusFor(scheduleId: string): Bus | undefined {
     const p = parseScheduleId(scheduleId);
     if (!p) return undefined;
-    const tpl = TEMPLATES.find((t) => t.direction === p.direction && t.time === p.time && t.cls === p.cls);
+    const tpl = templateForTrip(p.direction, p.time, p.cls, p.date);
     return tpl ? this.buses.find((b) => b.plate === tpl.bus) : undefined;
   }
 

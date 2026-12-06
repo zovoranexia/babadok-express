@@ -75,6 +75,18 @@ export function explain(e: unknown): string {
     case "BUFFER_OUT_OF_RANGE": return "Border time must be between 0 and 360 minutes.";
     case "LEG_OUT_OF_RANGE": return "Leg time must be between 5 and 1500 minutes.";
     case "FARE_OUT_OF_RANGE": return "Fares must be between $5 and $500.";
+    case "TRIPS_HAVE_BOOKINGS": return `That would remove ${b.count} trip${Number(b.count) === 1 ? "" : "s"} that already ${Number(b.count) === 1 ? "has" : "have"} live bookings${Array.isArray(b.trips) && b.trips[0] ? ` (e.g. ${String(b.trips[0])})` : ""}. Move or cancel those bookings first, or choose a later start date.`;
+    case "DUPLICATE_DEPARTURE": return `There is already a ${b.time ?? ""} departure in that direction on overlapping days.`;
+    case "BAD_TIME": return "Enter the departure time as HH:MM, for example 07:30.";
+    case "NO_WEEKDAYS": return "Pick at least one day of the week.";
+    case "UNKNOWN_BUS": return "That bus does not exist.";
+    case "DATE_IN_PAST": return "The date can't be in the past.";
+    case "BAD_DATE": return "That date is not valid.";
+    case "DATE_OUT_OF_RANGE": return `That departure already ends on ${b.validTo}. Choose an earlier date.`;
+    case "NOT_A_SERVICE_DAY": return `This departure does not run on ${b.date}, so there is nothing to cancel.`;
+    case "NO_CHANGE": return "Nothing was changed.";
+    case "TEMPLATE_ENDED": return "That departure has already ended.";
+    case "UNKNOWN_TEMPLATE": return "That departure no longer exists. Refresh the page.";
     case "TOO_MANY_ATTEMPTS": return "Too many attempts. Please wait a few minutes.";
     case "INVALID_CREDENTIALS": return "Email or password is incorrect.";
     case "API_UNREACHABLE": return "The server can't be reached right now.";

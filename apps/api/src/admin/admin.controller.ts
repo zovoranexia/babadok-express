@@ -10,6 +10,7 @@ import { renderTicketPdf } from "../bookings/ticket-pdf";
 import { AdminService } from "./admin.service";
 import { AUTHORITIES, CONTENT_TYPE, toCsv, toPdf, toXlsx, type Authority, type ExportFormat } from "./manifest-export";
 import { NetworkService } from "./network.service";
+import { TimetableService } from "./timetable.service";
 
 const OPS = ["OPERATOR_ADMIN"] as const;
 const MANIFEST = ["MANIFEST_ADMIN", "OPERATOR_ADMIN"] as const;
@@ -21,7 +22,13 @@ const networkSchema = z.object({
   legMinutes: z.record(z.string(), z.number()).optional(),
   fares: z.object({ ECONOMY: z.number().optional(), EXECUTIVE: z.number().optional() }).optional(),
 });
-const reviewSchema = z.object({ status: z.enum(["VERIFIED", "REJECTED", "PENDING_REVIEW"]), note: z.string().max(500).optional() });
+const dayStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const newDepartureSchema = z.object({ direction: z.enum(["ID_TO_TL", "TL_TO_ID"]), time: z.string().max(5), weekdays: z.number().int(), busId: z.string().min(1), effectiveFrom: dayStr.optional() });
+const changeDepartureSchema = z.object({ time: z.string().max(5).optional(), weekdays: z.number().int().optional(), busId: z.string().min(1).optional(), effectiveFrom: dayStr.optional() });
+const endDepartureSchema = z.object({ lastDay: dayStr.optional() });
+const skipSchema = z.object({ date: dayStr, reason: z.string().trim().max(120).optional() });
+const unskipSchema = z.object({ date: dayStr });
+const reviewSchema =z.object({ status: z.enum(["VERIFIED", "REJECTED", "PENDING_REVIEW"]), note: z.string().max(500).optional() });
 const posSchema = z.object({
   tripId: z.string().min(5).max(80),
   from: z.string().length(3),
@@ -39,6 +46,7 @@ export class AdminController {
   constructor(
     private readonly admin: AdminService,
     private readonly network: NetworkService,
+    private readonly timetables: TimetableService,
     private readonly bookings: BookingsService,
     private readonly store: BookingStore,
     private readonly audit: AuditService,
@@ -94,6 +102,62 @@ export class AdminController {
     if (!p.success) throw new BadRequestException(p.error.flatten());
     const res = await this.network.updateNetwork(p.data);
     await this.audit.log(staff, "network.update", "network", undefined, p.data, ip);
+    return res;
+  }
+
+  // ── timetable (departure times, weekdays, skipped dates) ──
+  @Get("timetable")
+  timetable() {
+    return this.timetables.view();
+  }
+
+  @Post("timetable/departures")
+  @Roles(...OPS)
+  async addDeparture(@Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = newDepartureSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.timetables.create(p.data);
+    await this.audit.log(staff, "timetable.create", "timetable", undefined, p.data, ip);
+    return res;
+  }
+
+  @Post("timetable/departures/:id")
+  @Roles(...OPS)
+  async changeDeparture(@Param("id") id: string, @Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = changeDepartureSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.timetables.change(id, p.data);
+    await this.audit.log(staff, "timetable.change", "timetable", id, p.data, ip);
+    return res;
+  }
+
+  @Post("timetable/departures/:id/end")
+  @Roles(...OPS)
+  async endDeparture(@Param("id") id: string, @Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = endDepartureSchema.safeParse(body ?? {});
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.timetables.end(id, p.data.lastDay);
+    await this.audit.log(staff, "timetable.end", "timetable", id, p.data, ip);
+    return res;
+  }
+
+  @Post("timetable/departures/:id/skip")
+  @Roles(...OPS)
+  async skipDay(@Param("id") id: string, @Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = skipSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.timetables.skip(id, p.data.date, p.data.reason, staff.id);
+    await this.audit.log(staff, "timetable.skip", "timetable", id, p.data, ip);
+    return res;
+  }
+
+  @Post("timetable/departures/:id/unskip")
+  @Roles(...OPS)
+  async unskipDay(@Param("id") id: string, @Body() body: unknown, @CurrentStaff() staff: StaffIdentity, @ClientIp() ip: string) {
+    const p = unskipSchema.safeParse(body);
+    if (!p.success) throw new BadRequestException(p.error.flatten());
+    const res = await this.timetables.unskip(id, p.data.date);
+    await this.audit.log(staff, "timetable.unskip", "timetable", id, p.data, ip);
     return res;
   }
 

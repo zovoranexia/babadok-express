@@ -84,11 +84,50 @@ function buildPath(direction: "ID_TO_TL" | "TL_TO_ID"): PathNode[] {
   return nodes;
 }
 
-/** Departure templates at the trip origin, in the ORIGIN's local clock. */
-export const TEMPLATES = [
-  { direction: "ID_TO_TL", time: "07:00", cls: "EXECUTIVE", operator: OPERATORS[0], bus: "BDK-01" },
-  { direction: "TL_TO_ID", time: "07:00", cls: "EXECUTIVE", operator: OPERATORS[0], bus: "BDK-02" },
-] as const;
+/**
+ * A repeating departure at the trip origin, in the ORIGIN's local clock. The back-office edits these (timetable_templates);
+ * every change is effective-dated (validFrom / validTo), so a trip id from the past still finds the template that ran it.
+ */
+export interface DepartureTemplate {
+  id: string;
+  direction: "ID_TO_TL" | "TL_TO_ID";
+  time: string; // HH:MM, local at the first stop
+  cls: BusClass;
+  operator: { id: string; name: string };
+  bus: string; // default bus plate
+  weekdays: number; // bit 0 = Sunday … bit 6 = Saturday, 127 = every day
+  validFrom: string | null; // first service day, YYYY-MM-DD (null = since the beginning)
+  validTo: string | null; // last service day (null = open ended)
+  skip: ReadonlySet<string>; // service days on which it does not run
+}
+export const ALL_WEEKDAYS = 127;
+
+const DEFAULT_TEMPLATES: DepartureTemplate[] = [
+  { id: "default-out", direction: "ID_TO_TL", time: "07:00", cls: "EXECUTIVE", operator: OPERATORS[0], bus: "BDK-01", weekdays: ALL_WEEKDAYS, validFrom: null, validTo: null, skip: new Set() },
+  { id: "default-back", direction: "TL_TO_ID", time: "07:00", cls: "EXECUTIVE", operator: OPERATORS[0], bus: "BDK-02", weekdays: ALL_WEEKDAYS, validFrom: null, validTo: null, skip: new Set() },
+];
+/** The live timetable. Mutated in place by `setTemplates` so every importer sees the current list; defaults until Postgres is read. */
+export const TEMPLATES: DepartureTemplate[] = [...DEFAULT_TEMPLATES];
+export const setTemplates = (list: DepartureTemplate[]) => {
+  TEMPLATES.splice(0, TEMPLATES.length, ...list);
+};
+export const resetTemplates = () => setTemplates(DEFAULT_TEMPLATES);
+
+/** Weekday (0 = Sunday) of a calendar date; a service day is a plain date, so no time zone is involved. */
+export const weekdayOf = (day: string): number => new Date(`${day}T00:00:00Z`).getUTCDay();
+
+/** Does this template run on the service day `tripDay` (local calendar at the first stop)? */
+export function templateRuns(t: DepartureTemplate, tripDay: string): boolean {
+  if (t.validFrom && tripDay < t.validFrom) return false;
+  if (t.validTo && tripDay > t.validTo) return false;
+  if (t.skip.has(tripDay)) return false;
+  return (t.weekdays & (1 << weekdayOf(tripDay))) !== 0;
+}
+
+/** The template behind a trip id (matched on direction, time, class and the service day). */
+export function templateForTrip(direction: string, time: string, cls: BusClass, tripDay: string): DepartureTemplate | undefined {
+  return TEMPLATES.find((t) => t.direction === direction && t.time === time && t.cls === cls && templateRuns(t, tripDay));
+}
 
 /** On board, in every departure (published facility list). */
 export const COACH_FACILITIES = ["WIFI", "AC", "TOILET", "USB", "MOVIE", "FREEZER", "LUNCH"] as const;
@@ -203,6 +242,7 @@ export function searchDepartures(p: SearchParams, now = new Date()): DepartureDt
     for (const dayShift of [0, -1]) {
       const [y, m, d] = p.date.split("-").map(Number) as [number, number, number];
       const tripDay = new Date(Date.UTC(y, m - 1, d + dayShift)).toISOString().slice(0, 10);
+      if (!templateRuns(tpl, tripDay)) continue;
       const tripStart = zonedToUtc(tripDay, tpl.time, tripOrigin.zone);
       const departsAt = new Date(tripStart.getTime() + a.departMin * 60_000);
       if (localDateKey(departsAt, origin.zone) !== p.date) continue;

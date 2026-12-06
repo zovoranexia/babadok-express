@@ -1,11 +1,13 @@
 import ExcelJS from "exceljs";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { StaffService, hashPassword, verifyPassword } from "../auth/staff.service";
-import { searchDepartures } from "../catalog/catalog.data";
+import { TEMPLATES, findDeparture, searchDepartures, weekdayOf } from "../catalog/catalog.data";
 import { DbService } from "../db/db.service";
+import { ensureSchedule } from "../db/schedules";
 import { createTestDb, type TestDb } from "../db/test-db.testutil";
 import { sniffDocType } from "../storage/object-store";
 import { NetworkService } from "./network.service";
+import { TimetableService } from "./timetable.service";
 import { toCsv, toPdf, toXlsx, safeCell, type ManifestRow } from "./manifest-export";
 
 const PW = "correct-horse-battery";
@@ -209,6 +211,106 @@ describe.skipIf(!testDb)("fleet, crew & route editing (Postgres)", () => {
     expect(st.state).toBe("LIVE");
     expect(await net.trail(bus("BDK-01"))).toHaveLength(2); // the duplicate was dropped
     expect((await net.fleetStatus()).find((f) => f.bus.plate === "BDK-02")!.state).toBe("NO_SIGNAL");
+  });
+
+  describe("timetable", () => {
+    let tt: TimetableService;
+    const find = (direction: string, time: string) => TEMPLATES.find((t) => t.direction === direction && t.time === time && !t.validTo)!;
+    const out = (d: number) => searchDepartures({ from: "KPG", to: "DIL", date: day(d) }, new Date(0));
+    const back = (d: number) => searchDepartures({ from: "DIL", to: "KPG", date: day(d) }, new Date(0));
+
+    beforeAll(async () => {
+      tt = new TimetableService(db, net);
+      await net.init();
+    });
+
+    it("starts with the two daily 07:00 departures, read from the database", () => {
+      expect(TEMPLATES.map((t) => [t.direction, t.time, t.bus, t.weekdays])).toEqual([["ID_TO_TL", "07:00", "BDK-01", 127], ["TL_TO_ID", "07:00", "BDK-02", 127]]);
+      expect(out(30)).toHaveLength(1);
+      expect(back(30)).toHaveLength(1);
+    });
+
+    it("a new time takes effect from its date; trips before it keep the old time and still resolve", async () => {
+      const old = out(39)[0]!;
+      await tt.change(find("ID_TO_TL", "07:00").id, { time: "09:00", effectiveFrom: day(40) });
+      expect(out(39)[0]!.id).toBe(old.id);
+      expect(old.id).toContain("-0700-");
+      expect(findDeparture(old.id)).toBeDefined();
+      expect(out(40)[0]!.id).toContain("-0900-");
+      expect(out(41)).toHaveLength(1);
+      // the change is stored: a restarted API sees the same timetable
+      const restarted = new NetworkService(db);
+      await restarted.init();
+      expect(TEMPLATES.filter((t) => t.direction === "ID_TO_TL").map((t) => [t.time, t.validFrom, t.validTo])).toEqual([["07:00", null, day(39)], ["09:00", day(40), null]]);
+      expect(await tt.view().then((v) => v.templates.filter((t) => t.state === "ENDED").length)).toBe(0);
+    });
+
+    it("weekdays limit when a departure runs", async () => {
+      await tt.change(find("ID_TO_TL", "09:00").id, { weekdays: 0b0111110, effectiveFrom: day(50) }); // Mon–Fri
+      let sat = 50;
+      while (weekdayOf(day(sat)) !== 6) sat++;
+      expect(out(sat)).toHaveLength(0);
+      expect(out(sat + 1)).toHaveLength(0); // Sunday
+      expect(out(sat + 2)).toHaveLength(1); // Monday
+      await expect(tt.change(find("ID_TO_TL", "09:00").id, { weekdays: 0 })).rejects.toMatchObject({ response: { code: "NO_WEEKDAYS" } });
+    });
+
+    it("a date can be skipped and put back; an unused trip row is cleaned up, a booked one blocks the skip", async () => {
+      const id = find("TL_TO_ID", "07:00").id;
+      await db.tx((c) => ensureSchedule(c, back(45)[0]!.id));
+      await tt.skip(id, day(45), "Public holiday", undefined);
+      expect(back(45)).toHaveLength(0);
+      expect(await db.query("SELECT 1 FROM schedules WHERE id = $1", [`KPGDIL-BACK-${day(45).replaceAll("-", "")}-0700-X`])).toHaveLength(0);
+      await expect(tt.skip(id, day(45), undefined, undefined)).resolves.toBeDefined(); // idempotent
+      await tt.unskip(id, day(45));
+      expect(back(45)).toHaveLength(1);
+
+      const booked = back(47)[0]!;
+      await db.tx((c) => ensureSchedule(c, booked.id));
+      await db.query(
+        `INSERT INTO bookings (reference, schedule_id, from_code, to_code, status, seats, total_usd_cents, fx_idr_per_usd, fx_source, fx_as_of, access_token_hash)
+         VALUES ('BB-TTBLOCK', $1, 'DIL', 'KPG', 'CONFIRMED', '{1A}', 4000, 16000, 'fallback', now(), decode('00', 'hex'))`,
+        [booked.id],
+      );
+      await expect(tt.skip(id, day(47), undefined, undefined)).rejects.toMatchObject({ response: { code: "TRIPS_HAVE_BOOKINGS" } });
+      expect(back(47)).toHaveLength(1); // nothing changed
+      await expect(tt.change(id, { time: "08:00", effectiveFrom: day(46) })).rejects.toMatchObject({ response: { code: "TRIPS_HAVE_BOOKINGS" } });
+      expect(back(47)[0]!.id).toBe(booked.id);
+      await tt.change(id, { time: "08:00", effectiveFrom: day(48) }); // from the day after, the booked trip is untouched
+      expect(back(47)[0]!.id).toBe(booked.id);
+      expect(back(48)[0]!.id).toContain("-0800-");
+      await db.query("DELETE FROM bookings WHERE reference = 'BB-TTBLOCK'");
+    });
+
+    it("refuses a duplicate departure and a coach on two overlapping trips", async () => {
+      await expect(tt.create({ direction: "TL_TO_ID", time: "08:00", weekdays: 127, busId: bus("BDK-02"), effectiveFrom: day(60) })).rejects.toMatchObject({ response: { code: "DUPLICATE_DEPARTURE" } });
+      await expect(tt.create({ direction: "ID_TO_TL", time: "07:30", weekdays: 127, busId: bus("BDK-01"), effectiveFrom: day(60) })).rejects.toMatchObject({ response: { code: "BUS_CONFLICT" } });
+      await expect(tt.create({ direction: "ID_TO_TL", time: "7:30", weekdays: 127, busId: bus("BDK-01") })).rejects.toMatchObject({ response: { code: "BAD_TIME" } });
+      await expect(tt.create({ direction: "ID_TO_TL", time: "13:00", weekdays: 127, busId: bus("BDK-03") })).rejects.toMatchObject({ response: { code: "BUS_INACTIVE" } });
+      expect(TEMPLATES.filter((t) => !t.validTo)).toHaveLength(2); // none of the refused edits stuck
+    });
+
+    it("an extra departure with the reserve coach, then ending it", async () => {
+      await reserve(true);
+      await tt.create({ direction: "ID_TO_TL", time: "13:00", weekdays: 127, busId: bus("BDK-03"), effectiveFrom: day(70) });
+      expect(out(70).map((t) => t.busPlate)).toContain("BDK-03");
+      await tt.end(find("ID_TO_TL", "13:00").id, day(72));
+      expect(out(72).map((t) => t.busPlate)).toContain("BDK-03"); // the last day still runs
+      expect(out(73).map((t) => t.busPlate)).not.toContain("BDK-03");
+      await reserve(false);
+    });
+
+    it("changing the default coach re-points the stored trips that follow the default", async () => {
+      await reserve(true);
+      let d = 80;
+      while (weekdayOf(day(d)) === 0 || weekdayOf(day(d)) === 6) d++; // the 09:00 departure runs Mon–Fri
+      const target = out(d)[0]!;
+      await db.tx((c) => ensureSchedule(c, target.id));
+      await tt.change(find("ID_TO_TL", "09:00").id, { busId: bus("BDK-03"), effectiveFrom: day(78) });
+      expect(out(d)[0]!.busPlate).toBe("BDK-03");
+      expect((await db.query<{ plate_no: string }>("SELECT b.plate_no FROM schedules s JOIN buses b ON b.id = s.bus_id WHERE s.id = $1", [target.id]))[0]!.plate_no).toBe("BDK-03");
+      await reserve(false);
+    });
   });
 });
 

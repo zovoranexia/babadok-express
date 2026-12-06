@@ -60,6 +60,25 @@ export interface TripRow {
   bookings: { count: number; passengers: number };
 }
 
+export interface TimetableDeparture {
+  id: string;
+  direction: "ID_TO_TL" | "TL_TO_ID";
+  time: string; // HH:MM, local at the first stop
+  weekdays: number; // bit 0 = Sunday … bit 6 = Saturday
+  busId: string | null;
+  plate: string;
+  validFrom: string | null;
+  validTo: string | null;
+  state: "RUNNING" | "UPCOMING" | "ENDED";
+  skips: Array<{ date: string; reason: string | null }>;
+}
+export interface Timetable {
+  today: string;
+  templates: TimetableDeparture[];
+  upcoming: Array<{ id: string; direction: "ID_TO_TL" | "TL_TO_ID"; date: string; departsAt: string; plate: string }>;
+  buses: Array<{ id: string; plate: string }>;
+}
+
 export interface BusStatus {
   bus: Bus;
   position: { lat: number; lng: number; speedKmh?: number; recordedAt: string } | null;
