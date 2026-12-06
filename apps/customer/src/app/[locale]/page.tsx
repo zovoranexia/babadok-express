@@ -154,7 +154,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div className="bus-enter">
               <div className="bus-float">
                 <GlowBus>
-                  <Image src="/brand/bus-left.webp" alt={busAlt} width={1000} height={647} priority sizes="(min-width: 1024px) 48vw, 100vw" className="relative h-auto w-full drop-shadow-[0_24px_30px_rgba(2,10,40,0.45)]" />
+                  <Image src="/brand/bus-left-glass.webp" alt={busAlt} width={1000} height={647} priority sizes="(min-width: 1024px) 48vw, 100vw" className="relative h-auto w-full drop-shadow-[0_24px_30px_rgba(2,10,40,0.45)]" />
                 </GlowBus>
               </div>
             </div>
@@ -261,7 +261,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       <span className="absolute left-5 top-4 z-10 hidden" />
                       <span className="absolute right-4 top-4 z-10 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur">{r.hours}</span>
                       <Image
-                        src="/brand/bus-left.webp"
+                        src="/brand/bus-left-glass.webp"
                         alt=""
                         width={1000}
                         height={647}
@@ -306,7 +306,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   {s.note ? <span className="mt-0.5 whitespace-nowrap text-[11px] text-brand-200/70">{s.note}</span> : null}
                 </span>
               ))}
-              <Image src="/brand/bus-right.webp" alt="" width={1000} height={647} sizes="120px" className="route-bus absolute top-[1.1rem] w-[7rem] drop-shadow-[0_10px_14px_rgba(0,0,0,0.4)]" />
+              <Image src="/brand/bus-right-glass.webp" alt="" width={1000} height={647} sizes="120px" className="route-bus absolute top-[1.1rem] w-[7rem] drop-shadow-[0_10px_14px_rgba(0,0,0,0.4)]" />
             </div>
 
             <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -379,7 +379,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-flame-400/25 blur-3xl" />
               {/* close-up of the coach, half-transparent so it melts into the blue */}
               <Image
-                src="/brand/bus-left.webp"
+                src="/brand/bus-left-glass.webp"
                 alt=""
                 width={1000}
                 height={647}
@@ -623,7 +623,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </svg>
               <div className="plx absolute inset-x-0" style={{ bottom: "6%", "--so": "var(--sp)", "--x": "-50px", "--s": 0.06 } as React.CSSProperties}>
                 <GlowBus>
-                  <Image src="/brand/bus-left.webp" alt="" width={1000} height={647} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
+                  <Image src="/brand/bus-left-glass.webp" alt="" width={1000} height={647} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
                 </GlowBus>
               </div>
             </div>
