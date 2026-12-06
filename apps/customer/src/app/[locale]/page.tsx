@@ -350,7 +350,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* ───────────── The route: the bus drives it as you scroll ───────────── */}
       <section id="route" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
-        <ScrollScene range={[0.2, 0.62]} className="night-backdrop relative isolate overflow-hidden rounded-[2rem] text-white shadow-lift">
+        <ScrollScene range={[0.08, 0.4]} className="night-backdrop relative isolate overflow-hidden rounded-[2rem] text-white shadow-lift">
           <div aria-hidden className="plx pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-flame-500/20 blur-3xl" style={{ "--so": "var(--sp)", "--y": "90px" } as React.CSSProperties} />
           <div className="relative px-6 py-14 sm:px-12">
             <SectionHead dark eyebrow={t("brand.corridor")} title={t("landing.routeTitle")} sub={t("landing.routeSub")} />

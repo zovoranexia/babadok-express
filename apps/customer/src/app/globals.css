@@ -302,7 +302,8 @@ main:has(.flush-footer) + footer { margin-top: 0; }
 }
 
 /* The route: the bus drives along it as the section scrolls past */
-.route-bus { left: calc(var(--k, 0.5) * (100% - 7rem)); }
+/* at k = 1 the coach's nose sits on the last stop's dot (the dot stays visible, 0.6rem ahead of it) */
+.route-bus { left: calc(var(--k, 0.5) * (100% - 7.6rem)); }
 
 /* FAQ disclosure marker */
 details.faq > summary { list-style: none; }
