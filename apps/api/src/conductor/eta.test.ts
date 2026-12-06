@@ -6,8 +6,8 @@ const LEGS = [
   { from: "KPG", to: "ATB", minutes: 420 },
   { from: "ATB", to: "MOT", minutes: 50 },
   { from: "MOT", to: "BTG", minutes: 30 },
-  { from: "BTG", to: "MLN", minutes: 60 },
-  { from: "MLN", to: "DIL", minutes: 160 },
+  { from: "BTG", to: "ATA", minutes: 60 },
+  { from: "ATA", to: "DIL", minutes: 160 },
 ];
 const BUF = { MOT: 90, BTG: 60 };
 const now = new Date("2030-03-15T00:00:00Z");
@@ -33,7 +33,7 @@ describe("ETA", () => {
   it("border waits count down as stages are recorded", () => {
     const beforeBorder = run({ position: mid("ATB", "MOT", 0.9) });
     const afterMota = run({ position: mid("MOT", "BTG"), doneStageIndex: 1 }); // CLEARED_ID_BORDER recorded
-    const afterBatugade = run({ position: mid("BTG", "MLN"), doneStageIndex: 2 }); // ENTERED_TL_BORDER recorded
+    const afterBatugade = run({ position: mid("BTG", "ATA"), doneStageIndex: 2 }); // ENTERED_TL_BORDER recorded
     expect(beforeBorder.remainingMinutes).toBe(Math.round(0.1 * 50 + 30 + 60 + 160 + 150));
     expect(afterMota.remainingMinutes).toBe(15 + 60 + 160 + 60); // only Batugade's wait is left
     expect(afterBatugade.remainingMinutes).toBe(30 + 160); // no waits left
@@ -47,7 +47,7 @@ describe("ETA", () => {
   it("works in the opposite direction (Dili → Kupang): Batugade comes first", () => {
     const start = run({ direction: "TL_TO_ID", position: at("DIL") });
     expect(start.remainingMinutes).toBe(870);
-    expect(start.nextStop).toBe("MLN");
+    expect(start.nextStop).toBe("ATA");
     const atBatugade = run({ direction: "TL_TO_ID", position: at("BTG"), doneStageIndex: 0 });
     expect(atBatugade.nextStop).toBe("MOT"); // the closest leg is BTG→MOT
     expect(atBatugade.remainingMinutes).toBe(30 + 50 + 420 + 60 + 90);

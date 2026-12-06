@@ -126,7 +126,7 @@ describe.skipIf(!testDb)("fleet, crew & route editing (Postgres)", () => {
   it("loads the fleet, crew and route from the database", () => {
     expect(net.buses.map((b) => [b.plate, b.capacity, b.active])).toEqual([["BDK-01", 33, true], ["BDK-02", 33, true], ["BDK-03", 33, false]]);
     expect(net.crew.filter((c) => c.role === "DRIVER")).toHaveLength(4);
-    expect(net.network().stops.map((s) => s.code)).toEqual(["KPG", "SOE", "KEF", "ATB", "MOT", "BTG", "MLN", "DIL"]);
+    expect(net.network().stops.map((s) => s.code)).toEqual(["KPG", "SOE", "KEF", "ATB", "MOT", "BTG", "ATA", "LIQ", "DIL"]);
     expect(net.network().fares).toEqual({ ECONOMY: 4000, EXECUTIVE: 4000 });
   });
 

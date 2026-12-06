@@ -15,7 +15,7 @@ import {
  * It lets the customer portal be exercised end-to-end before Postgres is wired in.
  * Replace `searchDepartures` with a repository call; the response shape is the contract.
  *
- * Route: Kupang → Soe → Kefa → Atambua → PLBN Mota'ain ⇒ Batugade → Maliana → Dili (and back).
+ * Route: Kupang → Soe → Kefa → Atambua → PLBN Mota'ain ⇒ Batugade → Atabae → Liquiçá → Dili (the north-coast road; and back).
  * Babadok Express runs ONE coach type (33 seats), sold as the "EXECUTIVE" class; ECONOMY has no departures.
  */
 
@@ -28,8 +28,9 @@ export const LEGS: Array<{ from: string; to: string; minutes: number }> = [
   { from: "KEF", to: "ATB", minutes: 80 },
   { from: "ATB", to: "MOT", minutes: 60 },
   { from: "MOT", to: "BTG", minutes: 20 },
-  { from: "BTG", to: "MLN", minutes: 95 },
-  { from: "MLN", to: "DIL", minutes: 190 },
+  { from: "BTG", to: "ATA", minutes: 90 },
+  { from: "ATA", to: "LIQ", minutes: 115 },
+  { from: "LIQ", to: "DIL", minutes: 80 },
 ]; // 660 min on the road + 150 min at the two border posts ≈ 13.5 h door to door (published: "12–15 hours")
 /** Immigration / customs dwell at each border post, minutes (typical buffer 60–120). Editable in the back-office. */
 export const BORDER_BUFFER_MIN: Record<string, number> = { MOT: 90, BTG: 60 };

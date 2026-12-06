@@ -58,7 +58,7 @@ describe.skipIf(!testDb)("database guarantees & persistence", () => {
     const [c] = await s.db.query<{ stops: number; buses: number; crew: number; ops: number }>(
       "SELECT (SELECT count(*) FROM stops)::int AS stops, (SELECT count(*) FROM buses)::int AS buses, (SELECT count(*) FROM crew_members)::int AS crew, (SELECT count(*) FROM operators)::int AS ops",
     );
-    expect(c).toEqual({ stops: 8, buses: 3, crew: 8, ops: 1 });
+    expect(c).toEqual({ stops: 10, buses: 3, crew: 8, ops: 1 });
     const [g] = await s.db.query<{ x: number; y: number }>("SELECT ST_X(location::geometry) AS x, ST_Y(location::geometry) AS y FROM stops WHERE code = 'DIL'");
     expect(g!.x).toBeCloseTo(125.544, 3); // PostGIS points are real geography values
   });
