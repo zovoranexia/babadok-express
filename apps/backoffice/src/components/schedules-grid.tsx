@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Landmark, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
 import { formatDateIn, formatDuration, formatTimeIn, localDateKey } from "@babadok/shared";
 import { Badge, Card, Notice, PageTitle, inputCls } from "@/components/ui";
@@ -60,6 +61,7 @@ export function SchedulesGrid({ role }: { role: Role }) {
           <input id="from" type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} className={cn(inputCls, "w-44")} />
         </div>
       </PageTitle>
+      <p className="-mt-3 mb-5 text-sm font-medium text-ink-500">Need a different time, day or an extra departure? Change it in the <Link href="/timetable" className="font-bold text-brand-700 underline decoration-flame-400 underline-offset-4 hover:text-brand-600">Timetable</Link>.</p>
       {error ? <Notice tone="error">{error}</Notice> : null}
       {!rows || !fleet ? <p className="animate-pulse text-ink-500">Loading…</p> : null}
 

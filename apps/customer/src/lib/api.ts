@@ -61,4 +61,25 @@ export async function getFx(): Promise<FxRate> {
   return { idrPerUsd: 16300, source: "fallback", asOf: new Date().toISOString() };
 }
 
+export interface DepartureTimes {
+  /** Kupang → Dili, local time in Kupang */
+  ID_TO_TL: string[];
+  /** Dili → Kupang, local time in Dili */
+  TL_TO_ID: string[];
+}
+
+/** Today's departure times from the timetable; the published 07:00 if the API can't be reached. */
+export async function getDepartureTimes(): Promise<DepartureTimes> {
+  try {
+    const res = await fetch(`${serverBase()}/timetable`, { next: { revalidate: 300 } });
+    if (res.ok) {
+      const t = (await res.json()) as DepartureTimes;
+      if (t.ID_TO_TL?.length && t.TL_TO_ID?.length) return t;
+    }
+  } catch {
+    /* fall through */
+  }
+  return { ID_TO_TL: ["07:00"], TL_TO_ID: ["07:00"] };
+}
+
 export type { Stop };

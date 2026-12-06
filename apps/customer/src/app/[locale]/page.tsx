@@ -46,7 +46,7 @@ import { ScrollScene } from "@/components/scroll-scene";
 import { SearchForm } from "@/components/search-form";
 import { buttonVariants } from "@/components/ui/button";
 import { EMAIL, FACEBOOK, INSTAGRAM, PHONES, PUBLISHED_FARES, whatsappLink } from "@/lib/contact";
-import { getFx } from "@/lib/api";
+import { getDepartureTimes, getFx } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 // The page embeds "today/tomorrow" and the FX rate, so re-render at most every 10 minutes.
@@ -127,6 +127,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const locale: Locale = raw;
   const t = createT(locale);
   const fx = await getFx();
+  const times = await getDepartureTimes();
+  const timesLabel = (list: string[]) => list.join(" · ");
 
   const today = localDateKey(new Date(), "WITA");
   const tomorrow = localDateKey(new Date(Date.now() + 86_400_000), "WITA");
@@ -174,10 +176,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {t("trip.departs")}
               </p>
               <p className="mt-1.5 font-display text-[17px] font-extrabold tabular-nums leading-tight">
-                Dili 07:00 <span className="text-flame-300">TLT</span>
+                Dili {timesLabel(times.TL_TO_ID)} <span className="text-flame-300">TLT</span>
               </p>
               <p className="font-display text-[17px] font-extrabold tabular-nums leading-tight">
-                Kupang 07:00 <span className="text-brand-200">WITA</span>
+                Kupang {timesLabel(times.ID_TO_TL)} <span className="text-brand-200">WITA</span>
               </p>
             </div>
           </div>
@@ -758,8 +760,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <ol className="relative mt-6 space-y-7 pl-12">
                   <span aria-hidden className="absolute bottom-4 left-[17px] top-4 w-px bg-gradient-to-b from-flame-400 to-white/40" />
                   {[
-                    { name: t("contact.pickupDili"), time: "07:00", zone: "TLT", dot: "bg-flame-500 text-ink-950" },
-                    { name: t("contact.pickupKupang"), time: "07:00", zone: "WITA", dot: "bg-white text-brand-800" },
+                    { name: t("contact.pickupDili"), time: timesLabel(times.TL_TO_ID), zone: "TLT", dot: "bg-flame-500 text-ink-950" },
+                    { name: t("contact.pickupKupang"), time: timesLabel(times.ID_TO_TL), zone: "WITA", dot: "bg-white text-brand-800" },
                   ].map((st) => (
                     <li key={st.name} className="relative">
                       <span className={cn("absolute -left-12 top-0 flex h-9 w-9 items-center justify-center rounded-full shadow-md ring-4 ring-brand-900", st.dot)}>

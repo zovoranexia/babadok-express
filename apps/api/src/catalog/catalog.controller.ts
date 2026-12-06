@@ -1,7 +1,7 @@
 import { BadRequestException, Controller, Get, NotFoundException, Param, Query } from "@nestjs/common";
-import { STOPS, dualPrice, type BusClass } from "@babadok/shared";
+import { STOPS, dualPrice, localDateKey, type BusClass } from "@babadok/shared";
 import { z } from "zod";
-import { OPERATORS, findDeparture, parseScheduleId, searchDepartures, type DepartureDto } from "./catalog.data";
+import { OPERATORS, TEMPLATES, findDeparture, parseScheduleId, searchDepartures, type DepartureDto } from "./catalog.data";
 import { FxService } from "./fx.service";
 
 const searchSchema = z.object({
@@ -30,6 +30,18 @@ export class CatalogController {
   @Get("fx")
   rate() {
     return this.fx.current();
+  }
+
+  /** Departure times now on the timetable, per direction (local time at the first stop), for the marketing pages. */
+  @Get("timetable")
+  timetable() {
+    const today = localDateKey(new Date(), "WITA");
+    const times = (direction: "ID_TO_TL" | "TL_TO_ID") => {
+      const mine = TEMPLATES.filter((t) => t.direction === direction && (!t.validTo || t.validTo >= today));
+      const running = mine.filter((t) => !t.validFrom || t.validFrom <= today);
+      return [...new Set((running.length ? running : mine).map((t) => t.time))].sort();
+    };
+    return { ID_TO_TL: times("ID_TO_TL"), TL_TO_ID: times("TL_TO_ID") };
   }
 
   @Get("departures")
