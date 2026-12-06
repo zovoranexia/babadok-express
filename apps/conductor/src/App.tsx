@@ -31,9 +31,9 @@ export function App() {
     <>
       <Header onSignOut={() => void logout().then((ok) => ok && (setTrip(null), void stopTracking()))} />
       {update ? (
-        <p role="status" className="flex items-center justify-between gap-2 bg-gold-100 px-3 py-2 text-sm font-bold text-gold-700">
+        <p role="status" className="flex items-center justify-between gap-2 bg-flame-100 px-3 py-2 text-sm font-bold text-flame-700">
           {t("conductor.updateReady")}
-          <button onClick={update} className="rounded-lg bg-gold-500 px-3 py-1 text-ink-950">{t("conductor.reload")}</button>
+          <button onClick={update} className="rounded-lg bg-flame-500 px-3 py-1 text-ink-950">{t("conductor.reload")}</button>
         </p>
       ) : null}
       {authExpired ? <Login expired /> : null}

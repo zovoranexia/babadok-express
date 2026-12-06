@@ -69,7 +69,7 @@ export function TicketView({ locale, reference }: { locale: Locale; reference: s
 
   if (error) {
     return (
-      <div role="alert" className="rounded-2xl bg-crimson-50 p-8 text-crimson-700">
+      <div role="alert" className="rounded-2xl bg-danger-50 p-8 text-danger-700">
         <p className="font-semibold">{t("common.error")}</p>
         <Link href={`/${locale}/account`} className="mt-2 inline-block underline">{t("account.title")}</Link>
       </div>
@@ -94,12 +94,12 @@ export function TicketView({ locale, reference }: { locale: Locale; reference: s
   return (
     <div className="space-y-8">
       {/* status banner */}
-      <div className={cn("flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5 shadow-card ring-1", confirmed ? "bg-emerald-50 ring-emerald-200" : b.status === "PENDING_PAYMENT" ? "bg-gold-100 ring-gold-300" : "bg-crimson-50 ring-crimson-200")}>
+      <div className={cn("flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5 shadow-card ring-1", confirmed ? "bg-emerald-50 ring-emerald-200" : b.status === "PENDING_PAYMENT" ? "bg-flame-100 ring-flame-300" : "bg-danger-50 ring-danger-200")}>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("ticket.reference")}</p>
           <p className="font-display text-4xl font-extrabold tracking-widest text-ink-950">{b.reference}</p>
         </div>
-        <span className={cn("rounded-full px-4 py-2 text-sm font-extrabold uppercase tracking-wider", confirmed ? "bg-emerald-600 text-white" : b.status === "PENDING_PAYMENT" ? "bg-gold-500 text-ink-950" : "bg-crimson-600 text-white")}>
+        <span className={cn("rounded-full px-4 py-2 text-sm font-extrabold uppercase tracking-wider", confirmed ? "bg-emerald-600 text-white" : b.status === "PENDING_PAYMENT" ? "bg-flame-500 text-ink-950" : "bg-danger-600 text-white")}>
           {t(STATUS_KEY[b.status])}
         </span>
         {b.status === "PENDING_PAYMENT" ? (
@@ -112,19 +112,19 @@ export function TicketView({ locale, reference }: { locale: Locale; reference: s
           {b.cancellation.refunds.length > 0 ? t("ticket.refundedAs", { amounts: b.cancellation.refunds.map(moneyLabel_).join(" + ") }) : t("ticket.cancelNoRefund")}
         </p>
       ) : null}
-      {note ? <p role="alert" className="rounded-xl bg-crimson-50 p-4 text-sm font-semibold text-crimson-700">{note}</p> : null}
+      {note ? <p role="alert" className="rounded-xl bg-danger-50 p-4 text-sm font-semibold text-danger-700">{note}</p> : null}
 
       {/* trip */}
       <TripSummary trip={trip} intl={intl} t={t} />
 
       {/* timeline */}
       <section aria-label={t("ticket.timeline")} className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-ink-900/5">
-        <h2 className="font-display text-2xl font-extrabold uppercase text-ink-950">{t("ticket.timeline")}</h2>
+        <h2 className="font-display text-2xl font-extrabold text-ink-950">{t("ticket.timeline")}</h2>
         <ol className="mt-5 grid gap-4 sm:grid-flow-col sm:auto-cols-fr">
           {steps.map((s, i) => (
             <li key={s.label} className="relative flex items-center gap-3 sm:flex-col sm:text-center">
-              {i > 0 ? <span aria-hidden className={cn("absolute -top-4 left-[1.15rem] h-4 w-0.5 sm:left-[calc(-50%+1.25rem)] sm:top-5 sm:h-0.5 sm:w-[calc(100%-2.5rem)]", s.state === "todo" ? "bg-ink-300/50" : "bg-gold-500")} /> : null}
-              <span className={cn("relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold", s.state === "done" ? "bg-emerald-600 text-white" : s.state === "current" ? "bg-gold-500 text-ink-950 ring-4 ring-gold-300/60" : s.state === "bad" ? "bg-crimson-600 text-white" : "bg-ink-300/40 text-ink-500")}>
+              {i > 0 ? <span aria-hidden className={cn("absolute -top-4 left-[1.15rem] h-4 w-0.5 sm:left-[calc(-50%+1.25rem)] sm:top-5 sm:h-0.5 sm:w-[calc(100%-2.5rem)]", s.state === "todo" ? "bg-ink-300/50" : "bg-flame-500")} /> : null}
+              <span className={cn("relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold", s.state === "done" ? "bg-emerald-600 text-white" : s.state === "current" ? "bg-flame-500 text-ink-950 ring-4 ring-flame-300/60" : s.state === "bad" ? "bg-danger-600 text-white" : "bg-ink-300/40 text-ink-500")}>
                 {s.state === "done" ? <Check className="h-5 w-5" aria-hidden /> : s.state === "bad" ? <X className="h-5 w-5" aria-hidden /> : i + 1}
               </span>
               <span className={cn("text-sm font-bold", s.state === "todo" ? "text-ink-500" : "text-ink-900")}>{s.label}</span>
@@ -139,13 +139,13 @@ export function TicketView({ locale, reference }: { locale: Locale; reference: s
           const ui = PASSPORT_UI[p.passportStatus];
           return (
             <article key={p.id} className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5">
-              <div className="tais-strip" aria-hidden />
+              <div className="flame-strip" aria-hidden />
               <div className="flex items-start justify-between gap-4 p-5">
                 <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("ticket.passengerLabel")}</p>
-                  <p className="truncate font-display text-2xl font-extrabold uppercase text-ink-950">{p.fullName}</p>
+                  <p className="truncate font-display text-2xl font-extrabold text-ink-950">{p.fullName}</p>
                   <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-                    <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("ticket.seat")}</dt><dd className="font-display text-3xl font-extrabold text-crimson-600">{p.seat}</dd></div>
+                    <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("ticket.seat")}</dt><dd className="font-display text-3xl font-extrabold text-brand-600">{p.seat}</dd></div>
                     <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("ticket.bus")}</dt><dd className="font-bold">{trip.busPlate}</dd></div>
                     <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("passenger.nationality")}</dt><dd className="font-bold">{p.nationality}</dd></div>
                     <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-500">{t("ticket.passportLabel")}</dt><dd className="font-bold tracking-wider">{p.passportMasked}</dd></div>
@@ -163,12 +163,12 @@ export function TicketView({ locale, reference }: { locale: Locale; reference: s
                 {t(ui.key)}
               </div>
               {p.passportStatus !== "VERIFIED" && confirmed ? (
-                <div className="space-y-2 bg-cream-50 px-5 py-3 text-xs font-semibold text-ink-700">
+                <div className="space-y-2 bg-mist-50 px-5 py-3 text-xs font-semibold text-ink-700">
                   <p className="flex items-start gap-2">
-                    <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden />
+                    <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-flame-600" aria-hidden />
                     {t(p.passportStatus === "REJECTED" ? "ticket.warnRejected" : "ticket.warnPending")}
                   </p>
-                  {p.passportStatus === "REJECTED" && p.reviewNote ? <p className="rounded-lg bg-crimson-50 px-3 py-2 text-crimson-700">{t("ticket.rejectedBecause", { reason: p.reviewNote })}</p> : null}
+                  {p.passportStatus === "REJECTED" && p.reviewNote ? <p className="rounded-lg bg-danger-50 px-3 py-2 text-danger-700">{t("ticket.rejectedBecause", { reason: p.reviewNote })}</p> : null}
                 </div>
               ) : null}
               {token && b.status !== "CANCELLED" && b.status !== "EXPIRED" && (p.passportStatus === "REJECTED" || !p.hasDocument) ? (
@@ -223,13 +223,13 @@ function PassportUpload({ reference, token, passengerId, label, doneLabel, error
   return (
     <div className="border-t border-ink-100 bg-white px-5 py-3">
       {state === "done" ? <p role="status" className="text-sm font-bold text-emerald-700">{doneLabel}</p> : (
-        <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border-2 border-ink-900/80 px-4 text-sm font-bold transition hover:bg-ink-900 hover:text-white focus-within:ring-4 focus-within:ring-gold-400/40">
+        <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border-2 border-ink-900/80 px-4 text-sm font-bold transition hover:bg-ink-900 hover:text-white focus-within:ring-4 focus-within:ring-flame-400/40">
           {state === "busy" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
           {label}
           <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="sr-only" disabled={state === "busy"} onChange={(e) => e.target.files?.[0] && send(e.target.files[0])} />
         </label>
       )}
-      {state === "error" ? <p role="alert" className="mt-2 text-sm font-semibold text-crimson-700">{errorLabel}</p> : null}
+      {state === "error" ? <p role="alert" className="mt-2 text-sm font-semibold text-danger-700">{errorLabel}</p> : null}
     </div>
   );
 }
@@ -237,24 +237,24 @@ function PassportUpload({ reference, token, passengerId, label, doneLabel, error
 function TripSummary({ trip, intl, t }: { trip: Departure; intl: string; t: ReturnType<typeof createT> }) {
   const other = (z: "WITA" | "TLT") => (z === "WITA" ? "TLT" : "WITA");
   return (
-    <section className="tais-backdrop overflow-hidden rounded-2xl p-6 text-white shadow-card">
-      <p className="text-xs font-bold uppercase tracking-wider text-gold-300">{trip.operator.name} · {t(trip.busClass === "EXECUTIVE" ? "search.executive" : "search.economy")} · {formatDateIn(trip.departsAt, trip.from.zone, intl)}</p>
+    <section className="night-backdrop overflow-hidden rounded-2xl p-6 text-white shadow-card">
+      <p className="text-xs font-bold uppercase tracking-wider text-flame-300">{trip.operator.name} · {t(trip.busClass === "EXECUTIVE" ? "search.executive" : "search.economy")} · {formatDateIn(trip.departsAt, trip.from.zone, intl)}</p>
       <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div>
-          <p className="font-display text-4xl font-extrabold tabular-nums">{formatTimeIn(trip.departsAt, trip.from.zone)}<span className="ml-1 text-base text-gold-300">{trip.from.zone}</span></p>
-          <p className="text-xs tabular-nums text-cream-200/80">{formatTimeIn(trip.departsAt, other(trip.from.zone))} {other(trip.from.zone)}</p>
-          <p className="mt-1 font-display text-xl font-bold uppercase">{trip.from.city}</p>
-          <p className="text-xs text-cream-200/80">{trip.from.name}</p>
+          <p className="font-display text-4xl font-extrabold tabular-nums">{formatTimeIn(trip.departsAt, trip.from.zone)}<span className="ml-1 text-base text-flame-300">{trip.from.zone}</span></p>
+          <p className="text-xs tabular-nums text-mist-200/80">{formatTimeIn(trip.departsAt, other(trip.from.zone))} {other(trip.from.zone)}</p>
+          <p className="mt-1 font-display text-xl font-bold">{trip.from.city}</p>
+          <p className="text-xs text-mist-200/80">{trip.from.name}</p>
         </div>
-        <div className="flex flex-col items-center gap-1 text-gold-300">
+        <div className="flex flex-col items-center gap-1 text-flame-300">
           <span className="text-xs font-bold tabular-nums">{formatDuration(trip.durationMinutes)}</span>
           <ArrowRight className="h-6 w-6" aria-hidden />
         </div>
         <div className="text-right">
-          <p className="font-display text-4xl font-extrabold tabular-nums">{formatTimeIn(trip.arrivesAt, trip.to.zone)}<span className="ml-1 text-base text-gold-300">{trip.to.zone}</span></p>
-          <p className="text-xs tabular-nums text-cream-200/80">{formatTimeIn(trip.arrivesAt, other(trip.to.zone))} {other(trip.to.zone)}</p>
-          <p className="mt-1 font-display text-xl font-bold uppercase">{trip.to.city}</p>
-          <p className="text-xs text-cream-200/80">{trip.to.name}</p>
+          <p className="font-display text-4xl font-extrabold tabular-nums">{formatTimeIn(trip.arrivesAt, trip.to.zone)}<span className="ml-1 text-base text-flame-300">{trip.to.zone}</span></p>
+          <p className="text-xs tabular-nums text-mist-200/80">{formatTimeIn(trip.arrivesAt, other(trip.to.zone))} {other(trip.to.zone)}</p>
+          <p className="mt-1 font-display text-xl font-bold">{trip.to.city}</p>
+          <p className="text-xs text-mist-200/80">{trip.to.name}</p>
         </div>
       </div>
     </section>
@@ -282,17 +282,17 @@ function CancelPanel({ locale, reference, token, onDone, onClose }: { locale: Lo
   }
 
   return (
-    <div role="region" aria-label={t("ticket.cancelTitle")} className="rounded-2xl border-2 border-crimson-500/40 bg-white p-5 shadow-card">
-      <h3 className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase text-crimson-700"><TriangleAlert className="h-5 w-5" aria-hidden />{t("ticket.cancelTitle")}</h3>
+    <div role="region" aria-label={t("ticket.cancelTitle")} className="rounded-2xl border-2 border-danger-500/40 bg-white p-5 shadow-card">
+      <h3 className="flex items-center gap-2 font-display text-2xl font-extrabold text-danger-700"><TriangleAlert className="h-5 w-5" aria-hidden />{t("ticket.cancelTitle")}</h3>
       {!quote && !err ? <p className="mt-3 animate-pulse-soft text-ink-500">{t("common.loading")}</p> : null}
-      {err ? <p role="alert" className="mt-3 font-semibold text-crimson-700">{t("common.error")}</p> : null}
+      {err ? <p role="alert" className="mt-3 font-semibold text-danger-700">{t("common.error")}</p> : null}
       {quote ? (
         <p className="mt-3 font-semibold text-ink-800">
           {quote.percent > 0 ? t("ticket.cancelRefund", { percent: quote.percent, amounts: quote.refunds.map(moneyLabel_).join(" + ") }) : t("ticket.cancelNoRefund")}
         </p>
       ) : null}
       <div className="mt-4 flex flex-wrap gap-3">
-        <Button variant="crimson" onClick={confirm} disabled={!quote || busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{t("ticket.cancelConfirm")}</Button>
+        <Button variant="danger" onClick={confirm} disabled={!quote || busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{t("ticket.cancelConfirm")}</Button>
         <Button variant="ghost" onClick={onClose}>{t("ticket.cancelKeep")}</Button>
       </div>
     </div>
@@ -321,16 +321,16 @@ function ReschedulePanel({ locale, reference, token, onDone, onClose }: { locale
   }
 
   return (
-    <div role="region" aria-label={t("ticket.rescheduleTitle")} className="rounded-2xl border-2 border-gold-500/60 bg-white p-5 shadow-card">
-      <h3 className="font-display text-2xl font-extrabold uppercase text-ink-950">{t("ticket.rescheduleTitle")}</h3>
+    <div role="region" aria-label={t("ticket.rescheduleTitle")} className="rounded-2xl border-2 border-flame-500/60 bg-white p-5 shadow-card">
+      <h3 className="font-display text-2xl font-extrabold text-ink-950">{t("ticket.rescheduleTitle")}</h3>
       <p className="mt-1 text-sm font-medium text-ink-500">{t("ticket.rescheduleBody")}</p>
       {!data && !err ? <p className="mt-3 animate-pulse-soft text-ink-500">{t("common.loading")}</p> : null}
-      {err ? <p role="alert" className="mt-3 font-semibold text-crimson-700">{t("common.error")}</p> : null}
+      {err ? <p role="alert" className="mt-3 font-semibold text-danger-700">{t("common.error")}</p> : null}
       {data && !data.allowed ? <p className="mt-3 font-semibold text-ink-700">{t("ticket.rescheduleClosed")}</p> : null}
       {data?.allowed && data.options.length === 0 ? <p className="mt-3 font-semibold text-ink-700">{t("ticket.rescheduleNone")}</p> : null}
       <ul className="mt-4 grid gap-3">
         {data?.options.map((o) => (
-          <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-cream-50 p-3 ring-1 ring-ink-900/5">
+          <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-mist-50 p-3 ring-1 ring-ink-900/5">
             <div>
               <p className="font-bold">{formatDateIn(o.departsAt, o.from.zone, intl)}</p>
               <p className="text-sm font-semibold tabular-nums text-ink-700">{formatTimeIn(o.departsAt, o.from.zone)} {o.from.zone} → {formatTimeIn(o.arrivesAt, o.to.zone)} {o.to.zone}</p>

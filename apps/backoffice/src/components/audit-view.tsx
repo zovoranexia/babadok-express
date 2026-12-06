@@ -20,7 +20,7 @@ export function AuditView() {
       {rows ? (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-ink-950 text-xs uppercase tracking-wider text-cream-200"><tr><th className="px-4 py-3">Time (UTC)</th><th className="px-4 py-3">Who</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Target</th><th className="px-4 py-3">Detail</th></tr></thead>
+            <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200"><tr><th className="px-4 py-3">Time (UTC)</th><th className="px-4 py-3">Who</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Target</th><th className="px-4 py-3">Detail</th></tr></thead>
             <tbody className="divide-y divide-ink-100">
               {rows.length === 0 ? <tr><td colSpan={5} className="px-4 py-8 text-center font-semibold text-ink-300">Nothing recorded yet.</td></tr> : null}
               {rows.map((r) => (

@@ -68,7 +68,7 @@ export function SchedulesGrid({ role }: { role: Role }) {
           {!canEdit ? <Notice tone="info">You can view assignments. Only Operations can change them.</Notice> : null}
           {days.map((day) => (
             <section key={day} aria-labelledby={`d-${day}`}>
-              <h2 id={`d-${day}`} className="mb-3 font-display text-2xl font-extrabold uppercase text-ink-950">{formatDateIn(`${day}T04:00:00Z`, "WITA", "en-GB")}</h2>
+              <h2 id={`d-${day}`} className="mb-3 font-display text-2xl font-extrabold text-ink-950">{formatDateIn(`${day}T04:00:00Z`, "WITA", "en-GB")}</h2>
               <div className="space-y-3">
                 {rows.filter((r) => localDateKey(r.trip.departsAt, r.trip.from.zone) === day).map((r) => {
                   const t = r.trip;
@@ -82,14 +82,14 @@ export function SchedulesGrid({ role }: { role: Role }) {
                             {t.crossesBorder ? <Badge tone="amber"><Landmark className="h-3 w-3" aria-hidden />border</Badge> : null}
                             <span className="text-xs font-semibold text-ink-500">{t.operator.name}</span>
                           </div>
-                          <p className="mt-2 font-display text-2xl font-extrabold uppercase leading-none">{t.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-gold-600" aria-hidden /> {t.to.city}</p>
+                          <p className="mt-2 font-display text-2xl font-extrabold leading-none">{t.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-flame-600" aria-hidden /> {t.to.city}</p>
                           <p className="mt-1 text-sm font-semibold tabular-nums text-ink-700">
                             {formatTimeIn(t.departsAt, t.from.zone)} {t.from.zone} · {formatTimeIn(t.departsAt, t.from.zone === "WITA" ? "TLT" : "WITA")} {t.from.zone === "WITA" ? "TLT" : "WITA"}
                             <span className="text-ink-300"> → </span>
                             {formatTimeIn(t.arrivesAt, t.to.zone)} {t.to.zone} <span className="text-ink-500">({formatDuration(t.durationMinutes)})</span>
                           </p>
                           <div className="mt-3 flex items-center gap-3" role="img" aria-label={`${r.occupancy.sold} sold, ${r.occupancy.held} held of ${r.occupancy.capacity}`}>
-                            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink-100"><div className="flex h-full"><span className="bg-crimson-600" style={{ width: `${(r.occupancy.sold / r.occupancy.capacity) * 100}%` }} /><span className="bg-gold-400" style={{ width: `${(r.occupancy.held / r.occupancy.capacity) * 100}%` }} /></div></div>
+                            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink-100"><div className="flex h-full"><span className="bg-brand-600" style={{ width: `${(r.occupancy.sold / r.occupancy.capacity) * 100}%` }} /><span className="bg-flame-400" style={{ width: `${(r.occupancy.held / r.occupancy.capacity) * 100}%` }} /></div></div>
                             <span className="w-28 text-right text-xs font-bold tabular-nums text-ink-700">{r.occupancy.sold + r.occupancy.held}/{r.occupancy.capacity} · {pct}%</span>
                           </div>
                         </div>
@@ -122,11 +122,11 @@ function Select({ label, value, first, options, onChange, disabled, saving, erro
   return (
     <div>
       <label htmlFor={id} className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-500">{label}{saving ? <Loader2 className="h-3 w-3 animate-spin" aria-label="saving" /> : null}</label>
-      <select id={id} value={value} disabled={disabled || saving} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} className={cn(inputCls, error && "border-crimson-500")}>
+      <select id={id} value={value} disabled={disabled || saving} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} className={cn(inputCls, error && "border-danger-500")}>
         <option value="">{first}</option>
         {options.map((o) => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}
       </select>
-      {error ? <p role="alert" className="mt-1 text-xs font-semibold leading-snug text-crimson-700">{error}</p> : null}
+      {error ? <p role="alert" className="mt-1 text-xs font-semibold leading-snug text-danger-700">{error}</p> : null}
     </div>
   );
 }

@@ -10,7 +10,7 @@ export interface Departure {
   operator: { id: string; name: string };
   busPlate: string;
   busClass: "ECONOMY" | "EXECUTIVE";
-  layout: "2+2" | "2+1";
+  layout: "2+2";
   capacity: number;
   seatsLeft: number;
   from: { code: string; name: string; city: string; zone: "WITA" | "TLT" };

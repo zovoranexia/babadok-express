@@ -1,52 +1,70 @@
 @import "tailwindcss";
 
 /*
- * Babadok Express design tokens — drawn from the roundel logo:
- * crimson + gold + black + white, with Timor-Leste "tais" ikat borders.
+ * Babadok Express design tokens, taken from the coach livery and the brand banners:
+ * royal blue + deep navy + silver, with the orange of the flame logo as the single accent.
  */
 @theme {
-  --color-crimson-50: #fdf2f2;
-  --color-crimson-100: #fbe0e1;
-  --color-crimson-200: #f6bcc0;
-  --color-crimson-500: #d4202b;
-  --color-crimson-600: #b3121c;
-  --color-crimson-700: #8e0f18;
-  --color-crimson-800: #6b0c13;
-  --color-crimson-900: #4a080d;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-200: #b9d0ff;
+  --color-brand-300: #86aef7;
+  --color-brand-400: #4c86ea;
+  --color-brand-500: #2563d6;
+  --color-brand-600: #174db4;
+  --color-brand-700: #123d90;
+  --color-brand-800: #0e2d6b;
+  --color-brand-900: #0a2050;
+  --color-brand-950: #06143a;
 
-  --color-gold-100: #fdf0c8;
-  --color-gold-300: #f9d067;
-  --color-gold-400: #f5b921;
-  --color-gold-500: #f2a900;
-  --color-gold-600: #d18a00;
-  --color-gold-700: #a36a00;
+  --color-flame-50: #fff4ec;
+  --color-flame-100: #ffe6d2;
+  --color-flame-200: #ffcba6;
+  --color-flame-300: #ffb27a;
+  --color-flame-400: #ff944b;
+  --color-flame-500: #f26b21;
+  --color-flame-600: #d9530f;
+  --color-flame-700: #af3f0b;
+  --color-flame-800: #8a3209;
+  --color-flame-900: #6a260a;
 
-  --color-ink-950: #0d0707;
-  --color-ink-900: #160c0c;
-  --color-ink-800: #231413;
-  --color-ink-700: #3a2625;
-  --color-ink-500: #6e5b58;
-  --color-ink-300: #b9aaa6;
+  --color-danger-50: #fef2f2;
+  --color-danger-200: #fecaca;
+  --color-danger-500: #dc2626;
+  --color-danger-600: #c81e1e;
+  --color-danger-700: #a61b1b;
 
-  --color-cream-50: #fffaf0;
-  --color-cream-100: #fbf0d9;
-  --color-cream-200: #f3e1bb;
+  --color-ink-100: #e3e9f3;
+  --color-ink-300: #aab6cc;
+  --color-ink-500: #5b6b8a;
+  --color-ink-700: #2a3a5e;
+  --color-ink-800: #15213f;
+  --color-ink-900: #0b1530;
+  --color-ink-950: #060b1a;
+
+  --color-mist-50: #f5f8fc;
+  --color-mist-100: #eaf0f8;
+  --color-mist-200: #d8e2ef;
+  --color-mist-300: #c2cfe0;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-display: var(--font-barlow), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(22 12 12 / 0.06), 0 8px 24px -8px rgb(22 12 12 / 0.18);
-  --shadow-glow: 0 10px 40px -10px rgb(242 169 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(11 21 48 / 0.05), 0 12px 32px -12px rgb(11 21 48 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 21 48 / 0.06), 0 24px 48px -16px rgb(11 21 48 / 0.28);
+  --shadow-glow: 0 10px 36px -10px rgb(242 107 33 / 0.6);
 
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
   @keyframes pulse-soft {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
+    50% { opacity: 0.5; }
   }
 }
 
 :root {
   color-scheme: light;
+  /* flowing contour lines, the pattern of the brand banners (one tile repeats seamlessly sideways) */
+  --contours: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360' viewBox='0 0 600 360' fill='none' stroke='%23fff' stroke-width='1.1'%3E%3Cpath d='M0 40C100 4 200 4 300 40S500 76 600 40' opacity='.5'/%3E%3Cpath d='M0 76C100 42 200 42 300 76S500 110 600 76' opacity='.46'/%3E%3Cpath d='M0 112C100 80 200 80 300 112S500 144 600 112' opacity='.42'/%3E%3Cpath d='M0 148C100 118 200 118 300 148S500 178 600 148' opacity='.38'/%3E%3Cpath d='M0 184C100 156 200 156 300 184S500 212 600 184' opacity='.34'/%3E%3Cpath d='M0 220C100 194 200 194 300 220S500 246 600 220' opacity='.3'/%3E%3Cpath d='M0 256C100 232 200 232 300 256S500 280 600 256' opacity='.26'/%3E%3Cpath d='M0 292C100 270 200 270 300 292S500 314 600 292' opacity='.22'/%3E%3Cpath d='M0 328C100 308 200 308 300 328S500 348 600 328' opacity='.18'/%3E%3C/svg%3E");
 }
 
 html {
@@ -54,7 +72,7 @@ html {
 }
 
 body {
-  background: var(--color-cream-50);
+  background: var(--color-mist-50);
   color: var(--color-ink-900);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -62,42 +80,63 @@ body {
 }
 
 ::selection {
-  background: var(--color-gold-400);
+  background: var(--color-flame-400);
   color: var(--color-ink-950);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-gold-500);
+  outline: 3px solid var(--color-flame-500);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
-/* ───────── Tais (ikat) textures ───────── */
+/* ───────── Backdrops ───────── */
 
-/* Hero / section backdrop: deep crimson with a faint woven diamond lattice */
-.tais-backdrop {
-  background-color: var(--color-crimson-800);
+/* Deep blue stage with the contour lines and a warm light from the upper right (hero, closing call to action) */
+@layer components {
+  .night-backdrop { position: relative; isolation: isolate; }
+}
+.night-backdrop {
+  background-color: var(--color-brand-800);
   background-image:
-    radial-gradient(120% 90% at 85% 10%, rgb(245 185 33 / 0.28) 0%, transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, rgb(13 7 7 / 0.65) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f5b921' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3Cg fill='%23f5b921' fill-opacity='.16'%3E%3Ccircle cx='28' cy='28' r='2'/%3E%3Crect x='0' y='0' width='4' height='4'/%3E%3Crect x='52' y='0' width='4' height='4'/%3E%3Crect x='0' y='52' width='4' height='4'/%3E%3Crect x='52' y='52' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(70% 90% at 82% 0%, rgb(37 99 214 / 0.55) 0%, transparent 62%),
+    radial-gradient(60% 70% at 0% 100%, rgb(6 20 58 / 0.9) 0%, transparent 70%),
+    linear-gradient(160deg, var(--color-brand-700) 0%, var(--color-brand-900) 70%, var(--color-brand-950) 100%);
+}
+.night-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-image: var(--contours);
+  background-size: 600px 360px;
+  background-position: 0 0;
+  opacity: 0.2;
+  mask-image: linear-gradient(100deg, #000 0%, #000 45%, transparent 85%);
 }
 
-/* Light variant for content sections */
-.tais-soft {
-  background-color: var(--color-cream-100);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b3121c' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3C/svg%3E");
+/* Light sections: mist with a trace of the same contours */
+.soft-backdrop {
+  background-color: var(--color-mist-100);
+  background-image: radial-gradient(60% 80% at 100% 0%, rgb(37 99 214 / 0.07), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgb(242 107 33 / 0.06), transparent 70%);
 }
 
-/* Reusable ikat strip (also available as <TaisBand/> with real SVG for crispness) */
-.tais-strip {
-  height: 22px;
-  background-color: var(--color-crimson-700);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%238e0f18'/%3E%3Crect y='0' width='44' height='2' fill='%23f5b921'/%3E%3Crect y='20' width='44' height='2' fill='%23f5b921'/%3E%3Cpath d='M22 3 35 11 22 19 9 11Z' fill='%23f5b921'/%3E%3Cpath d='M22 7 29 11 22 15 15 11Z' fill='%23160c0c'/%3E%3Ccircle cx='22' cy='11' r='1.6' fill='%23fffaf0'/%3E%3Cpath d='M0 11 4 8v6ZM44 11 40 8v6Z' fill='%23fffaf0'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
+/* The brand's orange gradient as a thin rule */
+.flame-strip {
+  height: 4px;
+  background: linear-gradient(90deg, #e3521a 0%, #f0702b 30%, #ff944b 62%, #ffb27a 100%);
 }
 
-/* Seat map */
+/* A gradient headline word */
+.text-flame-gradient {
+  background: linear-gradient(95deg, #ff7a2e 0%, #ffa061 55%, #ffc08f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ───────── Seat map ───────── */
 .seat {
   transition: transform 120ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
@@ -112,7 +151,7 @@ body {
 html:not([data-intro="seen"]) { --d: 2.1s; }
 
 @keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
   to   { opacity: 1; transform: none; }
 }
 .rise {
@@ -127,103 +166,90 @@ html:not([data-intro="seen"]) { --d: 2.1s; }
 }
 .plx-fade { opacity: calc(1 - var(--so, 0) * 1.6); }
 
-/* Hero bus: drives in, then idles with a slow float */
+/* The hero photo slides in from the right; its left edge dissolves into the blue stage */
+@keyframes photo-in {
+  from { opacity: 0; transform: translate3d(5%, 0, 0) scale(1.03); }
+  to   { opacity: 1; transform: none; }
+}
+.photo-enter { animation: photo-in 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.1s); }
+.photo-fade {
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .photo-fade {
+    mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* Bus cut-out: drives in, then idles with a slow float */
 @keyframes bus-in {
-  from { opacity: 0; transform: translate3d(16%, 0, 0) scale(0.95); }
+  from { opacity: 0; transform: translate3d(14%, 0, 0) scale(0.96); }
   to   { opacity: 1; transform: none; }
 }
 @keyframes float {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50%      { transform: translate3d(0, -9px, 0); }
+  50%      { transform: translate3d(0, -8px, 0); }
 }
-.bus-enter { animation: bus-in 1.4s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
+.bus-enter { animation: bus-in 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
 .bus-float { animation: float 6.5s ease-in-out infinite; animation-delay: calc(var(--d) + 1.6s); }
 
-/* Speed streaks trailing the bus */
-@keyframes streak {
-  0%   { transform: translate3d(60px, 0, 0); opacity: 0; }
-  25%  { opacity: 0.85; }
-  100% { transform: translate3d(-170px, 0, 0); opacity: 0; }
+/* Concentric rings behind the hero photo and the final call to action */
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+.ring-turn { animation: ring-turn 90s linear infinite; }
+.ring-turn-rev { animation: ring-turn 140s linear infinite reverse; }
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.025); }
 }
-.streak { animation: streak 2.4s linear infinite; }
-
-/* Hero sun: a warm disc behind the bus, with a woven lattice woven into it and a soft halo */
-.sun {
-  position: relative;
-  background: radial-gradient(circle at 50% 38%, #fff4d6 0%, var(--color-gold-300) 24%, var(--color-gold-500) 48%, #d9680f 72%, var(--color-crimson-600) 100%);
-  box-shadow: 0 0 140px 30px rgb(245 185 33 / 0.3), inset 0 0 60px rgb(142 15 24 / 0.35);
-}
-.sun::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  opacity: 0.28;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b3121c' stroke-opacity='.7' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3C/svg%3E");
-}
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(45deg); opacity: 0.55; }
-  50%      { transform: translate3d(0, -12px, 0) rotate(45deg); opacity: 0.95; }
-}
-.float-diamond { animation: drift 5s ease-in-out infinite; }
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-.spin-slow { animation: spin-slow 70s linear infinite; }
-svg.spin-slow { animation-duration: 28s; }
+.ring-pulse { animation: ring-pulse 7s ease-in-out infinite; }
 
 /* ───────── Glowing bus with blinking headlights (<GlowBus/>) ───────── */
 
-/* soft gold aura behind the bus; it breathes very slowly */
 @keyframes aura {
   0%, 100% { opacity: 0.4; }
-  50%      { opacity: 0.62; }
+  50%      { opacity: 0.65; }
 }
 .glow-bus__aura {
   position: absolute;
-  inset: -14% -6% -10%;
+  inset: -12% -6% -8%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgb(245 185 33 / 0.55), rgb(212 32 43 / 0.25) 55%, transparent 78%);
+  background: radial-gradient(closest-side, rgb(255 148 75 / 0.5), rgb(37 99 214 / 0.3) 58%, transparent 80%);
   filter: blur(34px);
   animation: aura 6s ease-in-out infinite;
 }
 
-/* the two headlights blink together: two quick flashes, then a pause, repeat */
+/* the two headlights flash together: two quick blinks, then a pause */
 @keyframes blink {
   0%, 30%   { opacity: 1; }
-  33%, 45%  { opacity: 0.06; }
+  33%, 45%  { opacity: 0.05; }
   48%, 60%  { opacity: 1; }
-  63%, 72%  { opacity: 0.06; }
+  63%, 72%  { opacity: 0.05; }
   75%, 100% { opacity: 1; }
 }
 .glow-bus__lamp {
   position: absolute;
-  width: 8.5%;
   aspect-ratio: 1;
   pointer-events: none;
   mix-blend-mode: screen;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 12%, rgb(255 238 178 / 0.95) 26%, rgb(245 185 33 / 0.5) 50%, transparent 72%);
-  filter: blur(1.2px);
+  background: radial-gradient(circle, #fff 0 14%, rgb(224 238 255 / 0.95) 28%, rgb(120 170 255 / 0.5) 52%, transparent 72%);
+  filter: blur(1px);
   animation: blink 1.6s steps(1, end) infinite;
 }
-/* centres: corner lamp (8.6 %, 78.2 %), main lamp (24.7 %, 79.6 %); height of a square lamp = width * 1027 / 509 */
-.glow-bus__lamp--corner { left: calc(8.6% - 4.25%); top: calc(78.2% - 8.6%); width: 7.5%; }
-.glow-bus__lamp--main   { left: calc(24.7% - 4.25%); top: calc(79.6% - 8.6%); }
+/* centres as fractions of bus.webp (1000 × 627): corner lamp (8.6 %, 76.2 %), main lamp (31.0 %, 80.2 %) */
+.glow-bus__lamp--corner { left: calc(8.7% - 3%); top: calc(76.2% - 4.8%); width: 6%; }
+.glow-bus__lamp--main   { left: calc(31% - 4.2%); top: calc(80.2% - 6.7%); width: 8.4%; }
 
-/* a page that ends in a full-bleed section (the landing's call to action) sits directly on the footer: no cream gap */
+/* a page that ends in a full-bleed section sits directly on the footer: no gap */
 main:has(.flush-footer) + footer { margin-top: 0; }
 
-/* Stops ticker */
-@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
-.marquee-track { width: max-content; animation: marquee 32s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-/* Reveal on scroll — only hidden when scripting works and motion is allowed */
+/* Reveal on scroll: only hidden when scripting works and motion is allowed */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
-    transform: translate3d(0, 30px, 0);
+    transform: translate3d(0, 28px, 0);
     transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--i, 0) * 90ms);
   }
@@ -231,7 +257,12 @@ main:has(.flush-footer) + footer { margin-top: 0; }
 }
 
 /* The route: the bus drives along it as the section scrolls past */
-.route-bus { left: calc(var(--k, 0.5) * (100% - 8.5rem)); }
+.route-bus { left: calc(var(--k, 0.5) * (100% - 7rem)); }
+
+/* FAQ disclosure marker */
+details.faq > summary { list-style: none; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-plus { transform: rotate(45deg); }
 
 /* ───────── Logo intro ───────── */
 .intro {
@@ -252,41 +283,47 @@ html:has(.intro[data-phase="show"]) { overflow: hidden; }
   left: 0;
   right: 0;
   height: 50.5%;
-  /* flat colour + the same lattice as the hero; no per-panel gradients, so the two halves meet without a seam */
-  background-color: var(--color-crimson-800);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f5b921' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3Cg fill='%23f5b921' fill-opacity='.16'%3E%3Ccircle cx='28' cy='28' r='2'/%3E%3Crect x='0' y='0' width='4' height='4'/%3E%3Crect x='52' y='0' width='4' height='4'/%3E%3Crect x='0' y='52' width='4' height='4'/%3E%3Crect x='52' y='52' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-color: var(--color-brand-900);
+  background-image: linear-gradient(180deg, var(--color-brand-800), var(--color-brand-950)), var(--contours);
+  background-blend-mode: normal;
   transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.intro-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--contours);
+  background-size: 600px 360px;
+  opacity: 0.14;
 }
 .intro-top { top: 0; }
 .intro-bottom { bottom: 0; }
+.intro-bottom::after { background-position: 0 -180px; }
 .intro[data-phase="leaving"] .intro-top { transform: translate3d(0, -101%, 0); }
 .intro[data-phase="leaving"] .intro-bottom { transform: translate3d(0, 101%, 0); }
 
-.intro-core { position: relative; transition: opacity 0.4s ease, transform 0.6s ease; }
-.intro[data-phase="leaving"] .intro-core { opacity: 0; transform: scale(1.1); }
-
-@keyframes intro-ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.intro-ring-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-ring-draw 1.7s cubic-bezier(0.5, 0, 0.2, 1) 0.15s forwards; transform-origin: 50% 50%; transform: rotate(-90deg); }
+.intro-core { position: relative; width: min(86vw, 420px); transition: opacity 0.4s ease, transform 0.6s ease; }
+.intro[data-phase="leaving"] .intro-core { opacity: 0; transform: scale(1.08); }
 
 @keyframes intro-logo {
-  0%   { opacity: 0; transform: scale(0.55) rotate(-10deg); filter: blur(10px); }
-  55%  { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+  0%   { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.92); filter: blur(10px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
 }
 .intro-logo { animation: intro-logo 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) 0.1s both; }
 
 @keyframes intro-glow {
   0%   { opacity: 0; transform: scale(0.6); }
   60%  { opacity: 0.9; }
-  100% { opacity: 0.55; transform: scale(1.15); }
+  100% { opacity: 0.6; transform: scale(1.1); }
 }
-.intro-glow { background: radial-gradient(circle, rgb(245 185 33 / 0.55), transparent 65%); animation: intro-glow 1.8s ease-out 0.2s both; }
+.intro-glow { background: radial-gradient(closest-side, rgb(255 148 75 / 0.35), transparent 70%); animation: intro-glow 1.8s ease-out 0.2s both; }
 
 @keyframes intro-word {
-  from { opacity: 0; transform: translate3d(0, 14px, 0); letter-spacing: 0.25em; }
+  from { opacity: 0; transform: translate3d(0, 10px, 0); letter-spacing: 0.34em; }
   to   { opacity: 1; transform: none; }
 }
-.intro-word { animation: intro-word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both; }
+.intro-word { animation: intro-word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both; }
 
 @keyframes intro-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .intro-bar { animation: intro-bar 1.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
@@ -299,5 +336,4 @@ html:has(.intro[data-phase="show"]) { overflow: hidden; }
     scroll-behavior: auto !important;
   }
   :root, html:not([data-intro="seen"]) { --d: 0s; }
-  .marquee-track { animation: none !important; }
 }

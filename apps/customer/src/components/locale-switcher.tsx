@@ -30,7 +30,7 @@ export function LocaleSwitcher({ locale, className }: { locale: Locale; classNam
             }}
             className={cn(
               "flex h-8 w-8 items-center justify-center rounded-full transition duration-200",
-              active ? "bg-gold-500 shadow-sm ring-2 ring-gold-500" : "opacity-70 hover:scale-110 hover:opacity-100",
+              active ? "bg-flame-500 shadow-sm ring-2 ring-flame-500" : "opacity-70 hover:scale-110 hover:opacity-100",
             )}
           >
             <Flag locale={l} />

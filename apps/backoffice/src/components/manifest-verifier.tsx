@@ -63,7 +63,7 @@ export function ManifestVerifier({ tripId }: { tripId: string }) {
       <Link href="/manifests" className="mb-3 inline-flex items-center gap-1.5 text-sm font-bold text-ink-500 hover:text-ink-900"><ArrowLeft className="h-4 w-4" aria-hidden />All manifests</Link>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight">{t.from.city} → {t.to.city}</h1>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight">{t.from.city} → {t.to.city}</h1>
           <p className="mt-1 text-sm font-semibold tabular-nums text-ink-500">{formatTimeIn(t.departsAt, t.from.zone)} {t.from.zone} · {localDateKey(t.departsAt, t.from.zone)} · {t.busPlate}{m.assignment.driver ? ` · driver ${m.assignment.driver.name}` : ""}</p>
         </div>
         <Card className="flex flex-wrap items-end gap-3 p-3">
@@ -108,8 +108,8 @@ function PassengerRow({ p, active, onSelect }: { p: ManifestPassenger; active: b
   const st = STATUS[p.status];
   return (
     <li>
-      <button type="button" onClick={onSelect} aria-current={active} className={cn("flex w-full items-center gap-3 px-4 py-3 text-left transition", active ? "bg-gold-100" : "hover:bg-cream-50")}>
-        <span className="grid h-9 w-11 shrink-0 place-items-center rounded-lg bg-ink-900 font-display text-lg font-extrabold text-gold-400">{p.seat}</span>
+      <button type="button" onClick={onSelect} aria-current={active} className={cn("flex w-full items-center gap-3 px-4 py-3 text-left transition", active ? "bg-flame-100" : "hover:bg-mist-50")}>
+        <span className="grid h-9 w-11 shrink-0 place-items-center rounded-lg bg-ink-900 font-display text-lg font-extrabold text-flame-400">{p.seat}</span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-bold">{p.fullName}</span>
           <span className="block text-xs font-medium text-ink-500">{p.nationality} · {p.reference} · {p.fromCode}→{p.toCode}{p.channel === "POS" ? " · loket" : ""}</span>
@@ -117,7 +117,7 @@ function PassengerRow({ p, active, onSelect }: { p: ManifestPassenger; active: b
         <span className="flex flex-col items-end gap-1">
           <Badge tone={st.tone}><st.icon className="h-3 w-3" aria-hidden />{p.status === "PENDING_REVIEW" ? "pending" : p.status.toLowerCase()}</Badge>
           {!p.hasDocument ? <span className="text-[10px] font-bold text-amber-700">no photo</span> : null}
-          {p.boarding !== "NOT_BOARDED" ? <span className={cn("text-[10px] font-bold uppercase", p.boarding === "BOARDED" ? "text-emerald-700" : "text-crimson-700")}>{p.boarding.replace(/_/g, " ").toLowerCase()}</span> : null}
+          {p.boarding !== "NOT_BOARDED" ? <span className={cn("text-[10px] font-bold uppercase", p.boarding === "BOARDED" ? "text-emerald-700" : "text-danger-700")}>{p.boarding.replace(/_/g, " ").toLowerCase()}</span> : null}
         </span>
       </button>
     </li>
@@ -161,7 +161,7 @@ function Detail({ passengerId, onChanged, onNext }: { passengerId: string; onCha
   return (
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 bg-ink-950 px-5 py-4 text-white">
-        <div><p className="font-display text-2xl font-extrabold uppercase">{d.fullName}</p><p className="text-xs font-medium text-cream-200/70">Seat {d.seat} · {d.booking.reference} · {d.booking.from}→{d.booking.to}</p></div>
+        <div><p className="font-display text-2xl font-extrabold">{d.fullName}</p><p className="text-xs font-medium text-mist-200/70">Seat {d.seat} · {d.booking.reference} · {d.booking.from}→{d.booking.to}</p></div>
         <Badge tone={st.tone}><st.icon className="h-3.5 w-3.5" aria-hidden />{st.label}</Badge>
       </div>
 
@@ -193,16 +193,16 @@ function Detail({ passengerId, onChanged, onNext }: { passengerId: string; onCha
             <Row label="Expiry" value={d.passportExpiry} mono check={expiryOk} note={expiryOk ? `≥ ${MIN_PASSPORT_VALIDITY_MONTHS} months after ${travelDate}` : `Less than ${MIN_PASSPORT_VALIDITY_MONTHS} months valid on ${travelDate} — border will refuse`} />
           </dl>
           <p className="mt-3 text-xs font-medium text-ink-500">Compare each value with the image. This view is recorded in the audit log.</p>
-          {d.review ? <p className="mt-3 rounded-lg bg-cream-100 px-3 py-2 text-xs font-semibold text-ink-700">Last decision: {d.review.status.toLowerCase().replace("_", " ")} by {d.review.by}{d.review.note ? ` — “${d.review.note}”` : ""}</p> : null}
+          {d.review ? <p className="mt-3 rounded-lg bg-mist-100 px-3 py-2 text-xs font-semibold text-ink-700">Last decision: {d.review.status.toLowerCase().replace("_", " ")} by {d.review.by}{d.review.note ? ` — “${d.review.note}”` : ""}</p> : null}
         </div>
       </div>
 
-      <div className="border-t border-ink-100 bg-cream-50 p-5">
+      <div className="border-t border-ink-100 bg-mist-50 p-5">
         {error ? <div className="mb-3"><Notice tone="error">{error}</Notice></div> : null}
         {rejecting ? (
           <div className="space-y-3">
             <p className="text-sm font-bold">Why is this passport rejected? <span className="font-medium text-ink-500">(the traveller sees this)</span></p>
-            <div className="flex flex-wrap gap-2">{REASONS.map((r) => <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-full px-3 py-1 text-xs font-bold ring-1", reason === r ? "bg-crimson-600 text-white ring-crimson-600" : "bg-white ring-ink-900/15 hover:ring-ink-900/40")}>{r}</button>)}</div>
+            <div className="flex flex-wrap gap-2">{REASONS.map((r) => <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-full px-3 py-1 text-xs font-bold ring-1", reason === r ? "bg-brand-600 text-white ring-brand-600" : "bg-white ring-ink-900/15 hover:ring-ink-900/40")}>{r}</button>)}</div>
             <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Or type a reason…" maxLength={200} className={inputCls} aria-label="Rejection reason" />
             <div className="flex gap-2"><Button variant="crimson" onClick={() => decide("REJECTED", reason)} disabled={busy || !reason.trim()}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}Confirm rejection</Button><Button variant="ghost" onClick={() => setRejecting(false)}>Cancel</Button></div>
           </div>
@@ -220,9 +220,9 @@ function Detail({ passengerId, onChanged, onNext }: { passengerId: string; onCha
 
 function Row({ label, value, mono, check, note }: { label: string; value: string; mono?: boolean; check?: boolean; note?: string }) {
   return (
-    <div className="flex items-start justify-between gap-3 rounded-lg bg-cream-50 px-3 py-2">
-      <div className="min-w-0"><dt className="text-[11px] font-bold uppercase tracking-wider text-ink-500">{label}</dt><dd className={cn("break-all text-base font-bold", mono && "font-mono tracking-wider")}>{value}</dd>{note ? <p className={cn("text-xs font-semibold", check === false ? "text-crimson-700" : "text-emerald-700")}>{note}</p> : null}</div>
-      {check !== undefined ? (check ? <Check className="mt-1 h-5 w-5 shrink-0 text-emerald-600" aria-label="looks valid" /> : <ShieldAlert className="mt-1 h-5 w-5 shrink-0 text-crimson-600" aria-label="problem" />) : null}
+    <div className="flex items-start justify-between gap-3 rounded-lg bg-mist-50 px-3 py-2">
+      <div className="min-w-0"><dt className="text-[11px] font-bold uppercase tracking-wider text-ink-500">{label}</dt><dd className={cn("break-all text-base font-bold", mono && "font-mono tracking-wider")}>{value}</dd>{note ? <p className={cn("text-xs font-semibold", check === false ? "text-danger-700" : "text-emerald-700")}>{note}</p> : null}</div>
+      {check !== undefined ? (check ? <Check className="mt-1 h-5 w-5 shrink-0 text-emerald-600" aria-label="looks valid" /> : <ShieldAlert className="mt-1 h-5 w-5 shrink-0 text-danger-600" aria-label="problem" />) : null}
     </div>
   );
 }

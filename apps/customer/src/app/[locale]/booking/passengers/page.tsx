@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SEAT_ID_PATTERN, createT, isLocale, localDateKey, type Locale } from "@babadok/shared";
 import { PassengerForm } from "@/components/passenger-form";
-import { TaisBand } from "@/components/tais-band";
+import { PageHero } from "@/components/page-hero";
 import { getDeparture } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Passengers" };
@@ -24,14 +24,7 @@ export default async function PassengersPage({ params, searchParams }: { params:
 
   return (
     <div>
-      <div className="tais-backdrop text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <p className="font-display text-sm font-bold uppercase tracking-[0.22em] text-gold-300">{res.departure.from.city} → {res.departure.to.city} · {travelDate}</p>
-          <h1 className="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">{t("passenger.title")}</h1>
-          <p className="mt-2 text-cream-100/90">{t("passenger.subtitle")}</p>
-        </div>
-        <TaisBand />
-      </div>
+      <PageHero kicker={`${res.departure.from.city} → ${res.departure.to.city} · ${travelDate}`} title={t("passenger.title")} sub={t("passenger.subtitle")} />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <PassengerForm locale={locale} seats={seats} travelDate={travelDate} tripId={res.departure.id} fromCode={res.departure.from.code} toCode={res.departure.to.code} />
       </div>

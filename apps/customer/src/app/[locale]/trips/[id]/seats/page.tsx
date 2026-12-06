@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createT, isLocale, type Locale } from "@babadok/shared";
 import { SeatMap } from "@/components/seat-map";
-import { TaisBand } from "@/components/tais-band";
+import { PageHero } from "@/components/page-hero";
 import { getDeparture } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Seats" };
@@ -20,13 +20,7 @@ export default async function SeatsPage({ params, searchParams }: { params: Prom
 
   return (
     <div>
-      <div className="tais-backdrop text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <p className="font-display text-sm font-bold uppercase tracking-[0.22em] text-gold-300">{t("brand.tagline")}</p>
-          <h1 className="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">{t("seat.title")}</h1>
-        </div>
-        <TaisBand />
-      </div>
+      <PageHero kicker={`${res.departure.from.city} → ${res.departure.to.city}`} title={t("seat.title")} />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <SeatMap locale={locale} trip={res.departure} fx={res.fx} pax={pax} />
       </div>

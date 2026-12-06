@@ -20,7 +20,7 @@ export interface Trip {
   operator: { id: string; name: string };
   busPlate: string;
   busClass: BusClass;
-  layout: "2+2" | "2+1";
+  layout: "2+2";
   capacity: number;
   seatsLeft: number;
   from: StopRef;

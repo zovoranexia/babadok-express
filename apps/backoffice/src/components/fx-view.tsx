@@ -72,7 +72,7 @@ export function FxView() {
               <span className="text-xs font-medium text-ink-500">as of {utc(fx.current.asOf)} UTC · {timeAgo(fx.current.asOf)}</span>
             </div>
             <p className="mt-3 font-display text-6xl font-extrabold tabular-nums text-ink-950">{n(fx.current.idrPerUsd)}</p>
-            <p className="font-display text-xl font-bold uppercase text-ink-500">IDR per 1 USD</p>
+            <p className="font-display text-xl font-bold text-ink-500">IDR per 1 USD</p>
 
             {fx.overrideActive && market ? (
               <div className="mt-5 space-y-3">
@@ -90,7 +90,7 @@ export function FxView() {
           </Card>
 
           <Card className="p-6">
-            <h2 className="font-display text-2xl font-extrabold uppercase text-ink-950">{fx.overrideActive ? "Change the pinned rate" : "Pin a rate"}</h2>
+            <h2 className="font-display text-2xl font-extrabold text-ink-950">{fx.overrideActive ? "Change the pinned rate" : "Pin a rate"}</h2>
             <p className="mt-1 text-sm text-ink-500">Use this only when the feed is wrong or unreachable. The change is recorded in the audit log with your name.</p>
             <form
               className="mt-4 space-y-3"
@@ -104,14 +104,14 @@ export function FxView() {
                 IDR per 1 USD
                 <input inputMode="decimal" value={value} onChange={(e) => { setValue(e.target.value); setConfirmBig(false); }} placeholder={market ? String(market) : "16300"} className={`${inputCls} mt-1 text-lg tabular-nums`} aria-invalid={value !== "" && !valid} />
               </label>
-              {value !== "" && !valid ? <p className="text-xs font-semibold text-crimson-700">Enter a number between {n(fx.limits.min)} and {n(fx.limits.max)}.</p> : null}
+              {value !== "" && !valid ? <p className="text-xs font-semibold text-danger-700">Enter a number between {n(fx.limits.min)} and {n(fx.limits.max)}.</p> : null}
               {deviation != null ? (
-                <p className={`text-sm font-semibold ${far ? "text-crimson-700" : "text-ink-700"}`}>
+                <p className={`text-sm font-semibold ${far ? "text-danger-700" : "text-ink-700"}`}>
                   {deviation >= 0 ? "+" : ""}{deviation.toFixed(1)}% compared with the market rate ({n(market!)}).
                 </p>
               ) : null}
               {far ? (
-                <label className="flex items-start gap-2 rounded-lg bg-crimson-50 p-3 text-sm font-semibold text-crimson-700">
+                <label className="flex items-start gap-2 rounded-lg bg-danger-50 p-3 text-sm font-semibold text-danger-700">
                   <input type="checkbox" className="mt-1" checked={confirmBig} onChange={(e) => setConfirmBig(e.target.checked)} />
                   This is more than {fx.limits.confirmAbovePct}% away from the market. I have checked the number and mean it.
                 </label>
@@ -122,10 +122,10 @@ export function FxView() {
 
           <Card className="overflow-x-auto lg:col-span-2">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-ink-950 text-xs uppercase tracking-wider text-cream-200"><tr><th className="px-4 py-3">From (UTC)</th><th className="px-4 py-3 text-right">IDR per USD</th><th className="px-4 py-3">Source</th><th className="px-4 py-3">Set by</th></tr></thead>
+              <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200"><tr><th className="px-4 py-3">From (UTC)</th><th className="px-4 py-3 text-right">IDR per USD</th><th className="px-4 py-3">Source</th><th className="px-4 py-3">Set by</th></tr></thead>
               <tbody className="divide-y divide-ink-100">
                 {fx.history.map((h, i) => (
-                  <tr key={h.id} className={i === 0 ? "bg-gold-100/40" : ""}>
+                  <tr key={h.id} className={i === 0 ? "bg-flame-100/40" : ""}>
                     <td className="whitespace-nowrap px-4 py-2.5 tabular-nums text-ink-500">{utc(h.effectiveFrom)}{i === 0 ? <Badge className="ml-2" tone="gold">in force</Badge> : null}</td>
                     <td className="px-4 py-2.5 text-right font-bold tabular-nums">{n(h.idrPerUsd)}</td>
                     <td className="px-4 py-2.5"><Badge tone={SOURCE[h.source].tone}>{SOURCE[h.source].label}</Badge></td>

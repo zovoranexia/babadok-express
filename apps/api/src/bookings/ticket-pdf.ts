@@ -4,13 +4,14 @@ import { join } from "node:path";
 import { LOCALE_LABELS, createT, formatDateIn, formatDuration, formatTimeIn, type Locale } from "@babadok/shared";
 import type { DepartureDto } from "../catalog/catalog.data";
 
-const CRIMSON = "#B3121C";
-const CRIMSON_DARK = "#8E0F18";
-const GOLD = "#F5B921";
-const INK = "#160C0C";
-const MUTED = "#6E5B58";
-const CREAM = "#FFF8EC";
-const LOGO = join(__dirname, "..", "..", "assets", "logo-480.png");
+// Babadok palette: royal blue + navy for structure, the flame orange as the single accent.
+const CRIMSON = "#174DB4"; // primary blue (name kept to keep the layout code below unchanged)
+const CRIMSON_DARK = "#0E2D6B";
+const GOLD = "#FF944B";
+const INK = "#0B1530";
+const MUTED = "#5B6B8A";
+const CREAM = "#F5F8FC";
+const LOGO = join(__dirname, "..", "..", "assets", "logo-header.png");
 
 export interface TicketPassenger {
   fullName: string;
@@ -54,12 +55,10 @@ export async function renderTicketPdf(input: TicketInput): Promise<Buffer> {
     const W = doc.page.width;
 
     // ── header ──
-    doc.rect(0, 0, W, 112).fill(CRIMSON);
+    doc.rect(0, 0, W, 112).fill(CRIMSON_DARK);
     doc.rect(0, 112, W, 6).fill(GOLD);
-    doc.image(LOGO, 34, 14, { height: 88 });
-    doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(25).text("BABADOK EXPRESS", 138, 30, { characterSpacing: 1 });
-    doc.fillColor(GOLD).font("Helvetica-Bold").fontSize(11).text("LIGA NASAUN RUA", 138, 64, { continued: true, characterSpacing: 2 });
-    doc.fillColor("#FFFFFF").font("Helvetica").fontSize(11).text(`  ·  ${t("brand.taglineSub")}`, { characterSpacing: 0 });
+    doc.image(LOGO, 36, 16, { width: 270 });
+    doc.fillColor(GOLD).font("Helvetica-Bold").fontSize(10).text(t("brand.tagline").toUpperCase(), 38, 92, { characterSpacing: 2 });
     doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(10).text(t("ticket.boardingPass").toUpperCase(), 0, 90, { width: W - 36, align: "right", characterSpacing: 2 });
 
     // ── route ──
@@ -126,15 +125,12 @@ export async function renderTicketPdf(input: TicketInput): Promise<Buffer> {
       if (gates) doc.fillColor(MUTED).font("Helvetica-Bold").fontSize(8.5).text(gates, 52, 722, { width: W - 104 });
     }
 
-    // ── footer: tais strip ──
+    // ── footer: contact line on the brand blue ──
     const fy = 790;
     doc.rect(0, fy, W, 52).fill(CRIMSON_DARK);
     doc.rect(0, fy, W, 3).fill(GOLD);
-    doc.rect(0, fy + 49, W, 3).fill(GOLD);
-    for (let x = 12; x < W; x += 26) {
-      doc.save().moveTo(x, fy + 26).lineTo(x + 10, fy + 14).lineTo(x + 20, fy + 26).lineTo(x + 10, fy + 38).closePath().fill(GOLD).restore();
-      doc.save().moveTo(x + 10, fy + 21).lineTo(x + 15, fy + 26).lineTo(x + 10, fy + 31).lineTo(x + 5, fy + 26).closePath().fill(INK).restore();
-    }
+    doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(9).text("WhatsApp  +670 7783 2999   ·   +670 7604 3777   ·   +62 896 6928 4879", 0, fy + 17, { width: W, align: "center", characterSpacing: 0.4 });
+    doc.fillColor(GOLD).font("Helvetica").fontSize(8.5).text("babadokexpress2022@gmail.com   ·   Instagram @babadokexpressofficial", 0, fy + 32, { width: W, align: "center" });
   }
 
   doc.end();

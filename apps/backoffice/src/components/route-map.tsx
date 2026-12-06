@@ -40,7 +40,7 @@ export function RouteMap({ stops, buses = [], height = 420, className, label }: 
     if (!L || !m || !g) return;
     g.clearLayers();
     const { stops: s, buses: b } = latest.current;
-    if (s.length > 1) L.polyline(s.map((x) => [x.lat, x.lng] as [number, number]), { color: "#b3121c", weight: 5, opacity: 0.85 }).addTo(g);
+    if (s.length > 1) L.polyline(s.map((x) => [x.lat, x.lng] as [number, number]), { color: "#174DB4", weight: 5, opacity: 0.85 }).addTo(g);
     for (const x of s) {
       L.marker([x.lat, x.lng], { icon: L.divIcon({ className: "", html: `<div class="bb-pin ${x.kind}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] }), title: x.name })
         .bindTooltip(`<b>${escapeHtml(x.name)}</b>${x.note ? `<br>${escapeHtml(x.note)}` : ""}`, { direction: "top", offset: [0, -8] })
@@ -81,7 +81,7 @@ export function RouteMap({ stops, buses = [], height = 420, className, label }: 
 
   useEffect(draw, [stops, buses]);
 
-  return <div ref={el} role="img" aria-label={label} style={{ height }} className={cn("w-full bg-cream-100", className)} />;
+  return <div ref={el} role="img" aria-label={label} style={{ height }} className={cn("w-full bg-mist-100", className)} />;
 }
 
 /** Stop names come from an admin-editable catalogue; never inject them into HTML unescaped. */

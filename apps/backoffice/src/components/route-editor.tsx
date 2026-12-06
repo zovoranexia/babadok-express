@@ -39,7 +39,7 @@ export function RouteEditor({ role }: { role: Role }) {
 
   const dirty = useMemo(() => {
     if (!net) return false;
-    return net.stops.some((s) => s.kind === "border" && buffers[s.code] !== s.borderBufferMinutes) || net.legs.some((l) => legs[l.index] !== l.minutes) || (["ECONOMY", "EXECUTIVE"] as const).some((c) => Math.round(Number(fares[c]) * 100) !== net.fares[c]);
+    return net.stops.some((s) => s.kind === "border" && buffers[s.code] !== s.borderBufferMinutes) || net.legs.some((l) => legs[l.index] !== l.minutes) || Math.round(Number(fares.EXECUTIVE) * 100) !== net.fares.EXECUTIVE;
   }, [net, buffers, legs, fares]);
 
   async function save() {
@@ -52,7 +52,8 @@ export function RouteEditor({ role }: { role: Role }) {
         json: {
           borderBuffers: Object.fromEntries(Object.entries(buffers).filter(([c, v]) => v !== net.stops.find((s) => s.code === c)?.borderBufferMinutes)),
           legMinutes: Object.fromEntries(Object.entries(legs).filter(([i, v]) => v !== net.legs[Number(i)]?.minutes)),
-          fares: { ECONOMY: Math.round(Number(fares.ECONOMY) * 100), EXECUTIVE: Math.round(Number(fares.EXECUTIVE) * 100) },
+          // one coach type: the unused Economy fare simply follows the full fare
+          fares: { ECONOMY: Math.round(Number(fares.EXECUTIVE) * 100), EXECUTIVE: Math.round(Number(fares.EXECUTIVE) * 100) },
         },
       });
       apply(res);
@@ -89,16 +90,16 @@ export function RouteEditor({ role }: { role: Role }) {
 
         <div className="space-y-6">
           <Card className="p-5">
-            <h2 className="font-display text-2xl font-extrabold uppercase">Trip time</h2>
+            <h2 className="font-display text-2xl font-extrabold">Trip time</h2>
             <dl className="mt-3 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl bg-cream-100 p-3"><dt className="text-[11px] font-bold uppercase text-ink-500">Driving</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.run)}</dd></div>
-              <div className="rounded-xl bg-gold-100 p-3"><dt className="text-[11px] font-bold uppercase text-gold-700">Border</dt><dd className="font-display text-2xl font-extrabold tabular-nums text-gold-700">{formatDuration(preview!.border)}</dd></div>
-              <div className="rounded-xl bg-ink-900 p-3 text-white"><dt className="text-[11px] font-bold uppercase text-gold-400">Door to door</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.total)}</dd></div>
+              <div className="rounded-xl bg-mist-100 p-3"><dt className="text-[11px] font-bold uppercase text-ink-500">Driving</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.run)}</dd></div>
+              <div className="rounded-xl bg-flame-100 p-3"><dt className="text-[11px] font-bold uppercase text-flame-700">Border</dt><dd className="font-display text-2xl font-extrabold tabular-nums text-flame-700">{formatDuration(preview!.border)}</dd></div>
+              <div className="rounded-xl bg-ink-900 p-3 text-white"><dt className="text-[11px] font-bold uppercase text-flame-400">Door to door</dt><dd className="font-display text-2xl font-extrabold tabular-nums">{formatDuration(preview!.total)}</dd></div>
             </dl>
           </Card>
 
           <Card className="p-5">
-            <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase"><Landmark className="h-5 w-5 text-gold-600" aria-hidden />Border formalities</h2>
+            <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold"><Landmark className="h-5 w-5 text-flame-600" aria-hidden />Border formalities</h2>
             <p className="text-sm text-ink-500">Time the bus waits for immigration and customs (typically 60–120 min). It is built into every arrival time.</p>
             <ul className="mt-4 space-y-3">
               {net.stops.filter((s) => s.kind === "border").map((s) => (
@@ -111,7 +112,7 @@ export function RouteEditor({ role }: { role: Role }) {
           </Card>
 
           <Card className="p-5">
-            <h2 className="font-display text-2xl font-extrabold uppercase">Legs</h2>
+            <h2 className="font-display text-2xl font-extrabold">Legs</h2>
             <ul className="mt-3 divide-y divide-ink-100">
               {net.legs.map((l) => (
                 <li key={l.index} className="grid grid-cols-[1fr_6rem] items-center gap-3 py-2">
@@ -123,12 +124,12 @@ export function RouteEditor({ role }: { role: Role }) {
           </Card>
 
           <Card className="p-5">
-            <h2 className="font-display text-2xl font-extrabold uppercase">Full-route fares</h2>
+            <h2 className="font-display text-2xl font-extrabold">Full-route fares</h2>
             <p className="text-sm text-ink-500">Kupang ⇄ Dili, per passenger, in US dollars. Shorter segments (e.g. Atambua → Dili) are pro-rated by driving time. IDR follows the exchange rate.</p>
             <div className="mt-4 grid grid-cols-2 gap-4">
-              {(["ECONOMY", "EXECUTIVE"] as const).map((c) => (
+              {(["EXECUTIVE"] as const).map((c) => (
                 <div key={c}>
-                  <label htmlFor={`fare-${c}`} className="mb-1 block text-xs font-bold uppercase tracking-wider text-ink-500">{c === "ECONOMY" ? "Economy" : "Executive"}</label>
+                  <label htmlFor={`fare-${c}`} className="mb-1 block text-xs font-bold uppercase tracking-wider text-ink-500">Full fare, Dili ⇄ Kupang (USD)</label>
                   <div className="relative"><span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-bold text-ink-500">$</span><input id={`fare-${c}`} type="number" min={5} max={500} step={0.5} disabled={!canEdit} value={fares[c]} onChange={(e) => setFares((f) => ({ ...f, [c]: e.target.value }))} className={cn(inputCls, "pl-7 tabular-nums")} /></div>
                   <p className="mt-1 text-xs font-medium text-ink-500">now {usd(net.fares[c])}</p>
                 </div>

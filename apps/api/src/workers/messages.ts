@@ -31,11 +31,11 @@ function html(subject: string, text: string): string {
     .split("\n")
     .map((l) => (l ? `<p style="margin:0 0 10px">${l}</p>` : ""))
     .join("");
-  return `<!doctype html><html><body style="margin:0;background:#fffaf0;font-family:Arial,Helvetica,sans-serif;color:#160c0c">
+  return `<!doctype html><html><body style="margin:0;background:#F5F8FC;font-family:Arial,Helvetica,sans-serif;color:#0B1530">
 <div style="max-width:560px;margin:0 auto">
-<div style="background:#b3121c;border-bottom:4px solid #f5b921;padding:18px 22px;color:#fff;font-size:20px;font-weight:bold;letter-spacing:1px">BABADOK EXPRESS</div>
+<div style="background:#174DB4;border-bottom:4px solid #FF944B;padding:18px 22px;color:#fff;font-size:20px;font-weight:bold;letter-spacing:1px">BABADOK EXPRESS</div>
 <div style="padding:22px;font-size:15px;line-height:1.5"><h1 style="margin:0 0 14px;font-size:18px">${esc(subject)}</h1>${body}</div>
-<div style="padding:14px 22px;font-size:12px;color:#6e5b58">Liga Nasaun Rua</div>
+<div style="padding:14px 22px;font-size:12px;color:#5B6B8A">Guarantee Your Safe Travel</div>
 </div></body></html>`;
 }
 

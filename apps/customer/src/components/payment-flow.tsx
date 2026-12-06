@@ -133,7 +133,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
 
   if (loadError) {
     return (
-      <div role="alert" className="rounded-2xl bg-crimson-50 p-8 text-crimson-700">
+      <div role="alert" className="rounded-2xl bg-danger-50 p-8 text-danger-700">
         <p className="font-semibold">{t("common.error")}</p>
         <Link href={`/${locale}/account`} className="mt-2 inline-block underline">{t("account.title")}</Link>
       </div>
@@ -150,7 +150,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
       <div className="space-y-6">
         {/* ── currency choice ── */}
         <section className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-ink-900/5">
-          <h2 className="font-display text-2xl font-extrabold uppercase text-ink-950">{t("payment.payIn")}</h2>
+          <h2 className="font-display text-2xl font-extrabold text-ink-950">{t("payment.payIn")}</h2>
           <div role="radiogroup" className="mt-3 grid gap-3 sm:grid-cols-3">
             {([
               ["usd", t("payment.payUsd"), formatUsd(booking.due.usdCents)],
@@ -164,19 +164,19 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
                 aria-checked={mode === m}
                 disabled={busy || (usdLegPaid && m !== "split") || (booking.paidUsdCents > 0 && m === "usd")}
                 onClick={() => setMode(m)}
-                className={cn("rounded-xl border-2 p-4 text-left transition disabled:opacity-40", mode === m ? "border-crimson-600 bg-crimson-50" : "border-ink-900/10 hover:border-gold-500")}
+                className={cn("rounded-xl border-2 p-4 text-left transition disabled:opacity-40", mode === m ? "border-brand-600 bg-brand-50" : "border-ink-900/10 hover:border-flame-500")}
               >
                 <span className="block text-sm font-bold text-ink-800">{label}</span>
-                <span className="mt-1 block font-display text-xl font-extrabold text-crimson-600 tabular-nums">{sub}</span>
+                <span className="mt-1 block font-display text-xl font-extrabold text-brand-600 tabular-nums">{sub}</span>
               </button>
             ))}
           </div>
 
           {mode === "split" && !usdLegPaid ? (
-            <div className="mt-5 rounded-xl bg-cream-100 p-4">
+            <div className="mt-5 rounded-xl bg-mist-100 p-4">
               <label htmlFor="usd-split" className="flex items-baseline justify-between text-sm font-bold text-ink-800">
                 {t("payment.splitUsdPart")}
-                <span className="font-display text-2xl font-extrabold text-crimson-600 tabular-nums">{formatUsd(usdPortion)}</span>
+                <span className="font-display text-2xl font-extrabold text-brand-600 tabular-nums">{formatUsd(usdPortion)}</span>
               </label>
               <input
                 id="usd-split"
@@ -186,7 +186,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
                 step={100}
                 value={usdPortion}
                 onChange={(e) => setUsdPortion(Number(e.target.value))}
-                className="mt-3 w-full accent-crimson-600"
+                className="mt-3 w-full accent-brand-600"
               />
               <p className="mt-2 text-sm font-semibold text-ink-700">
                 {t("payment.splitIdrPart")}: <span className="font-bold text-ink-950 tabular-nums">{split ? formatIdr(split.idrPortion) : ""}</span>
@@ -195,15 +195,15 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
             </div>
           ) : null}
           {mode === "split" && usdLegPaid ? (
-            <p className="mt-4 rounded-xl bg-gold-100 px-4 py-3 text-sm font-bold text-gold-700">{t("payment.leg", { n: 2, total: 2 })} · {t("payment.dueNow")}: {formatIdr(booking.due.idr)}</p>
+            <p className="mt-4 rounded-xl bg-flame-100 px-4 py-3 text-sm font-bold text-flame-700">{t("payment.leg", { n: 2, total: 2 })} · {t("payment.dueNow")}: {formatIdr(booking.due.idr)}</p>
           ) : null}
         </section>
 
         {/* ── methods ── */}
         <section className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-ink-900/5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-2xl font-extrabold uppercase text-ink-950">{t("payment.chooseMethod")}</h2>
-            <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-bold text-gold-700">{t("payment.simulated")}</span>
+            <h2 className="font-display text-2xl font-extrabold text-ink-950">{t("payment.chooseMethod")}</h2>
+            <span className="rounded-full bg-flame-100 px-3 py-1 text-xs font-bold text-flame-700">{t("payment.simulated")}</span>
           </div>
           <p className="mt-1 text-sm font-semibold text-ink-500">{leg === "IDR" ? t("payment.indonesian") : t("payment.international")} · {leg === "IDR" ? formatIdr(legAmountMinor) : formatUsd(legAmountMinor)}</p>
 
@@ -222,9 +222,9 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
                   setMethod(m);
                   setProvider(m === "BANK_VA" ? "BCA" : m === "EWALLET" ? "GOPAY" : m === "TL_BANK" ? "BNU" : "");
                 }}
-                className={cn("flex items-center gap-3 rounded-xl border-2 p-4 text-left font-bold transition disabled:opacity-50", method === m ? "border-crimson-600 bg-crimson-50" : "border-ink-900/10 hover:border-gold-500")}
+                className={cn("flex items-center gap-3 rounded-xl border-2 p-4 text-left font-bold transition disabled:opacity-50", method === m ? "border-brand-600 bg-brand-50" : "border-ink-900/10 hover:border-flame-500")}
               >
-                <Icon className="h-6 w-6 text-crimson-600" aria-hidden />
+                <Icon className="h-6 w-6 text-brand-600" aria-hidden />
                 {label}
               </button>
             ))}
@@ -243,7 +243,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
 
           {/* instructions after the intent exists */}
           {intent ? (
-            <div className="mt-5 rounded-xl border-2 border-dashed border-gold-500 bg-cream-50 p-5">
+            <div className="mt-5 rounded-xl border-2 border-dashed border-flame-500 bg-mist-50 p-5">
               {intent.instructions.kind === "QR" && intent.instructions.qrPayload ? (
                 <div className="flex flex-col items-center gap-3 text-center">
                   <QrImage value={intent.instructions.qrPayload} size={200} label="QRIS" />
@@ -258,7 +258,7 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
               ) : null}
               {intent.instructions.kind === "EWALLET" ? <p className="font-semibold">{t("payment.ewalletOpen", { provider: intent.instructions.provider ?? "" })}</p> : null}
               {intent.instructions.kind === "REDIRECT" ? <p className="font-semibold">{t("payment.cardRedirect")}</p> : null}
-              <p className="mt-3 text-sm font-bold text-ink-800">{t("payment.transferExactly")}: <span className="font-display text-xl text-crimson-600 tabular-nums">{intent.currency === "IDR" ? formatIdr(intent.amountMinor) : formatUsd(intent.amountMinor)}</span></p>
+              <p className="mt-3 text-sm font-bold text-ink-800">{t("payment.transferExactly")}: <span className="font-display text-xl text-brand-600 tabular-nums">{intent.currency === "IDR" ? formatIdr(intent.amountMinor) : formatUsd(intent.amountMinor)}</span></p>
 
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button onClick={() => simulate("success")} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{t("payment.simulateSuccess")}</Button>
@@ -274,42 +274,42 @@ export function PaymentFlow({ locale, reference }: { locale: Locale; reference: 
           )}
 
           {msg ? (
-            <p role={msg.tone === "error" ? "alert" : "status"} className={cn("mt-4 flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold", msg.tone === "error" ? "bg-crimson-50 text-crimson-700" : "bg-emerald-50 text-emerald-800")}>
+            <p role={msg.tone === "error" ? "alert" : "status"} className={cn("mt-4 flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold", msg.tone === "error" ? "bg-danger-50 text-danger-700" : "bg-emerald-50 text-emerald-800")}>
               {msg.tone === "error" ? <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden /> : null}
               {msg.text}
               {msg.retry ? <Link href={`/${locale}/search?from=${trip.from.code}&to=${trip.to.code}&date=${trip.departsAt.slice(0, 10)}&pax=${booking.seats.length}`} className="underline">{t("nav.routes")}</Link> : null}
             </p>
           ) : null}
-          {expired && !msg ? <p role="alert" className="mt-4 rounded-xl bg-crimson-50 px-4 py-3 text-sm font-semibold text-crimson-700">{t("payment.holdLost")}</p> : null}
+          {expired && !msg ? <p role="alert" className="mt-4 rounded-xl bg-danger-50 px-4 py-3 text-sm font-semibold text-danger-700">{t("payment.holdLost")}</p> : null}
         </section>
       </div>
 
       {/* ── summary ── */}
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <div className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5">
-          <div className="tais-backdrop p-5 text-white">
-            <p className="text-xs font-bold uppercase tracking-wider text-gold-300">{t("booking.reference")}</p>
+          <div className="night-backdrop p-5 text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-flame-300">{t("booking.reference")}</p>
             <p className="font-display text-3xl font-extrabold tracking-widest">{booking.reference}</p>
-            <p className="mt-3 font-display text-2xl font-extrabold uppercase leading-none">{trip.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-gold-400" aria-hidden /> {trip.to.city}</p>
-            <p className="mt-2 text-sm font-semibold tabular-nums text-cream-100">{formatTimeIn(trip.departsAt, trip.from.zone)} {trip.from.zone} / {formatTimeIn(trip.departsAt, trip.from.zone === "WITA" ? "TLT" : "WITA")} {trip.from.zone === "WITA" ? "TLT" : "WITA"}</p>
+            <p className="mt-3 font-display text-2xl font-extrabold leading-none">{trip.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-flame-400" aria-hidden /> {trip.to.city}</p>
+            <p className="mt-2 text-sm font-semibold tabular-nums text-mist-100">{formatTimeIn(trip.departsAt, trip.from.zone)} {trip.from.zone} / {formatTimeIn(trip.departsAt, trip.from.zone === "WITA" ? "TLT" : "WITA")} {trip.from.zone === "WITA" ? "TLT" : "WITA"}</p>
           </div>
           <div className="space-y-4 p-5">
             {booking.status === "PENDING_PAYMENT" && booking.holdExpiresAt ? (
-              <p role="timer" aria-live="off" className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold tabular-nums", remaining < 120_000 ? "bg-crimson-50 text-crimson-700" : "bg-gold-100 text-gold-700")}>
+              <p role="timer" aria-live="off" className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold tabular-nums", remaining < 120_000 ? "bg-danger-50 text-danger-700" : "bg-flame-100 text-flame-700")}>
                 <Timer className="h-4 w-4 shrink-0" aria-hidden />
                 {t("payment.timeLeft", { time: fmt(remaining) })}
               </p>
             ) : null}
             <ul className="space-y-1 text-sm">
               {booking.passengers.map((p) => (
-                <li key={p.id} className="flex justify-between gap-3"><span className="font-semibold">{p.fullName}</span><span className="font-bold text-crimson-600">{p.seat}</span></li>
+                <li key={p.id} className="flex justify-between gap-3"><span className="font-semibold">{p.fullName}</span><span className="font-bold text-brand-600">{p.seat}</span></li>
               ))}
             </ul>
             <div className="border-t border-dashed border-ink-900/15 pt-4">
               <div className="flex items-end justify-between">
                 <span className="text-sm font-bold uppercase tracking-wider text-ink-500">{t("payment.total")}</span>
                 <div className="text-right">
-                  <p className="font-display text-4xl font-extrabold leading-none text-crimson-600 tabular-nums">{booking.total.usdLabel}</p>
+                  <p className="font-display text-4xl font-extrabold leading-none text-brand-600 tabular-nums">{booking.total.usdLabel}</p>
                   <p className="mt-1 text-sm font-bold tabular-nums">{booking.total.idrLabel}</p>
                 </div>
               </div>

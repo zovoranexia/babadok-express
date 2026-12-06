@@ -1,37 +1,34 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { createT, type Locale } from "@babadok/shared";
 import { buttonVariants } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { TaisBand } from "@/components/tais-band";
+import { FlameBand } from "@/components/flame-band";
+import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = createT(locale);
   const links = [
-    { href: `/${locale}#routes`, label: t("nav.routes") },
-    { href: `/${locale}#why`, label: t("nav.services") },
-    { href: `/${locale}#routes`, label: t("nav.fares") },
-    { href: `/${locale}#about`, label: t("nav.about") },
-    { href: `/${locale}#crossing`, label: t("nav.immigration") },
+    { href: `/${locale}#route`, label: t("nav.routes") },
+    { href: `/${locale}#onboard`, label: t("nav.services") },
+    { href: `/${locale}#fares`, label: t("nav.fares") },
+    { href: `/${locale}#border`, label: t("nav.immigration") },
+    { href: `/${locale}#faq`, label: t("nav.about") },
+    { href: `/${locale}#contact`, label: t("nav.contact") },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-cream-50/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href={`/${locale}`} className="flex shrink-0 items-center gap-3" aria-label={`${t("brand.name")} — ${t("brand.tagline")}`}>
-          <Image src="/brand/logo.webp" alt="" width={56} height={57} priority className="h-14 w-auto drop-shadow-sm" />
-          <span className="hidden leading-none sm:block">
-            <span className="block font-display text-[22px] font-extrabold uppercase italic tracking-tight text-crimson-600">Babadok</span>
-            <span className="block font-display text-sm font-bold uppercase italic tracking-[0.2em] text-gold-600">Express</span>
-          </span>
+    <header className="sticky top-0 z-50 bg-white/85 shadow-[0_1px_0_rgb(11_21_48/0.06)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-4 px-4 sm:px-6">
+        <Link href={`/${locale}`} className="flex shrink-0 items-center" aria-label={`${t("brand.name")} — ${t("brand.tagline")}`}>
+          <Logo variant="color" priority className="w-[148px] sm:w-[172px]" />
         </Link>
 
-        <nav aria-label="Primary" className="ml-6 hidden items-center gap-1 xl:flex">
+        <nav aria-label="Primary" className="ml-4 hidden items-center gap-0.5 xl:flex">
           {links.map((l) => (
-            <Link key={l.label} href={l.href} className="rounded-lg px-3 py-2 text-[15px] font-semibold text-ink-800 transition-colors hover:bg-crimson-600/10 hover:text-crimson-700">
+            <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-ink-700 transition-colors hover:bg-brand-600/8 hover:text-brand-700">
               {l.label}
             </Link>
           ))}
@@ -48,17 +45,20 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             {t("nav.bookNow")}
           </Link>
 
-          {/* Mobile menu — <details> keeps it dependency-free and keyboard accessible */}
+          {/* Mobile menu: <details> keeps it dependency-free and keyboard accessible */}
           <details className="group relative xl:hidden">
             <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-ink-900/5 [&::-webkit-details-marker]:hidden" aria-label="Menu">
               <Menu className="h-5 w-5" />
             </summary>
-            <div className="absolute right-0 top-11 w-64 rounded-2xl bg-white p-3 shadow-card ring-1 ring-ink-900/5">
+            <div className="absolute right-0 top-11 w-64 rounded-2xl bg-white p-3 shadow-lift ring-1 ring-ink-900/5">
               {links.map((l) => (
-                <Link key={l.label} href={l.href} className="block rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-cream-100">
+                <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-mist-100">
                   {l.label}
                 </Link>
               ))}
+              <Link href={`/${locale}/account`} className="block rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-mist-100 md:hidden">
+                {t("nav.signIn")}
+              </Link>
               <div className="mt-2 flex justify-center border-t border-ink-900/10 pt-3 sm:hidden">
                 <Suspense fallback={null}>
                   <LocaleSwitcher locale={locale} />
@@ -68,7 +68,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </details>
         </div>
       </div>
-      <TaisBand />
+      <FlameBand className="!h-[2px]" />
     </header>
   );
 }

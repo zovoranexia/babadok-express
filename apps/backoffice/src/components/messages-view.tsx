@@ -120,7 +120,7 @@ export function MessagesView() {
       {data ? (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[920px] text-left text-sm">
-            <thead className="bg-ink-950 text-xs uppercase tracking-wider text-cream-200">
+            <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200">
               <tr><th className="px-4 py-3">Queued (UTC)</th><th className="px-4 py-3">Booking</th><th className="px-4 py-3">Message</th><th className="px-4 py-3">To</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">What happened</th><th className="px-4 py-3" /></tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
@@ -149,7 +149,7 @@ export function MessagesView() {
 
 function detail(m: MessageRow): React.ReactNode {
   if (m.status === "SENT") return <>Sent {timeAgo(m.sentAt)} after {m.attempts} attempt{m.attempts === 1 ? "" : "s"}{m.providerRef ? <span className="mt-0.5 block truncate font-mono text-[11px] text-ink-500" title={m.providerRef}>{m.providerRef}</span> : null}</>;
-  if (m.status === "FAILED") return <span className="font-semibold text-crimson-700">{m.lastError ?? "Failed"}<span className="block font-medium text-ink-500">{m.attempts} attempt{m.attempts === 1 ? "" : "s"}</span></span>;
+  if (m.status === "FAILED") return <span className="font-semibold text-danger-700">{m.lastError ?? "Failed"}<span className="block font-medium text-ink-500">{m.attempts} attempt{m.attempts === 1 ? "" : "s"}</span></span>;
   const due = new Date(m.sendAfter).getTime();
   if (m.attempts > 0) return <>Attempt {m.attempts} failed: {m.lastError ?? "temporary error"}<span className="block text-ink-500">{due > Date.now() ? `next try in ${wait(Math.round((due - Date.now()) / 1000))}` : "retrying now"}</span></>;
   return due > Date.now() ? `scheduled for ${utc(m.sendAfter)}` : "waiting for the worker";

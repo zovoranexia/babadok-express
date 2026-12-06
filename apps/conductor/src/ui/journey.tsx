@@ -49,9 +49,9 @@ export function Journey({ data }: { data: ConsoleData }) {
           const isNext = i === next;
           const count = data.view.filter((p) => p.journey.boarded && !p.journey.noShow && !p.journey.held && p.journey.stageIndex >= i).length;
           return (
-            <li key={s} className={cn("rounded-xl p-3 ring-1", done ? "bg-emerald-50 ring-emerald-200" : isNext ? "bg-white ring-2 ring-gold-500" : "bg-ink-100/60 ring-ink-900/5")}>
+            <li key={s} className={cn("rounded-xl p-3 ring-1", done ? "bg-emerald-50 ring-emerald-200" : isNext ? "bg-white ring-2 ring-flame-500" : "bg-ink-100/60 ring-ink-900/5")}>
               <div className="flex items-center gap-3">
-                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-black", done ? "bg-emerald-600 text-white" : isNext ? "bg-gold-500 text-ink-950" : "bg-ink-300 text-white")}>{done ? "✓" : i + 1}</span>
+                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-black", done ? "bg-emerald-600 text-white" : isNext ? "bg-flame-500 text-ink-950" : "bg-ink-300 text-white")}>{done ? "✓" : i + 1}</span>
                 <p className={cn("min-w-0 flex-1 text-sm font-bold", !done && !isNext && "text-ink-500")}>{stageName(i)}</p>
                 {done ? <span className="text-xs font-extrabold tabular-nums text-emerald-800">{count}/{onBoard.length}</span> : null}
               </div>
@@ -66,7 +66,7 @@ export function Journey({ data }: { data: ConsoleData }) {
                     </div>
                   </div>
                 ) : (
-                  <button onClick={() => setConfirm(i)} disabled={onBoard.length === 0} className="mt-3 h-12 w-full rounded-xl bg-gold-500 text-sm font-extrabold uppercase text-ink-950 disabled:opacity-40">{t("conductor.markAll")}</button>
+                  <button onClick={() => setConfirm(i)} disabled={onBoard.length === 0} className="mt-3 h-12 w-full rounded-xl bg-flame-500 text-sm font-extrabold uppercase text-ink-950 disabled:opacity-40">{t("conductor.markAll")}</button>
                 )
               ) : null}
             </li>
@@ -115,7 +115,7 @@ export function Journey({ data }: { data: ConsoleData }) {
   );
 }
 
-const TONES = { red: "border-crimson-600 bg-crimson-50", orange: "border-orange-500 bg-orange-50", gray: "border-ink-300 bg-white" } as const;
+const TONES = { red: "border-danger-600 bg-danger-50", orange: "border-orange-500 bg-orange-50", gray: "border-ink-300 bg-white" } as const;
 function List({ title, tone, children }: { title: string; tone: keyof typeof TONES; children: React.ReactNode }) {
   return (
     <div className={cn("overflow-hidden rounded-xl border-l-4 ring-1 ring-ink-900/5", TONES[tone])}>
@@ -127,13 +127,13 @@ function List({ title, tone, children }: { title: string; tone: keyof typeof TON
 function Row({ p, children }: { p: ViewPassenger; children?: React.ReactNode }) {
   return (
     <li className="flex items-center gap-2 p-2">
-      <span className="grid h-9 w-10 shrink-0 place-items-center rounded-lg bg-ink-900 text-sm font-black text-gold-400">{p.seat}</span>
+      <span className="grid h-9 w-10 shrink-0 place-items-center rounded-lg bg-ink-900 text-sm font-black text-flame-400">{p.seat}</span>
       <p className="min-w-0 flex-1 truncate text-sm font-bold">{p.name}</p>
       <div className="flex gap-1.5">{children}</div>
     </li>
   );
 }
-const BTN = { green: "bg-emerald-600 text-white", orange: "bg-orange-500 text-white", red: "bg-crimson-600 text-white" } as const;
+const BTN = { green: "bg-emerald-600 text-white", orange: "bg-orange-500 text-white", red: "bg-danger-600 text-white" } as const;
 function Btn({ tone, onClick, children }: { tone: keyof typeof BTN; onClick: () => void; children: React.ReactNode }) {
   return <button onClick={onClick} className={cn("h-10 rounded-lg px-3 text-xs font-extrabold uppercase", BTN[tone])}>{children}</button>;
 }

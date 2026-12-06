@@ -88,7 +88,7 @@ export function WorkersView() {
               return (
                 <Card key={j.name} className="flex flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-display text-2xl font-extrabold uppercase text-ink-950">{TITLE[j.name]}</h2>
+                    <h2 className="font-display text-2xl font-extrabold text-ink-950">{TITLE[j.name]}</h2>
                     <Badge tone={h.tone}>{h.label}</Badge>
                   </div>
                   <p className="mt-2 text-sm text-ink-700">{describe(j, data)}</p>
@@ -96,7 +96,7 @@ export function WorkersView() {
                     <dt className="font-bold text-ink-500">Runs</dt><dd>every {everyLabel(j.everyMs)}</dd>
                     <dt className="font-bold text-ink-500">Last run</dt><dd title={j.lastRunAt ?? undefined}>{timeAgo(j.lastRunAt)}</dd>
                     <dt className="font-bold text-ink-500">Last success</dt><dd>{timeAgo(j.lastOkAt)}</dd>
-                    <dt className="font-bold text-ink-500">Result</dt><dd className={j.lastError ? "font-semibold text-crimson-700" : ""}>{j.lastError ? `error: ${j.lastError}` : outcome(j.name, j.lastDetail)}</dd>
+                    <dt className="font-bold text-ink-500">Result</dt><dd className={j.lastError ? "font-semibold text-danger-700" : ""}>{j.lastError ? `error: ${j.lastError}` : outcome(j.name, j.lastDetail)}</dd>
                   </dl>
                   <p className="mt-3 text-xs font-medium text-ink-500">{h.hint}</p>
                   <div className="mt-auto pt-4">
@@ -109,10 +109,10 @@ export function WorkersView() {
             })}
           </div>
 
-          <h2 className="mb-3 mt-8 font-display text-2xl font-extrabold uppercase text-ink-950">Recent runs</h2>
+          <h2 className="mb-3 mt-8 font-display text-2xl font-extrabold text-ink-950">Recent runs</h2>
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-ink-950 text-xs uppercase tracking-wider text-cream-200"><tr><th className="px-4 py-3">Started (UTC)</th><th className="px-4 py-3">Job</th><th className="px-4 py-3">Outcome</th><th className="px-4 py-3">Result</th></tr></thead>
+              <thead className="bg-ink-950 text-xs uppercase tracking-wider text-mist-200"><tr><th className="px-4 py-3">Started (UTC)</th><th className="px-4 py-3">Job</th><th className="px-4 py-3">Outcome</th><th className="px-4 py-3">Result</th></tr></thead>
               <tbody className="divide-y divide-ink-100">
                 {data.runs.length === 0 ? <tr><td colSpan={4} className="px-4 py-8 text-center font-semibold text-ink-300">Nothing noteworthy yet. Idle message checks are not listed.</td></tr> : null}
                 {data.runs.map((r) => (

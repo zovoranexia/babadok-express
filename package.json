@@ -2,7 +2,7 @@
   "name": "babadok-express",
   "private": true,
   "version": "0.1.0",
-  "description": "Babadok Express — Liga Nasaun Rua. Cross-border bus booking & operations (Timor-Leste ⇄ Indonesia).",
+  "description": "Babadok Express: cross-border coach booking & operations (Dili ⇄ Kupang, via Mota'ain).",
   "packageManager": "pnpm@12.18.0",
   "engines": { "node": ">=20" },
   "scripts": {

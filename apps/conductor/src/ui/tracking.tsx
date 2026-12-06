@@ -34,20 +34,20 @@ export function Tracking({ data }: { data: ConsoleData }) {
       <div className={cn("rounded-2xl p-4 ring-1", state.running ? "bg-emerald-50 ring-emerald-200" : "bg-white ring-ink-900/10")}>
         <p className="text-sm font-bold">{state.running ? t("conductor.trackingOn") : t("conductor.trackingOff")}</p>
         {state.lastFixAt ? <p className="mt-1 text-xs font-semibold tabular-nums text-ink-500">{t("conductor.lastFix", { time: localClock(state.lastFixAt) })}{state.accuracyM != null ? ` · ±${state.accuracyM} m` : ""}{state.speedKmh != null ? ` · ${state.speedKmh} km/h` : ""}</p> : null}
-        {err ? <p role="alert" className="mt-2 rounded-lg bg-crimson-50 p-2 text-sm font-bold text-crimson-700">{err}</p> : null}
-        {state.running ? <p className="mt-2 text-xs font-semibold text-gold-700">{t("conductor.keepOpen")}</p> : null}
-        <button onClick={() => void (state.running ? stopTracking() : startTracking(trip))} className={cn("mt-3 h-14 w-full rounded-xl text-base font-extrabold uppercase", state.running ? "bg-white text-crimson-700 ring-2 ring-crimson-600" : "bg-gold-500 text-ink-950")}>
+        {err ? <p role="alert" className="mt-2 rounded-lg bg-danger-50 p-2 text-sm font-bold text-danger-700">{err}</p> : null}
+        {state.running ? <p className="mt-2 text-xs font-semibold text-flame-700">{t("conductor.keepOpen")}</p> : null}
+        <button onClick={() => void (state.running ? stopTracking() : startTracking(trip))} className={cn("mt-3 h-14 w-full rounded-xl text-base font-extrabold uppercase", state.running ? "bg-white text-brand-700 ring-2 ring-brand-600" : "bg-flame-500 text-ink-950")}>
           {state.running ? t("conductor.stopTracking") : t("conductor.startTracking")}
         </button>
       </div>
 
       {eta?.available ? (
-        <div className="rounded-2xl bg-ink-950 p-4 text-cream-50">
-          <p className="text-xs font-bold uppercase tracking-wider text-gold-400">{t("conductor.eta")}</p>
+        <div className="rounded-2xl bg-ink-950 p-4 text-mist-50">
+          <p className="text-xs font-bold uppercase tracking-wider text-flame-400">{t("conductor.eta")}</p>
           <p className="text-4xl font-black tabular-nums">{eta.etaAt ? localClock(eta.etaAt) : "—"}</p>
-          <p className="text-sm font-semibold text-cream-100/80">{eta.remainingMinutes != null ? t("conductor.etaMinutes", { time: fmtDuration(eta.remainingMinutes) }) : ""}{eta.nextStop ? ` · ${t("conductor.nextStop", { stop: eta.nextStop })}` : ""}</p>
+          <p className="text-sm font-semibold text-mist-100/80">{eta.remainingMinutes != null ? t("conductor.etaMinutes", { time: fmtDuration(eta.remainingMinutes) }) : ""}{eta.nextStop ? ` · ${t("conductor.nextStop", { stop: eta.nextStop })}` : ""}</p>
           {eta.delayMinutes != null ? <p className={cn("mt-1 text-sm font-extrabold", eta.delayMinutes > 10 ? "text-orange-300" : "text-emerald-300")}>{Math.abs(eta.delayMinutes) <= 10 ? t("conductor.onTime") : eta.delayMinutes > 0 ? t("conductor.late", { minutes: eta.delayMinutes }) : t("conductor.early", { minutes: -eta.delayMinutes })}</p> : null}
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full bg-gold-500" style={{ width: `${eta.progressPct ?? 0}%` }} /></div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full bg-flame-500" style={{ width: `${eta.progressPct ?? 0}%` }} /></div>
         </div>
       ) : null}
     </div>

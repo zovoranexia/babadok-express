@@ -39,7 +39,7 @@ const ERR_KEY = {
 } as const;
 
 const input =
-  "h-12 w-full rounded-xl border bg-white px-3 text-[15px] font-medium text-ink-900 outline-none transition focus:border-gold-500 focus:ring-4 focus:ring-gold-400/30";
+  "h-12 w-full rounded-xl border bg-white px-3 text-[15px] font-medium text-ink-900 outline-none transition focus:border-flame-500 focus:ring-4 focus:ring-flame-400/30";
 
 interface Props {
   locale: Locale;
@@ -176,25 +176,25 @@ export function PassengerForm({ locale, seats, travelDate, tripId, fromCode, toC
       ))}
       <fieldset className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5">
         <legend className="sr-only">{t("booking.contactTitle")}</legend>
-        <div className="bg-ink-950 px-5 py-3 font-display text-xl font-bold uppercase text-cream-50">{t("booking.contactTitle")}</div>
+        <div className="bg-brand-800 px-5 py-3 font-display text-xl font-bold text-mist-50">{t("booking.contactTitle")}</div>
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Field id="contact-email" label={t("booking.email")}>
-            <input id="contact-email" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={cn(input, contactError ? "border-crimson-500" : "border-ink-900/10")} />
+            <input id="contact-email" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={cn(input, contactError ? "border-danger-500" : "border-ink-900/10")} />
           </Field>
           <Field id="contact-phone" label={t("booking.phone")} hint={t("booking.phoneHint")}>
-            <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={cn(input, contactError ? "border-crimson-500" : "border-ink-900/10")} />
+            <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={cn(input, contactError ? "border-danger-500" : "border-ink-900/10")} />
           </Field>
-          {contactError ? <p role="alert" className="text-sm font-semibold text-crimson-600 sm:col-span-2">{contactError}</p> : null}
+          {contactError ? <p role="alert" className="text-sm font-semibold text-danger-600 sm:col-span-2">{contactError}</p> : null}
         </div>
       </fieldset>
 
       <p className="flex items-center gap-2 text-sm font-medium text-ink-500">
-        <Lock className="h-4 w-4 shrink-0 text-gold-600" aria-hidden />
+        <Lock className="h-4 w-4 shrink-0 text-flame-600" aria-hidden />
         {t("passenger.privacy")}
       </p>
 
       {formError ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl bg-crimson-50 px-4 py-3 text-sm font-semibold text-crimson-700">
+        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl bg-danger-50 px-4 py-3 text-sm font-semibold text-danger-700">
           <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden />
           <span>{formError.text}</span>
           {formError.expired ? (
@@ -229,16 +229,16 @@ function PassengerCard({
   const [drag, setDrag] = useState(false);
   const browse = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
-  const bad = (k: keyof Errors) => (error[k] ? "border-crimson-500" : "border-ink-900/10");
+  const bad = (k: keyof Errors) => (error[k] ? "border-danger-500" : "border-ink-900/10");
 
   return (
     <fieldset className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5">
       <legend className="sr-only">{seat}</legend>
-      <div className="flex items-center justify-between bg-ink-950 px-5 py-3 text-cream-50">
-        <span className="font-display text-xl font-bold uppercase">
+      <div className="flex items-center justify-between bg-brand-800 px-5 py-3 text-mist-50">
+        <span className="font-display text-xl font-bold">
           {t("search.passengers")} {index + 1}
         </span>
-        <span className="rounded-lg bg-gold-500 px-3 py-1 font-display text-lg font-extrabold text-ink-950">{seat}</span>
+        <span className="rounded-lg bg-flame-500 px-3 py-1 font-display text-lg font-extrabold text-ink-950">{seat}</span>
       </div>
 
       <div className="grid gap-4 p-5 sm:grid-cols-2">
@@ -266,7 +266,7 @@ function PassengerCard({
             onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
             onDragLeave={() => setDrag(false)}
             onDrop={(e) => { e.preventDefault(); setDrag(false); setFile(e.dataTransfer.files[0] ?? null); }}
-            className={cn("flex flex-col items-center gap-3 rounded-xl border-2 border-dashed p-5 text-center transition", drag ? "border-gold-500 bg-gold-100" : error.file ? "border-crimson-500 bg-crimson-50" : "border-ink-900/20 bg-cream-50")}
+            className={cn("flex flex-col items-center gap-3 rounded-xl border-2 border-dashed p-5 text-center transition", drag ? "border-flame-500 bg-flame-100" : error.file ? "border-danger-500 bg-danger-50" : "border-ink-900/20 bg-mist-50")}
           >
             {row.file ? (
               <div className="flex w-full items-center gap-3 text-left">
@@ -279,7 +279,7 @@ function PassengerCard({
               </div>
             ) : (
               <>
-                <UploadCloud className="h-8 w-8 text-gold-600" aria-hidden />
+                <UploadCloud className="h-8 w-8 text-flame-600" aria-hidden />
                 <p className="text-sm font-semibold text-ink-700">{t("passenger.dragDrop")}</p>
                 <div className="flex flex-wrap justify-center gap-2">
                   <Button type="button" variant="outline" size="sm" onClick={() => browse.current?.click()}><FileImage className="h-4 w-4" />JPG · PNG · PDF</Button>
@@ -290,7 +290,7 @@ function PassengerCard({
             <input ref={browse} type="file" accept={ACCEPT.join(",")} className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} tabIndex={-1} />
             <input ref={camera} type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} tabIndex={-1} />
           </div>
-          {error.file ? <p role="alert" className="mt-1 text-sm font-semibold text-crimson-600">{error.file}</p> : null}
+          {error.file ? <p role="alert" className="mt-1 text-sm font-semibold text-danger-600">{error.file}</p> : null}
         </div>
       </div>
     </fieldset>
@@ -305,7 +305,7 @@ function Field({ id, label, error, hint, className, children }: { id: string; la
         {hint ? <span className="font-medium normal-case tracking-normal text-ink-500/80">{hint}</span> : null}
       </label>
       {children}
-      {error ? <p role="alert" className="mt-1 text-sm font-semibold text-crimson-600">{error}</p> : null}
+      {error ? <p role="alert" className="mt-1 text-sm font-semibold text-danger-600">{error}</p> : null}
     </div>
   );
 }

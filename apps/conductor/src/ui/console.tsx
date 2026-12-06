@@ -78,7 +78,7 @@ export function Console({ trip, onBack }: { trip: TripSummary; onBack: () => voi
 
       <nav aria-label="Trip" className="sticky bottom-0 grid grid-cols-4 border-t border-ink-900/10 bg-white pb-[env(safe-area-inset-bottom)]">
         {tabs.map(([k, label]) => (
-          <button key={k} onClick={() => setTab(k)} aria-current={tab === k ? "page" : undefined} className={cn("h-14 text-xs font-extrabold uppercase tracking-wide", tab === k ? "border-t-4 border-crimson-600 bg-crimson-50 text-crimson-700" : "border-t-4 border-transparent text-ink-500")}>
+          <button key={k} onClick={() => setTab(k)} aria-current={tab === k ? "page" : undefined} className={cn("h-14 text-xs font-extrabold uppercase tracking-wide", tab === k ? "border-t-4 border-brand-600 bg-brand-50 text-brand-700" : "border-t-4 border-transparent text-ink-500")}>
             {label}
           </button>
         ))}

@@ -1,6 +1,6 @@
-# Babadok Express — *Liga Nasaun Rua*
+# Babadok Express
 
-Cross-border bus booking and operations for **Timor-Leste ⇄ Indonesia** (Kupang · Atambua / PLBN Mota'ain · Dili).
+Coach booking and operations for the **Dili ⇄ Kupang** cross-border service via the Mota'ain border (Dili · Batugade · Mota'ain · Atambua · Kefamenanu · Soe · Kupang). *Guarantee Your Safe Travel.*
 Languages: **English · Tetun · Português · Bahasa Indonesia**. Times shown in **WITA (UTC+8) / TLT (UTC+9)**, prices in **USD / IDR**.
 
 ## Status
@@ -16,6 +16,13 @@ Languages: **English · Tetun · Português · Bahasa Indonesia**. Times shown i
 | Workers (`apps/api/src/workers`) | ✅ comms outbox → email (SMTP) / WhatsApp + SMS (Twilio) in 4 languages with the PDF e-ticket attached; PII retention (erases passport data, images and contact details 7 days after the trip); FX feed — 21 tests on a real database. **Not yet exercised against a real Twilio account or SMTP server** (fakes in tests, console/Mailpit in dev). |
 
 **Still simulated / mocked:** the *catalog* (which departures exist, their times and sold-seat demand from "other channels") is generated from templates in `apps/api/src/catalog`; route timings, border waits and fares *are* editable and stored in Postgres. The payment gateway is a simulator that never sees card numbers. "My trips" works from a secret token kept in the buyer's browser until customer accounts exist. Customer-facing text for Tetun is a draft awaiting native review; the back-office is English only.
+
+## Brand & design
+
+- **Palette** (from the coach livery and the brand banners): royal blue `brand-*` (500 `#2563D6`, 600 `#174DB4`, 800 `#0E2D6B`, 950 `#06143A`), silver/mist neutrals, and the logo's **flame orange** `flame-*` (400 `#FF944B`, 500 `#F26B21`) as the single accent. Error states use a separate red `danger-*` so blue never means "wrong". Tokens live in each app's `@theme` block.
+- **Logo.** `apps/customer/public/brand/logo-{color,dark,white}.svg` and `mark-{color,white}.svg` are clean vector traces (potrace) of the supplied logo: flame "B", brush script, EXPRESS and the babadok drum. `color` is for light backgrounds, `dark` (white EXPRESS) for blue ones. App icons (`icon.svg`, `apple-icon.png`, conductor PWA icons) and the PDF ticket header are rendered from the same paths.
+- **Type.** Plus Jakarta Sans for headings, Inter for text. **Motif.** flowing contour lines and orange rings, as on the banners. **Photography.** the road scene from the banner (hero), the real coach (on board), and the crew photo.
+- **Motion** is optional: everything respects `prefers-reduced-motion`. A logo intro plays once per browser session.
 
 ## Run it
 
@@ -77,9 +84,21 @@ apps/
 packages/
   shared/       i18n, timezone, currency, passport rules, seat layouts, stops
 db/
-  migrations/   001_init.sql (schema)   002_reference_data.sql (corridor: stops, route, buses, crew, fares)   003_conductor.sql (one boarding per passenger, crew↔login link)
+  migrations/   001_init.sql (schema)   002_reference_data.sql (Dili–Kupang corridor: stops, route, coaches, crew, fares)   003_conductor.sql (one boarding per passenger, crew↔login link)
 docker-compose.yml
 ```
+
+## Business assumptions to confirm
+
+These came from the information sheet and flyers, or had to be assumed. Please check them before launch.
+
+- **Fares.** Published prices: Dili departures in **USD** ($40 one way with lunch, $75 round trip, $70 per person for a group of 10; Dili–Atambua $25), Kupang departures in **Rupiah** (Rp 400.000 / 750.000 / 700.000; Kupang–Atambua Rp 350.000). The booking engine prices everything in USD (full fare `FULL_FARE_USD_CENTS` = $40) and shows the Rupiah equivalent at the day's exchange rate, so a Kupang departure shows about Rp 735.000 online versus the printed Rp 400.000. Decide whether Kupang departures should be priced in Rupiah first.
+- **Round-trip and group prices** are shown on the site but not applied at checkout; they are arranged on WhatsApp.
+- **Schedule.** One departure a day from each city at 07:00 local time (the sheet says "around 7:00 AM"; not every day is confirmed). Stops: Dili (Timor Plaza), Batugade, Mota'ain, Atambua, Kefamenanu, Soe, Kupang (Terminal Bimoku). Leg times and border waits are estimates, editable in the back-office.
+- **Fleet.** One coach type (33 seats: 7 rows of 2+2 and a 5-seat rear bench). Three coaches `BDK-01…03` with placeholder plates; `BDK-03` is the reserve and starts out of service. Bus plates, crew names and stop coordinates are placeholders.
+- **Refund policy** (90 % / 50 % / none) is carried over from the platform, not from Babadok's rules poster, which only says tickets are not refunded when documents are incomplete.
+- **Contacts.** Three phone/WhatsApp numbers and the email come from the sheet. The Facebook link is a search for "Babadok Express" until the real page address is known. The flyer also lists +62 821 4765 2911, which is not on the site.
+- **Tetun** text is a draft for a native speaker to review, as before.
 
 ## Design notes
 

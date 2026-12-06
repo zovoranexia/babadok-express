@@ -193,13 +193,13 @@ export function PosSale() {
             {trips && trips.length === 0 ? <Notice tone="info">No bookable departures. Walk-in sales close 30 minutes before departure.</Notice> : null}
             {trips?.map((t) => (
               <button key={t.id} type="button" onClick={() => pick(t)} className="block w-full text-left">
-                <Card className="flex flex-wrap items-center justify-between gap-4 p-4 transition hover:ring-gold-500">
+                <Card className="flex flex-wrap items-center justify-between gap-4 p-4 transition hover:ring-flame-500">
                   <div>
-                    <div className="flex items-center gap-2"><Badge tone={t.busClass === "EXECUTIVE" ? "gold" : "gray"}>{t.busClass.toLowerCase()}</Badge><span className="text-xs font-semibold text-ink-500">{t.busPlate}</span></div>
-                    <p className="mt-1 font-display text-3xl font-extrabold tabular-nums">{formatTimeIn(t.departsAt, t.from.zone)}<span className="ml-1 text-sm text-crimson-600">{t.from.zone}</span> <ArrowRight className="mx-1 inline h-4 w-4 text-gold-600" aria-hidden /> {formatTimeIn(t.arrivesAt, t.to.zone)}<span className="ml-1 text-sm text-crimson-600">{t.to.zone}</span></p>
+                    <div className="flex items-center gap-2"><Badge tone="gold">Babadok Express</Badge><span className="text-xs font-semibold text-ink-500">{t.busPlate}</span></div>
+                    <p className="mt-1 font-display text-3xl font-extrabold tabular-nums">{formatTimeIn(t.departsAt, t.from.zone)}<span className="ml-1 text-sm text-brand-600">{t.from.zone}</span> <ArrowRight className="mx-1 inline h-4 w-4 text-flame-600" aria-hidden /> {formatTimeIn(t.arrivesAt, t.to.zone)}<span className="ml-1 text-sm text-brand-600">{t.to.zone}</span></p>
                     <p className="text-sm font-semibold text-ink-500">{formatDuration(t.durationMinutes)} · {t.seatsLeft} seats left</p>
                   </div>
-                  <div className="text-right"><p className="font-display text-3xl font-extrabold text-crimson-600">{t.price.usdLabel}</p><p className="text-sm font-bold">{t.price.idrLabel}</p></div>
+                  <div className="text-right"><p className="font-display text-3xl font-extrabold text-brand-600">{t.price.usdLabel}</p><p className="text-sm font-bold">{t.price.idrLabel}</p></div>
                 </Card>
               </button>
             ))}
@@ -210,12 +210,15 @@ export function PosSale() {
       {step === "seats" && trip && layout ? (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <Card className="p-5">
-            <div className="mb-3 flex items-center justify-between"><h2 className="font-display text-2xl font-extrabold uppercase">Seats</h2><Badge tone={live ? "green" : "amber"}><Radio className="h-3 w-3" aria-hidden />{live ? "live" : "connecting"}</Badge></div>
+            <div className="mb-3 flex items-center justify-between"><h2 className="font-display text-2xl font-extrabold">Seats</h2><Badge tone={live ? "green" : "amber"}><Radio className="h-3 w-3" aria-hidden />{live ? "live" : "connecting"}</Badge></div>
             <div className="mx-auto w-fit space-y-2" role="group" aria-label="Seat map">
-              {Array.from({ length: layout.rows }, (_, i) => i + 1).map((r) => (
-                <div key={r} className="flex items-center gap-1.5">
+              {[
+                ...Array.from({ length: layout.rows }, (_, i) => ({ r: i + 1, cols: layout.columns as readonly string[] })),
+                ...(layout.bench ? [{ r: layout.rows + 1, cols: layout.bench as readonly string[] }] : []),
+              ].map(({ r, cols }) => (
+                <div key={r} className={cn("flex items-center gap-1.5", r > layout.rows && "mt-4 border-t border-dashed border-ink-900/15 pt-3")}>
                   <span className="w-6 text-right text-[11px] font-bold text-ink-300">{r}</span>
-                  {layout.columns.map((c, i) => {
+                  {cols.map((c, i) => {
                     if (c === "_") return <span key={i} className="w-5" aria-hidden />;
                     const id = `${r}${c}`;
                     const mine = selected.includes(id);
@@ -223,7 +226,7 @@ export function PosSale() {
                     const off = !st || st === "SOLD" || (st === "HELD" && !mine);
                     return (
                       <button key={id} type="button" disabled={off || busy} onClick={() => toggle(id)} aria-pressed={mine} aria-label={`${id} ${mine ? "selected" : st === "SOLD" ? "sold" : st === "HELD" ? "held" : "available"}`}
-                        className={cn("grid h-11 w-11 place-items-center rounded-t-xl rounded-b-md border-2 text-[11px] font-bold transition", mine ? "border-crimson-700 bg-crimson-600 text-white" : st === "SOLD" ? "border-ink-900 bg-ink-800 text-ink-500" : st === "HELD" ? "border-ink-300 bg-ink-100 text-ink-500" : !st ? "border-ink-100 bg-ink-100/50" : "border-gold-500 bg-white hover:bg-gold-100")}>
+                        className={cn("grid h-11 place-items-center rounded-t-xl rounded-b-md border-2 text-[11px] font-bold transition", r > layout.rows ? "w-[2.35rem]" : "w-11", mine ? "border-flame-600 bg-flame-500 text-ink-950" : st === "SOLD" ? "border-ink-900 bg-ink-800 text-ink-500" : st === "HELD" ? "border-ink-300 bg-ink-100 text-ink-500" : !st ? "border-ink-100 bg-ink-100/50" : "border-brand-300 bg-white hover:bg-brand-50")}>
                         {st === "SOLD" ? <X className="h-3.5 w-3.5" aria-hidden /> : id}
                       </button>
                     );
@@ -233,11 +236,11 @@ export function PosSale() {
             </div>
           </Card>
           <Card className="h-fit p-5">
-            <p className="font-display text-2xl font-extrabold uppercase">{trip.from.city} → {trip.to.city}</p>
+            <p className="font-display text-2xl font-extrabold">{trip.from.city} → {trip.to.city}</p>
             <p className="text-sm font-semibold tabular-nums text-ink-500">{formatTimeIn(trip.departsAt, trip.from.zone)} {trip.from.zone} · {trip.busPlate}</p>
             <p className="mt-4 text-xs font-bold uppercase tracking-wider text-ink-500">Selected ({selected.length}/6)</p>
-            <div className="mt-2 flex min-h-9 flex-wrap gap-2">{sorted.length === 0 ? <span className="text-sm text-ink-300">Tap seats on the map</span> : sorted.map((s) => <span key={s} className="rounded-lg bg-crimson-600 px-2.5 py-1 text-sm font-bold text-white">{s}</span>)}</div>
-            {total && selected.length > 0 ? <p className="mt-4 font-display text-4xl font-extrabold text-crimson-600 tabular-nums">{total.usdLabel} <span className="text-lg text-ink-700">· {total.idrLabel}</span></p> : null}
+            <div className="mt-2 flex min-h-9 flex-wrap gap-2">{sorted.length === 0 ? <span className="text-sm text-ink-300">Tap seats on the map</span> : sorted.map((s) => <span key={s} className="rounded-lg bg-flame-500 px-2.5 py-1 text-sm font-bold text-ink-950">{s}</span>)}</div>
+            {total && selected.length > 0 ? <p className="mt-4 font-display text-4xl font-extrabold text-brand-600 tabular-nums">{total.usdLabel} <span className="text-lg text-ink-700">· {total.idrLabel}</span></p> : null}
             <Button size="lg" className="mt-5 w-full" disabled={selected.length === 0} onClick={() => { setPax(Object.fromEntries(sorted.map((s) => [s, pax[s] ?? EMPTY]))); setStep("details"); }}>Passenger details<ArrowRight className="h-5 w-5" /></Button>
           </Card>
         </div>
@@ -252,12 +255,12 @@ export function PosSale() {
               const set = (k: keyof Pax, v: string) => setPax((x) => ({ ...x, [s]: { ...(x[s] ?? EMPTY), [k]: v } }));
               return (
                 <Card key={s} className="p-4">
-                  <div className="mb-3 flex items-center gap-3"><span className="rounded-lg bg-gold-500 px-3 py-1 font-display text-lg font-extrabold">{s}</span><span className="text-sm font-bold text-ink-500">Passenger {idx + 1}</span></div>
+                  <div className="mb-3 flex items-center gap-3"><span className="rounded-lg bg-flame-500 px-3 py-1 font-display text-lg font-extrabold">{s}</span><span className="text-sm font-bold text-ink-500">Passenger {idx + 1}</span></div>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <Field label="Full name (as in passport)" id={`n-${s}`} error={e.fullName} className="sm:col-span-2"><input id={`n-${s}`} value={p.fullName} onChange={(x) => set("fullName", x.target.value)} className={cn(inputCls, e.fullName && "border-crimson-500")} autoComplete="off" /></Field>
-                    <Field label="Passport number" id={`p-${s}`} error={e.passportNumber}><input id={`p-${s}`} value={p.passportNumber} onChange={(x) => set("passportNumber", x.target.value.toUpperCase())} className={cn(inputCls, "font-mono tracking-widest", e.passportNumber && "border-crimson-500")} autoComplete="off" spellCheck={false} /></Field>
-                    <Field label="Nationality" id={`c-${s}`} error={e.nationality}><select id={`c-${s}`} value={p.nationality} onChange={(x) => set("nationality", x.target.value)} className={cn(inputCls, e.nationality && "border-crimson-500")}><option value="" />{NATS.map((n) => <option key={n}>{n}</option>)}</select></Field>
-                    <Field label={`Expiry (≥ ${earliestAcceptableExpiry(travelDate)})`} id={`e-${s}`} error={e.passportExpiry}><input id={`e-${s}`} type="date" value={p.passportExpiry} onChange={(x) => set("passportExpiry", x.target.value)} className={cn(inputCls, e.passportExpiry && "border-crimson-500")} /></Field>
+                    <Field label="Full name (as in passport)" id={`n-${s}`} error={e.fullName} className="sm:col-span-2"><input id={`n-${s}`} value={p.fullName} onChange={(x) => set("fullName", x.target.value)} className={cn(inputCls, e.fullName && "border-danger-500")} autoComplete="off" /></Field>
+                    <Field label="Passport number" id={`p-${s}`} error={e.passportNumber}><input id={`p-${s}`} value={p.passportNumber} onChange={(x) => set("passportNumber", x.target.value.toUpperCase())} className={cn(inputCls, "font-mono tracking-widest", e.passportNumber && "border-danger-500")} autoComplete="off" spellCheck={false} /></Field>
+                    <Field label="Nationality" id={`c-${s}`} error={e.nationality}><select id={`c-${s}`} value={p.nationality} onChange={(x) => set("nationality", x.target.value)} className={cn(inputCls, e.nationality && "border-danger-500")}><option value="" />{NATS.map((n) => <option key={n}>{n}</option>)}</select></Field>
+                    <Field label={`Expiry (≥ ${earliestAcceptableExpiry(travelDate)})`} id={`e-${s}`} error={e.passportExpiry}><input id={`e-${s}`} type="date" value={p.passportExpiry} onChange={(x) => set("passportExpiry", x.target.value)} className={cn(inputCls, e.passportExpiry && "border-danger-500")} /></Field>
                   </div>
                 </Card>
               );
@@ -266,12 +269,12 @@ export function PosSale() {
           </div>
 
           <Card className="h-fit p-5 xl:sticky xl:top-6">
-            <h2 className="font-display text-2xl font-extrabold uppercase">Cash received</h2>
+            <h2 className="font-display text-2xl font-extrabold">Cash received</h2>
             <div role="radiogroup" className="mt-3 grid grid-cols-2 gap-2">
               {(["USD", "IDR"] as const).map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={cash === c} onClick={() => setCash(c)} className={cn("rounded-xl border-2 p-3 text-left transition", cash === c ? "border-crimson-600 bg-crimson-50" : "border-ink-900/10 hover:border-gold-500")}>
+                <button key={c} type="button" role="radio" aria-checked={cash === c} onClick={() => setCash(c)} className={cn("rounded-xl border-2 p-3 text-left transition", cash === c ? "border-brand-600 bg-brand-50" : "border-ink-900/10 hover:border-flame-500")}>
                   <span className="text-xs font-bold uppercase text-ink-500">{c === "USD" ? "US dollars" : "Rupiah"}</span>
-                  <span className="block font-display text-2xl font-extrabold tabular-nums text-crimson-600">{c === "USD" ? usd(total.usdCents) : idr(total.idr)}</span>
+                  <span className="block font-display text-2xl font-extrabold tabular-nums text-brand-600">{c === "USD" ? usd(total.usdCents) : idr(total.idr)}</span>
                 </button>
               ))}
             </div>
@@ -283,15 +286,15 @@ export function PosSale() {
 
       {step === "done" && sale ? (
         <Card className="mx-auto max-w-2xl overflow-hidden">
-          <div className="bg-emerald-600 p-6 text-center text-white"><CheckCircle2 className="mx-auto h-12 w-12" aria-hidden /><p className="mt-2 font-display text-3xl font-extrabold uppercase">Sale complete</p><p className="font-display text-5xl font-extrabold tracking-widest">{sale.booking.reference}</p><p className="mt-1 text-sm font-semibold">Cash: {sale.cash.currency === "USD" ? usd(sale.cash.amountMinor) : idr(sale.cash.amountMinor)}</p></div>
+          <div className="bg-emerald-600 p-6 text-center text-white"><CheckCircle2 className="mx-auto h-12 w-12" aria-hidden /><p className="mt-2 font-display text-3xl font-extrabold">Sale complete</p><p className="font-display text-5xl font-extrabold tracking-widest">{sale.booking.reference}</p><p className="mt-1 text-sm font-semibold">Cash: {sale.cash.currency === "USD" ? usd(sale.cash.amountMinor) : idr(sale.cash.amountMinor)}</p></div>
           <div className="space-y-3 p-5">
             <Button size="lg" className="w-full" onClick={() => openPdf(`admin/pos/bookings/${sale.booking.reference}/ticket.pdf`).catch((e) => setError(explain(e)))}><Printer className="h-5 w-5" />Print ticket (PDF)</Button>
             <p className="pt-2 text-xs font-bold uppercase tracking-wider text-ink-500">Scan passports (sends to the manifest officer for review)</p>
             {sale.booking.passengers.map((p) => (
-              <div key={p.id} className="flex items-center justify-between gap-3 rounded-lg bg-cream-50 px-3 py-2">
+              <div key={p.id} className="flex items-center justify-between gap-3 rounded-lg bg-mist-50 px-3 py-2">
                 <span className="text-sm font-bold">{p.seat} · {p.fullName}</span>
                 {scanned[p.id] ? <Badge tone="green">photo sent</Badge> : (
-                  <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border-2 border-ink-900/20 bg-white px-3 text-sm font-bold hover:border-ink-900 focus-within:ring-4 focus-within:ring-gold-400/40"><Camera className="h-4 w-4" aria-hidden />Scan / photo<input type="file" accept="image/*,application/pdf" capture="environment" className="sr-only" onChange={(e) => e.target.files?.[0] && scan(p.id, e.target.files[0])} /></label>
+                  <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border-2 border-ink-900/20 bg-white px-3 text-sm font-bold hover:border-ink-900 focus-within:ring-4 focus-within:ring-flame-400/40"><Camera className="h-4 w-4" aria-hidden />Scan / photo<input type="file" accept="image/*,application/pdf" capture="environment" className="sr-only" onChange={(e) => e.target.files?.[0] && scan(p.id, e.target.files[0])} /></label>
                 )}
               </div>
             ))}
@@ -308,7 +311,7 @@ function Field({ label, id, error, className, children }: { label: string; id: s
     <div className={className}>
       <label htmlFor={id} className="mb-1 block text-xs font-bold uppercase tracking-wider text-ink-500">{label}</label>
       {children}
-      {error ? <p role="alert" className="mt-1 text-xs font-semibold text-crimson-700">{error}</p> : null}
+      {error ? <p role="alert" className="mt-1 text-xs font-semibold text-danger-700">{error}</p> : null}
     </div>
   );
 }

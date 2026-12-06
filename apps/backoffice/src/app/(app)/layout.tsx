@@ -10,9 +10,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (allowed.length === 0) {
     // e.g. a Conductor account: valid login, but nothing here is theirs. (Also avoids a redirect loop on "/".)
     return (
-      <main className="grid min-h-dvh place-items-center bg-cream-100 px-6">
+      <main className="grid min-h-dvh place-items-center bg-mist-100 px-6">
         <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-card">
-          <h1 className="font-display text-3xl font-extrabold uppercase text-ink-950">Wrong app</h1>
+          <h1 className="font-display text-3xl font-extrabold text-ink-950">Wrong app</h1>
           <p className="mt-3 text-ink-500">{ROLE_LABEL[staff.role]} accounts use the Conductor app, not the back-office. Please sign out and open the Conductor app.</p>
           <div className="mt-6"><SignOutButton /></div>
         </div>

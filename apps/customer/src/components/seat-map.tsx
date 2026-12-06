@@ -217,6 +217,7 @@ export function SeatMap({ locale, trip, fx, pax }: Props) {
 
   const gridCols = layout.columns.map((c) => (c === "_" ? "1.25rem" : "2.75rem")).join(" ");
   const rows = Array.from({ length: layout.rows }, (_, i) => i + 1);
+  const benchRow = layout.rows + 1;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -224,19 +225,19 @@ export function SeatMap({ locale, trip, fx, pax }: Props) {
       <section aria-label={t("seat.title")} className="mx-auto w-full max-w-md">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
           <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Legend">
-            <Legend swatch="bg-white border-gold-500" label={t("seat.available")} />
-            <Legend swatch="bg-crimson-600 border-crimson-700" label={t("seat.selected")} />
+            <Legend swatch="bg-white border-brand-300" label={t("seat.available")} />
+            <Legend swatch="bg-flame-500 border-flame-600" label={t("seat.selected")} />
             <Legend swatch="bg-ink-300/40 border-ink-300 [background-image:repeating-linear-gradient(45deg,transparent_0_4px,rgb(0_0_0/.12)_4px_6px)]" label={t("seat.held")} />
             <Legend swatch="bg-ink-800 border-ink-900" label={t("seat.sold")} />
           </ul>
-          <span className={cn("flex items-center gap-1.5 rounded-full px-2.5 py-1", live ? "bg-emerald-100 text-emerald-800" : "bg-gold-100 text-gold-700")} role="status">
+          <span className={cn("flex items-center gap-1.5 rounded-full px-2.5 py-1", live ? "bg-emerald-100 text-emerald-800" : "bg-flame-100 text-flame-700")} role="status">
             <Radio className={cn("h-3.5 w-3.5", live && "animate-pulse-soft")} aria-hidden />
             {live ? t("seat.live") : t("seat.reconnecting")}
           </span>
         </div>
 
-        <div className="overflow-hidden rounded-[2.75rem] border-[3px] border-ink-900 bg-cream-100 shadow-card">
-          <div className="tais-strip" aria-hidden />
+        <div className="overflow-hidden rounded-[2.75rem] border-[3px] border-brand-900 bg-mist-100 shadow-card">
+          <div className="flame-strip" aria-hidden />
           <div className="flex items-center justify-between px-8 pb-3 pt-4 text-xs font-bold uppercase tracking-widest text-ink-500">
             <span>{t("seat.front")}</span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-ink-700 text-ink-700" aria-hidden>
@@ -250,43 +251,58 @@ export function SeatMap({ locale, trip, fx, pax }: Props) {
                 <RowCells key={r} row={r} columns={layout.columns} seats={seats} selected={selected} onToggle={toggle} t={t} />
               ))}
             </div>
+            {layout.bench ? (
+              <div className="mx-auto mt-4 w-fit">
+                <p className="mb-1.5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-ink-300" aria-hidden>
+                  {t("seat.rear")}
+                </p>
+                <div className="grid gap-x-1.5" style={{ gridTemplateColumns: `1.5rem repeat(${layout.bench.length}, 2.4rem)` }}>
+                  <span className="flex items-center justify-end pr-1 text-[11px] font-bold tabular-nums text-ink-300" aria-hidden>
+                    {benchRow}
+                  </span>
+                  {layout.bench.map((c) => (
+                    <SeatButton key={c} id={`${benchRow}${c}`} seats={seats} selected={selected} onToggle={toggle} t={t} narrow />
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
-          <div className="tais-strip" aria-hidden />
+          <div className="flame-strip" aria-hidden />
         </div>
       </section>
 
       {/* ── summary ── */}
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <div className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5">
-          <div className="tais-backdrop p-5 text-white">
-            <p className="text-xs font-bold uppercase tracking-wider text-gold-300">{trip.operator.name} · {t(trip.busClass === "EXECUTIVE" ? "search.executive" : "search.economy")}</p>
-            <p className="mt-1 font-display text-3xl font-extrabold uppercase leading-none">
-              {trip.from.city} <ArrowRight className="mx-1 inline h-5 w-5 text-gold-400" aria-hidden /> {trip.to.city}
+          <div className="night-backdrop p-5 text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-flame-300">{trip.operator.name}</p>
+            <p className="mt-1 font-display text-2xl font-extrabold leading-tight">
+              {trip.from.city} <ArrowRight className="mx-1 inline h-5 w-5 text-flame-400" aria-hidden /> {trip.to.city}
             </p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
-                <dt className="text-[11px] font-bold uppercase tracking-wider text-cream-200/70">{t("trip.departs")}</dt>
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-mist-200/70">{t("trip.departs")}</dt>
                 <dd className="font-display text-xl font-bold tabular-nums">{formatTimeIn(trip.departsAt, trip.from.zone)} {trip.from.zone}</dd>
-                <dd className="text-xs text-cream-200/80 tabular-nums">{formatTimeIn(trip.departsAt, trip.from.zone === "WITA" ? "TLT" : "WITA")} {trip.from.zone === "WITA" ? "TLT" : "WITA"}</dd>
+                <dd className="text-xs text-mist-200/80 tabular-nums">{formatTimeIn(trip.departsAt, trip.from.zone === "WITA" ? "TLT" : "WITA")} {trip.from.zone === "WITA" ? "TLT" : "WITA"}</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-bold uppercase tracking-wider text-cream-200/70">{t("trip.arrives")}</dt>
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-mist-200/70">{t("trip.arrives")}</dt>
                 <dd className="font-display text-xl font-bold tabular-nums">{formatTimeIn(trip.arrivesAt, trip.to.zone)} {trip.to.zone}</dd>
-                <dd className="text-xs text-cream-200/80 tabular-nums">{formatDuration(trip.durationMinutes)}</dd>
+                <dd className="text-xs text-mist-200/80 tabular-nums">{formatDuration(trip.durationMinutes)}</dd>
               </div>
             </dl>
           </div>
 
           <div className="space-y-4 p-5">
             {expiresAt ? (
-              <p className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold tabular-nums", remaining < 120_000 ? "bg-crimson-50 text-crimson-700" : "bg-gold-100 text-gold-700")} role="timer" aria-live="off">
+              <p className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold tabular-nums", remaining < 120_000 ? "bg-danger-50 text-danger-700" : "bg-flame-100 text-flame-700")} role="timer" aria-live="off">
                 <Timer className="h-4 w-4 shrink-0" aria-hidden />
                 {t("seat.holdTimer", { time: fmt(remaining) })}
               </p>
             ) : null}
 
             {msg ? (
-              <p role="alert" className={cn("flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold", msg.tone === "error" ? "bg-crimson-50 text-crimson-700" : "bg-cream-100 text-ink-800")}>
+              <p role="alert" className={cn("flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold", msg.tone === "error" ? "bg-danger-50 text-danger-700" : "bg-mist-100 text-ink-800")}>
                 <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                 {msg.text}
               </p>
@@ -301,7 +317,7 @@ export function SeatMap({ locale, trip, fx, pax }: Props) {
                 {sortedSelected.length === 0 ? <li className="text-sm text-ink-300">—</li> : null}
                 {sortedSelected.map((s) => (
                   <li key={s}>
-                    <button type="button" onClick={() => toggle(s)} className="flex items-center gap-1 rounded-lg bg-crimson-600 px-2.5 py-1.5 text-sm font-bold text-white hover:bg-crimson-700" aria-label={`${s} ✕`}>
+                    <button type="button" onClick={() => toggle(s)} className="flex items-center gap-1 rounded-lg bg-flame-500 px-2.5 py-1.5 text-sm font-bold text-ink-950 hover:bg-flame-400" aria-label={`${s} ✕`}>
                       {s}
                       <X className="h-3.5 w-3.5" aria-hidden />
                     </button>
@@ -317,7 +333,7 @@ export function SeatMap({ locale, trip, fx, pax }: Props) {
                   {selected.length > 1 ? <span className="ml-1 normal-case tracking-normal text-ink-300">({selected.length} × {dualPrice(trip.fareUsdCents, fx).usdLabel})</span> : null}
                 </span>
                 <div className="text-right">
-                  <p className="font-display text-4xl font-extrabold leading-none text-crimson-600 tabular-nums">{total.usdLabel}</p>
+                  <p className="font-display text-4xl font-extrabold leading-none text-brand-600 tabular-nums">{total.usdLabel}</p>
                   <p className="mt-1 text-sm font-bold tabular-nums text-ink-800">{total.idrLabel}</p>
                 </div>
               </div>
@@ -373,38 +389,52 @@ function RowCells({
       <span className="flex items-center justify-end pr-1 text-[11px] font-bold tabular-nums text-ink-300" aria-hidden>
         {row}
       </span>
-      {columns.map((c, i) => {
-        if (c === "_") return <span key={`${row}-aisle-${i}`} aria-hidden />;
-        const id = `${row}${c}`;
-        const mine = selected.includes(id);
-        const state = seats[id];
-        const unknown = state === undefined;
-        const heldByOther = state === "HELD" && !mine;
-        const sold = state === "SOLD";
-        const label = `${id} — ${mine ? t("seat.selected") : sold ? t("seat.sold") : heldByOther ? t("seat.held") : t("seat.available")}`;
-        return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => onToggle(id)}
-            disabled={unknown || sold || heldByOther}
-            aria-pressed={mine}
-            aria-label={label}
-            title={label}
-            className={cn(
-              "seat relative flex h-12 w-11 items-end justify-center rounded-t-xl rounded-b-md border-2 pb-1 text-[11px] font-bold",
-              mine && "border-crimson-700 bg-crimson-600 text-white shadow-glow",
-              !mine && !sold && !heldByOther && !unknown && "border-gold-500 bg-white text-ink-800 hover:bg-gold-100",
-              heldByOther && "cursor-not-allowed border-ink-300 bg-ink-300/40 text-ink-500 [background-image:repeating-linear-gradient(45deg,transparent_0_4px,rgb(0_0_0/.12)_4px_6px)]",
-              sold && "cursor-not-allowed border-ink-900 bg-ink-800 text-ink-500",
-              unknown && "animate-pulse-soft border-ink-300/50 bg-ink-300/20",
-            )}
-          >
-            <span aria-hidden className="absolute inset-x-1.5 top-1 h-1.5 rounded-full bg-current opacity-25" />
-            {heldByOther ? <Lock className="h-3.5 w-3.5" aria-hidden /> : sold ? <X className="h-3.5 w-3.5" aria-hidden /> : id}
-          </button>
-        );
-      })}
+      {columns.map((c, i) => (c === "_" ? <span key={`${row}-aisle-${i}`} aria-hidden /> : <SeatButton key={`${row}${c}`} id={`${row}${c}`} seats={seats} selected={selected} onToggle={onToggle} t={t} />))}
     </>
+  );
+}
+
+function SeatButton({
+  id,
+  seats,
+  selected,
+  onToggle,
+  t,
+  narrow = false,
+}: {
+  id: string;
+  seats: Record<string, SeatState>;
+  selected: string[];
+  onToggle: (seat: string) => void;
+  t: ReturnType<typeof createT>;
+  narrow?: boolean;
+}) {
+  const mine = selected.includes(id);
+  const state = seats[id];
+  const unknown = state === undefined;
+  const heldByOther = state === "HELD" && !mine;
+  const sold = state === "SOLD";
+  const label = `${id} — ${mine ? t("seat.selected") : sold ? t("seat.sold") : heldByOther ? t("seat.held") : t("seat.available")}`;
+  return (
+    <button
+      type="button"
+      onClick={() => onToggle(id)}
+      disabled={unknown || sold || heldByOther}
+      aria-pressed={mine}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "seat relative flex h-12 items-end justify-center rounded-t-xl rounded-b-md border-2 pb-1 text-[11px] font-bold",
+        narrow ? "w-[2.4rem]" : "w-11",
+        mine && "border-flame-600 bg-flame-500 text-ink-950 shadow-glow",
+        !mine && !sold && !heldByOther && !unknown && "border-brand-300 bg-white text-ink-800 hover:border-brand-500 hover:bg-brand-50",
+        heldByOther && "cursor-not-allowed border-ink-300 bg-ink-300/40 text-ink-500 [background-image:repeating-linear-gradient(45deg,transparent_0_4px,rgb(0_0_0/.12)_4px_6px)]",
+        sold && "cursor-not-allowed border-ink-900 bg-ink-800 text-ink-500",
+        unknown && "animate-pulse-soft border-ink-300/50 bg-ink-300/20",
+      )}
+    >
+      <span aria-hidden className="absolute inset-x-1.5 top-1 h-1.5 rounded-full bg-current opacity-25" />
+      {heldByOther ? <Lock className="h-3.5 w-3.5" aria-hidden /> : sold ? <X className="h-3.5 w-3.5" aria-hidden /> : id}
+    </button>
   );
 }

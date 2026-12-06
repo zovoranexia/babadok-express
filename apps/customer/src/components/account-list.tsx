@@ -30,10 +30,10 @@ export function AccountList({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-5">
-      <p className="rounded-xl bg-gold-100 px-4 py-3 text-sm font-semibold text-gold-700">{t("account.notice")}</p>
+      <p className="rounded-xl bg-flame-100 px-4 py-3 text-sm font-semibold text-flame-700">{t("account.notice")}</p>
       {items.length === 0 ? (
         <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-ink-900/15 bg-white p-10 text-center">
-          <Bus className="h-10 w-10 text-gold-600" aria-hidden />
+          <Bus className="h-10 w-10 text-flame-600" aria-hidden />
           <p className="font-semibold text-ink-700">{t("account.empty")}</p>
           <Link href={`/${locale}#book`} className={buttonVariants({ variant: "gold" })}>{t("nav.bookNow")}</Link>
         </div>
@@ -43,11 +43,11 @@ export function AccountList({ locale }: { locale: Locale }) {
             <li key={b.reference} className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5">
               <div className="flex flex-wrap items-center justify-between gap-4 p-5">
                 <div>
-                  <p className="font-display text-2xl font-extrabold uppercase">{b.trip.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-gold-600" aria-hidden /> {b.trip.to.city}</p>
+                  <p className="font-display text-2xl font-extrabold">{b.trip.from.city} <ArrowRight className="mx-1 inline h-4 w-4 text-flame-600" aria-hidden /> {b.trip.to.city}</p>
                   <p className="text-sm font-semibold tabular-nums text-ink-500">{formatDateIn(b.trip.departsAt, b.trip.from.zone, intl)} · {formatTimeIn(b.trip.departsAt, b.trip.from.zone)} {b.trip.from.zone} · {b.reference} · {b.seats.join(", ")}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className={cn("rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider", b.status === "CONFIRMED" ? "bg-emerald-100 text-emerald-800" : b.status === "PENDING_PAYMENT" ? "bg-gold-100 text-gold-700" : "bg-crimson-50 text-crimson-700")}>{t(STATUS_KEY[b.status])}</span>
+                  <span className={cn("rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider", b.status === "CONFIRMED" ? "bg-emerald-100 text-emerald-800" : b.status === "PENDING_PAYMENT" ? "bg-flame-100 text-flame-700" : "bg-danger-50 text-danger-700")}>{t(STATUS_KEY[b.status])}</span>
                   <Link href={`/${locale}/booking/${b.reference}${b.status === "PENDING_PAYMENT" ? "/pay" : ""}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("account.view")}</Link>
                 </div>
               </div>

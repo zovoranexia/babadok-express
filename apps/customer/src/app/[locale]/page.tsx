@@ -1,32 +1,93 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Armchair, BadgeDollarSign, Clock, Headset, ShieldCheck, Landmark } from "lucide-react";
-import { createT, dualPrice, isLocale, localDateKey, type Locale } from "@babadok/shared";
+import {
+  ArrowRight,
+  Armchair,
+  BadgeDollarSign,
+  CigaretteOff,
+  Clapperboard,
+  Clock,
+  FileText,
+  Headset,
+  Landmark,
+  MapPin,
+  MessageCircle,
+  Mail,
+  Plus,
+  PlugZap,
+  Refrigerator,
+  ShieldCheck,
+  Snowflake,
+  Toilet,
+  Utensils,
+  Wifi,
+} from "lucide-react";
+import { createT, dualPrice, isLocale, localDateKey, type Locale, type TranslationKey } from "@babadok/shared";
 import { notFound } from "next/navigation";
 import { GlowBus } from "@/components/glow-bus";
 import { IntroLoader } from "@/components/intro-loader";
 import { Reveal } from "@/components/reveal";
 import { ScrollScene } from "@/components/scroll-scene";
 import { SearchForm } from "@/components/search-form";
-import { TaisBand } from "@/components/tais-band";
 import { buttonVariants } from "@/components/ui/button";
+import { EMAIL, FACEBOOK, INSTAGRAM, PHONES, PUBLISHED_FARES, whatsappLink } from "@/lib/contact";
 import { getFx } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 // The page embeds "today/tomorrow" and the FX rate, so re-render at most every 10 minutes.
 export const revalidate = 600;
 
+/** The four journeys people ask for most; prices are the published fares (a flat share of the full fare for the segments). */
 const POPULAR = [
-  { from: "KPG", to: "DIL", fromCity: "Kupang", toCity: "Dili", usdCents: 3500, hours: "14½h" },
-  { from: "DIL", to: "KPG", fromCity: "Dili", toCity: "Kupang", usdCents: 3500, hours: "14½h" },
-  { from: "KPG", to: "ATB", fromCity: "Kupang", toCity: "Atambua", usdCents: 1500, hours: "7h" },
-  { from: "ATB", to: "DIL", fromCity: "Atambua", toCity: "Dili", usdCents: 2200, hours: "7½h" },
+  { from: "DIL", to: "KPG", fromCity: "Dili", toCity: "Kupang", usdCents: 4000, hours: "12–15 h" },
+  { from: "KPG", to: "DIL", fromCity: "Kupang", toCity: "Dili", usdCents: 4000, hours: "12–15 h" },
+  { from: "DIL", to: "ATB", fromCity: "Dili", toCity: "Atambua", usdCents: 2500, hours: "≈ 7 h" },
+  { from: "KPG", to: "ATB", fromCity: "Kupang", toCity: "Atambua", usdCents: 2100, hours: "≈ 5 h" },
 ] as const;
 
-const STOPS = ["Kupang", "Atambua", "Mota'ain", "Dili"] as const;
+/** Stops in driving order (Dili → Kupang) with the border post marked. */
+const ROUTE_STOPS = [
+  { name: "Dili", note: "Timor Plaza" },
+  { name: "Mota'ain", note: "border", border: true },
+  { name: "Atambua", note: "" },
+  { name: "Kefamenanu", note: "" },
+  { name: "Soe", note: "" },
+  { name: "Kupang", note: "Terminal Bimoku" },
+] as const;
+
+const FACILITIES = [
+  { key: "facility.wifi", icon: Wifi },
+  { key: "facility.ac", icon: Snowflake },
+  { key: "facility.toilet", icon: Toilet },
+  { key: "facility.charger", icon: PlugZap },
+  { key: "facility.seats", icon: Armchair },
+  { key: "facility.movie", icon: Clapperboard },
+  { key: "facility.freezer", icon: Refrigerator },
+  { key: "facility.lunch", icon: Utensils },
+] as const satisfies ReadonlyArray<{ key: TranslationKey; icon: unknown }>;
+
+const RULE_KEYS = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"] as const;
+const FAQ_KEYS = ["1", "2", "3", "4", "5"] as const;
 
 /** Set before first paint: returning visitors (intro already played this session) skip the intro and its delays. */
 const INTRO_SEEN = `try{if(sessionStorage.getItem("bb-intro-seen")==="1")document.documentElement.dataset.intro="seen"}catch(e){}`;
+
+const idr = (n: number) => `Rp ${new Intl.NumberFormat("id-ID").format(n)}`;
+
+function SectionHead({ eyebrow, title, sub, center = false, dark = false }: { eyebrow?: string; title: string; sub?: string; center?: boolean; dark?: boolean }) {
+  return (
+    <Reveal className={cn("max-w-2xl", center && "mx-auto text-center")}>
+      {eyebrow ? (
+        <p className={cn("mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em]", dark ? "text-flame-300" : "text-flame-700")}>
+          <span aria-hidden className={cn("h-px w-8", dark ? "bg-flame-400" : "bg-flame-600")} />
+          {eyebrow}
+        </p>
+      ) : null}
+      <h2 className={cn("font-display text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl", dark ? "text-white" : "text-ink-950")}>{title}</h2>
+      {sub ? <p className={cn("mt-4 text-lg leading-relaxed", dark ? "text-brand-100/85" : "text-ink-500")}>{sub}</p> : null}
+    </Reveal>
+  );
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -37,7 +98,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const today = localDateKey(new Date(), "WITA");
   const tomorrow = localDateKey(new Date(Date.now() + 86_400_000), "WITA");
-  const busAlt = `${t("brand.name")} — ${t("brand.tagline")}. ${t("brand.corridor")}`;
+  const busAlt = `${t("brand.name")}: ${t("brand.tagline")}`;
 
   const features = [
     { icon: ShieldCheck, title: t("landing.f1Title"), body: t("landing.f1Body") },
@@ -45,216 +106,168 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     { icon: BadgeDollarSign, title: t("landing.f3Title"), body: t("landing.f3Body") },
     { icon: Headset, title: t("landing.f4Title"), body: t("landing.f4Body") },
   ];
-
-  const steps = [
-    { label: t("landing.stepDepart"), sub: "Kupang · WITA", icon: Clock },
-    { label: t("landing.stepImmigrationId"), sub: "Imigrasi · Bea Cukai", icon: Landmark },
-    { label: t("landing.stepImmigrationTl"), sub: "Migração · Alfândega", icon: Landmark },
-    { label: t("landing.stepArrive"), sub: "Dili · TLT", icon: Clock },
+  const stats = [
+    { v: t("landing.stat1V"), l: t("landing.stat1L") },
+    { v: t("landing.stat2V"), l: t("landing.stat2L") },
+    { v: t("landing.stat3V"), l: t("landing.stat3L") },
+    { v: t("landing.stat4V"), l: t("landing.stat4L") },
   ];
+  const steps = [
+    { icon: Clock, title: t("landing.s1Title"), body: t("landing.s1Body") },
+    { icon: MapPin, title: t("landing.s2Title"), body: t("landing.s2Body") },
+    { icon: Landmark, title: t("landing.s3Title"), body: t("landing.s3Body") },
+    { icon: ShieldCheck, title: t("landing.s4Title"), body: t("landing.s4Body") },
+  ];
+  const f = PUBLISHED_FARES;
+  const wa = whatsappLink(PHONES[0].wa, `${t("brand.name")}: `);
 
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN }} />
-      <IntroLoader label={t("common.loading")} brand={t("brand.name")} tagline={t("brand.tagline")} />
+      <IntroLoader label={t("common.loading")} tagline={t("brand.tagline")} />
 
-      {/* ───────────── Hero: layered parallax ───────────── */}
-      <ScrollScene as="section" className="tais-backdrop relative isolate overflow-hidden text-white">
-        {/* depth layers, back to front: lattice (slowest) → sun → bus → chips (fastest) */}
-        <div aria-hidden className="plx absolute inset-x-0 -top-24 -z-20 h-[130%]" style={{ "--y": "170px" } as React.CSSProperties}>
-          <div className="tais-backdrop h-full w-full opacity-80" />
+      {/* ───────────── Hero ───────────── */}
+      <ScrollScene as="section" className="night-backdrop relative isolate overflow-hidden text-white">
+        {/* the coach on the road: bleeds off the right edge and dissolves into the blue on its left */}
+        <div className="relative -z-10 aspect-[974/672] w-full lg:absolute lg:right-0 lg:top-[6%] lg:w-[62%] lg:max-w-[1000px]">
+          <div className="plx absolute inset-0" style={{ "--y": "50px", "--s": 0.05 } as React.CSSProperties}>
+            <div className="photo-enter photo-fade absolute inset-0">
+              <Image src="/brand/hero-road.webp" alt={busAlt} fill priority sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
+            </div>
+          </div>
+          {/* orange rings, as on the brand banners */}
+          <svg aria-hidden viewBox="0 0 1000 1000" className="ring-pulse pointer-events-none absolute left-[60%] top-[48%] hidden h-[118%] w-auto -translate-x-1/2 -translate-y-1/2 overflow-visible lg:block">
+            <defs>
+              <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ff944b" />
+                <stop offset="1" stopColor="#f26b21" stopOpacity="0.2" />
+              </linearGradient>
+            </defs>
+            <g className="ring-turn" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="url(#ringg)" strokeLinecap="round">
+              <circle cx="500" cy="500" r="330" strokeWidth="9" pathLength="100" strokeDasharray="62 38" />
+              <circle cx="500" cy="500" r="395" strokeWidth="3" pathLength="100" strokeDasharray="30 70" />
+            </g>
+            <g className="ring-turn-rev" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="#fff" strokeOpacity="0.35" strokeLinecap="round">
+              <circle cx="500" cy="500" r="455" strokeWidth="2" pathLength="100" strokeDasharray="22 78" />
+            </g>
+          </svg>
         </div>
-        <div aria-hidden className="plx absolute -right-24 top-6 -z-10 hidden h-[560px] w-[560px] rounded-full bg-gold-400/35 blur-3xl lg:block" style={{ "--y": "110px", "--s": 0.25 } as React.CSSProperties} />
-        <div aria-hidden className="plx absolute -left-32 bottom-0 -z-10 h-[420px] w-[420px] rounded-full bg-crimson-500/40 blur-3xl" style={{ "--y": "-60px" } as React.CSSProperties} />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-x-6 gap-y-8 px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-y-6 lg:pb-32 lg:pt-14">
-          <div className="plx plx-fade lg:col-start-1 lg:row-start-1" style={{ "--y": "-20px" } as React.CSSProperties}>
-            <p className="rise mb-5 inline-flex items-center gap-2 rounded-full bg-black/35 px-4 py-1.5 font-display text-sm font-bold uppercase tracking-[0.22em] text-gold-300 ring-1 ring-gold-400/40 backdrop-blur" style={{ "--rd": "0.05s" } as React.CSSProperties}>
-              <span className="h-2 w-2 animate-pulse-soft rounded-full bg-gold-400" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-28 pt-12 sm:px-6 lg:grid-cols-[minmax(0,640px)_1fr] lg:pb-36 lg:pt-16">
+          <div className="lg:col-start-1">
+            <p className="rise mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-flame-200 ring-1 ring-white/20 backdrop-blur" style={{ "--rd": "0.05s" } as React.CSSProperties}>
+              <span className="h-2 w-2 animate-pulse-soft rounded-full bg-flame-400" />
               {t("brand.corridor")}
             </p>
-            <h1 className="rise font-display text-6xl font-extrabold leading-[0.92] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl" style={{ "--rd": "0.15s" } as React.CSSProperties}>
+            <h1 className="rise font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[3.45rem]" style={{ "--rd": "0.15s" } as React.CSSProperties}>
               {t("hero.title1")}
               <br />
-              <span className="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent">{t("hero.title2")}</span>
+              <span className="text-flame-gradient">{t("hero.title2")}</span>
             </h1>
-            <div className="rise mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1" style={{ "--rd": "0.3s" } as React.CSSProperties}>
-              <span className="font-display text-3xl font-extrabold uppercase tracking-[0.12em] text-white sm:text-4xl">{t("brand.tagline")}</span>
-              <span className="text-lg font-medium text-cream-200/90">({t("brand.taglineSub")})</span>
-            </div>
-            <p className="rise mt-4 max-w-xl text-lg leading-relaxed text-cream-100/90" style={{ "--rd": "0.4s" } as React.CSSProperties}>{t("hero.sub")}</p>
-          </div>
-
-          {/*
-            Hero stage: one fixed-ratio box (1000 × 700 units) so every layer sits exactly, at any width.
-              sun disc   centre (580, 300), Ø 620        bus      full width, wheels on y = 610
-              chips      pinned to the stage corners
-            Layers drift at different speeds on scroll: sun (far) < badge < bus < chips (near).
-          */}
-          <div className="relative mx-auto w-full max-w-[640px] pb-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none">
-            <div className="relative aspect-[1000/700] w-full">
-              {/* 1 · the sun: a glowing disc with two orbiting rings */}
-              <div className="plx absolute aspect-square" style={{ left: "27%", top: "-1.4%", width: "62%", "--y": "120px", "--s": 0.05 } as React.CSSProperties}>
-                <div className="rise relative h-full w-full" style={{ "--rd": "0.1s" } as React.CSSProperties}>
-                  <div aria-hidden className="sun h-full w-full rounded-full" />
-                  <div aria-hidden className="spin-slow absolute -inset-[6%] rounded-full border border-dashed border-gold-300/45" />
-                  <div aria-hidden className="absolute -inset-[13%] rounded-full border border-gold-400/20" />
-                </div>
-              </div>
-
-              {/* 2 · rotating tagline badge */}
-              <div className="plx absolute hidden aspect-square md:block" style={{ right: "0%", top: "0%", width: "13.5%", "--y": "-30px" } as React.CSSProperties}>
-                <div className="rise relative h-full w-full" style={{ "--rd": "1.1s" } as React.CSSProperties}>
-                  <svg viewBox="0 0 120 120" className="spin-slow h-full w-full" role="img" aria-label={`${t("brand.tagline")} — ${t("brand.taglineSub")}`}>
-                    <circle cx="60" cy="60" r="58" className="fill-ink-950/75 stroke-gold-400/50" strokeWidth="0.8" />
-                    <path id="bb-badge-path" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" fill="none" />
-                    <text className="fill-gold-300 font-display uppercase" fontSize="11.5" fontWeight="700">
-                      <textPath href="#bb-badge-path" textLength="262" lengthAdjust="spacing">
-                        {t("brand.tagline")} · {t("brand.taglineSub")} ·
-                      </textPath>
-                    </text>
-                  </svg>
-                  <span aria-hidden className="absolute inset-0 m-auto h-[17%] w-[17%] rotate-45 rounded-[3px] bg-gold-400" />
-                </div>
-              </div>
-
-              {/* 3 · the bus: drives in from the right, then idles. No ground shadow, no reflection: just the bus and its glow. */}
-              <div className="plx absolute inset-x-0" style={{ bottom: "12.9%", "--y": "40px", "--x": "-70px", "--s": 0.06 } as React.CSSProperties}>
-                <div className="bus-enter">
-                  <div className="bus-float relative isolate">
-                    <GlowBus>
-                      <Image
-                        src="/brand/bus-hero.webp"
-                        alt={busAlt}
-                        width={1027}
-                        height={509}
-                        preload
-                        sizes="(min-width: 1024px) 700px, 100vw"
-                        className="relative h-auto w-full"
-                      />
-                    </GlowBus>
-                  </div>
-                </div>
-              </div>
-
-              {/* 4 · floating chips (nearest, move the most) */}
-              <div className="plx absolute hidden rounded-2xl bg-ink-950/80 px-4 py-3 text-white shadow-card ring-1 ring-gold-400/40 backdrop-blur md:block" style={{ left: "0%", top: "4%", "--y": "-80px" } as React.CSSProperties}>
-                <div className="rise" style={{ "--rd": "1.2s" } as React.CSSProperties}>
-                  <p className="flex items-center gap-1.5 font-display text-xl font-extrabold uppercase">
-                    Kupang <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden /> Dili
-                  </p>
-                  <p className="text-xs font-bold uppercase tracking-wider text-gold-400">14½h · {t("trip.crossesBorder")}</p>
-                </div>
-              </div>
-              <div className="plx absolute hidden rounded-2xl bg-white/95 px-4 py-3 text-ink-900 shadow-card sm:block" style={{ right: "2%", bottom: "-11%", "--y": "-40px" } as React.CSSProperties}>
-                <div className="rise" style={{ "--rd": "1s" } as React.CSSProperties}>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">{t("trip.departs")}</p>
-                  <p className="font-display text-xl font-extrabold tabular-nums">
-                    08:00 <span className="text-crimson-600">WITA</span> <span className="text-ink-300">/</span> 09:00 <span className="text-gold-600">TLT</span>
-                  </p>
-                </div>
-              </div>
+            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-brand-100/90" style={{ "--rd": "0.3s" } as React.CSSProperties}>{t("hero.sub")}</p>
+            <p className="rise mt-5 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-flame-300" style={{ "--rd": "0.4s" } as React.CSSProperties}>
+              <span aria-hidden className="h-px w-10 bg-flame-400/70" />
+              {t("brand.tagline")}
+            </p>
+            <div className="rise mt-9" style={{ "--rd": "0.5s" } as React.CSSProperties}>
+              <SearchForm locale={locale} minDate={today} defaults={{ from: "DIL", to: "KPG", date: tomorrow, pax: 1 }} />
             </div>
           </div>
 
-          <div className="rise lg:col-start-1 lg:row-start-2" style={{ "--rd": "0.55s" } as React.CSSProperties}>
-            <SearchForm locale={locale} minDate={today} defaults={{ from: "KPG", to: "DIL", date: tomorrow, pax: 1 }} />
+          {/* floating chips over the photo (desktop) */}
+          <div className="relative hidden lg:col-start-2 lg:block">
+            <div className="plx absolute right-[6%] top-[8%] rounded-2xl bg-white/95 px-5 py-4 text-ink-900 shadow-lift" style={{ "--y": "-50px" } as React.CSSProperties}>
+              <div className="rise" style={{ "--rd": "1s" } as React.CSSProperties}>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-500">{t("trip.departs")}</p>
+                <p className="mt-1 font-display text-lg font-extrabold tabular-nums leading-tight">
+                  Dili 07:00 <span className="text-flame-700">TLT</span>
+                </p>
+                <p className="font-display text-lg font-extrabold tabular-nums leading-tight">
+                  Kupang 07:00 <span className="text-brand-600">WITA</span>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <TaisBand className="absolute inset-x-0 bottom-0" />
       </ScrollScene>
 
-      {/* ───────────── Stops ticker ───────────── */}
-      <div className="marquee overflow-hidden border-b border-ink-900/10 bg-ink-950 py-3 text-cream-100" aria-label={STOPS.join(" · ")}>
-        <div className="marquee-track flex" aria-hidden>
-          {[0, 1].map((dup) => (
-            <ul key={dup} className="flex shrink-0 items-center">
-              {[...STOPS, ...STOPS, ...STOPS].map((s, i) => (
-                <li key={`${s}-${i}`} className="flex items-center font-display text-xl font-bold uppercase tracking-[0.2em]">
-                  <span className="px-8">{s}</span>
-                  <span className="text-gold-400">◆</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-
-      {/* ───────────── Why us ───────────── */}
-      <section id="why" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-ink-950 sm:text-5xl">{t("landing.whyTitle")}</h2>
-          <p className="mt-4 text-lg text-ink-500">{t("landing.whySub")}</p>
+      {/* ───────────── Key facts ───────────── */}
+      <section aria-label={t("landing.whyTitle")} className="relative z-10 mx-auto -mt-14 max-w-6xl px-4 sm:px-6">
+        <Reveal>
+          <dl className="grid grid-cols-2 divide-ink-900/8 rounded-3xl bg-white p-2 shadow-lift ring-1 ring-ink-900/5 md:grid-cols-4 md:divide-x">
+            {stats.map((s) => (
+              <div key={s.l} className="px-5 py-6 text-center">
+                <dt className="font-display text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl">{s.v}</dt>
+                <dd className="mt-1.5 text-sm font-medium leading-snug text-ink-500">{s.l}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      </section>
+
+      {/* ───────────── Why Babadok ───────────── */}
+      <section id="why" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
+        <SectionHead center eyebrow={t("brand.name")} title={t("landing.whyTitle")} sub={t("landing.whySub")} />
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, body }, i) => (
-            <Reveal as="li" index={i} key={title} className="group rounded-2xl bg-white p-6 shadow-card ring-1 ring-ink-900/5 hover:-translate-y-1 hover:ring-gold-500/60 [transition-property:opacity,transform,box-shadow]">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-crimson-600 text-gold-300 transition group-hover:rotate-[-6deg] group-hover:scale-110">
+            <Reveal as="li" index={i} key={title} className="group rounded-3xl bg-white p-7 shadow-card ring-1 ring-ink-900/5 hover:-translate-y-1 hover:shadow-lift [transition-property:opacity,transform,box-shadow]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-md shadow-brand-700/30 transition group-hover:scale-105">
                 <Icon className="h-6 w-6" aria-hidden />
               </span>
-              <h3 className="mt-4 font-display text-2xl font-bold text-ink-950">{title}</h3>
+              <h3 className="mt-5 font-display text-xl font-bold text-ink-950">{title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{body}</p>
             </Reveal>
           ))}
         </ul>
       </section>
 
-      {/* ───────────── Popular routes ───────────── */}
-      <section id="routes" className="tais-soft scroll-mt-24 py-20">
+      {/* ───────────── Pick your route ───────────── */}
+      <section id="routes" className="soft-backdrop scroll-mt-24 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-ink-950 sm:text-5xl">{t("landing.routesTitle")}</h2>
-              <p className="mt-2 text-lg text-ink-500">{t("landing.routesSub")}</p>
-            </div>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHead eyebrow={t("nav.routes")} title={t("landing.routesTitle")} sub={t("landing.routesSub")} />
             <p className="rounded-full bg-white px-4 py-2 text-xs font-bold text-ink-700 shadow-sm ring-1 ring-ink-900/5">1 USD = {new Intl.NumberFormat("id-ID").format(fx.idrPerUsd)} IDR</p>
-          </Reveal>
+          </div>
 
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {POPULAR.map((r, i) => {
               const p = dualPrice(r.usdCents, fx);
               return (
                 <Reveal as="li" index={i} key={`${r.from}-${r.to}`}>
                   <Link
                     href={`/${locale}/search?from=${r.from}&to=${r.to}&date=${tomorrow}&pax=1`}
-                    className="group relative block rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-glow hover:ring-gold-500/70"
+                    className="group relative block overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-ink-900/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift hover:ring-brand-500/40"
                   >
-                    {/* header: deep red, calm lattice, a fine gold line; the bus breaks out of the frame */}
-                    <div className="relative h-40 rounded-t-2xl bg-crimson-900">
-                      <div aria-hidden className="absolute inset-0 overflow-hidden rounded-t-2xl">
-                        <div className="tais-backdrop absolute inset-0 opacity-80" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/75 via-ink-950/20 to-transparent" />
-                        <div className="absolute -right-6 top-1/2 h-44 w-44 -translate-y-1/2 rounded-full bg-gold-400/30 blur-2xl transition duration-500 group-hover:bg-gold-400/55" />
-                        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" />
-                      </div>
-                      <div className="relative z-10 flex h-full flex-col justify-between p-4 text-white">
-                        <span className="text-[11px] font-bold tracking-[0.3em] text-gold-300/80">
-                          {r.from} <span className="text-gold-500">◆</span> {r.to}
+                    <div className="night-backdrop relative isolate h-44 overflow-hidden">
+                      <div aria-hidden className="absolute -right-10 top-1/2 h-44 w-44 -translate-y-1/2 rounded-full bg-flame-400/30 blur-2xl transition duration-500 group-hover:bg-flame-400/50" />
+                      <div className="relative z-10 flex h-full flex-col justify-between p-5 text-white">
+                        <span className="text-[11px] font-bold tracking-[0.28em] text-brand-200">
+                          {r.from} <span className="text-flame-400">→</span> {r.to}
                         </span>
-                        <p className="border-l-2 border-gold-500 pl-3 font-display text-[28px] font-extrabold uppercase leading-[0.95]">
+                        <p className="font-display text-[26px] font-extrabold leading-[1.02] tracking-tight">
                           {r.fromCity}
                           <br />
-                          <span className="text-gold-400">{r.toCity}</span>
+                          <span className="text-flame-300">{r.toCity}</span>
                         </p>
                       </div>
-                      <span className="absolute right-3 top-3 z-10 rounded-full bg-black/30 px-2.5 py-1 text-[11px] font-bold text-cream-100 ring-1 ring-white/15 backdrop-blur">{r.hours}</span>
+                      <span className="absolute left-5 top-4 z-10 hidden" />
+                      <span className="absolute right-4 top-4 z-10 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur">{r.hours}</span>
                       <Image
-                        src="/brand/bus-hero.webp"
+                        src="/brand/bus.webp"
                         alt=""
-                        width={1027}
-                        height={509}
-                        sizes="(min-width: 1024px) 190px, 55vw"
-                        className="pointer-events-none absolute -bottom-4 right-1 z-10 w-[60%] max-w-none transition duration-500 group-hover:-translate-x-2 group-hover:scale-[1.05] group-hover:drop-shadow-[0_0_22px_rgba(245,185,33,0.55)]"
+                        width={1000}
+                        height={627}
+                        sizes="(min-width: 1024px) 200px, 55vw"
+                        className="pointer-events-none absolute -bottom-3 -right-5 z-10 w-[62%] max-w-none transition duration-500 group-hover:-translate-x-2 group-hover:scale-[1.04]"
                       />
                     </div>
-                    <div className="flex items-end justify-between p-4 pt-6">
+                    <div className="flex items-end justify-between p-5">
                       <div>
                         <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">{t("landing.from")}</p>
-                        <p className="font-display text-3xl font-extrabold leading-none text-crimson-600">{p.usdLabel}</p>
-                        <p className="text-sm font-bold text-ink-800">{p.idrLabel}</p>
+                        <p className="font-display text-3xl font-extrabold leading-none text-brand-700">{p.usdLabel}</p>
+                        <p className="mt-1 text-sm font-semibold text-ink-500">{p.idrLabel}</p>
                       </div>
-                      <span className="flex items-center gap-1 text-sm font-bold text-ink-700 group-hover:text-crimson-600">
-                        {/* the words only fit on wide screens; the arrow carries the meaning elsewhere */}
+                      <span className="flex items-center gap-1 text-sm font-bold text-ink-700 group-hover:text-brand-700">
                         <span className="max-xl:sr-only min-[640px]:max-lg:not-sr-only">{t("landing.viewDepartures")}</span>
                         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                       </span>
@@ -267,96 +280,332 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* ───────────── Border crossing: the bus drives the route as you scroll ───────────── */}
-      <section id="crossing" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
-        <ScrollScene range={[0.25, 0.7]} className="relative overflow-hidden rounded-3xl bg-ink-950 text-cream-50 shadow-card">
-          <div aria-hidden id="about" className="absolute -top-24" />
-          <div aria-hidden className="plx pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-gold-500/20 blur-3xl" style={{ "--so": "var(--sp)", "--y": "90px" } as React.CSSProperties} />
-          <TaisBand />
-          <div className="relative px-6 py-12 sm:px-12">
-            <Reveal>
-              <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">{t("landing.crossingTitle")}</h2>
-              <p className="mt-3 max-w-2xl text-lg text-cream-200/80">{t("landing.crossingSub")}</p>
-            </Reveal>
+      {/* ───────────── The route: the bus drives it as you scroll ───────────── */}
+      <section id="route" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
+        <ScrollScene range={[0.2, 0.62]} className="night-backdrop relative isolate overflow-hidden rounded-[2rem] text-white shadow-lift">
+          <div aria-hidden className="plx pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-flame-500/20 blur-3xl" style={{ "--so": "var(--sp)", "--y": "90px" } as React.CSSProperties} />
+          <div className="relative px-6 py-14 sm:px-12">
+            <SectionHead dark eyebrow={t("brand.corridor")} title={t("landing.routeTitle")} sub={t("landing.routeSub")} />
 
             {/* route line with the travelling bus */}
-            <div aria-hidden className="relative mt-14 h-20 hidden md:block">
-              <div className="absolute inset-x-0 bottom-3 h-1 rounded-full bg-white/10" />
-              <div className="absolute bottom-3 left-0 h-1 rounded-full bg-gradient-to-r from-gold-500 to-gold-300" style={{ width: "calc(var(--k, 0.5) * 100%)" }} />
-              {[0, 1, 2, 3].map((n) => (
-                <span key={n} className="absolute bottom-[7px] h-3.5 w-3.5 rotate-45 rounded-[3px] bg-gold-400 ring-4 ring-ink-950" style={{ left: `calc(${(n / 3) * 100}% - 7px)` }} />
+            <div aria-hidden className="relative mt-12 hidden h-32 md:block">
+              <div className="absolute inset-x-0 top-[4.4rem] h-[3px] rounded-full bg-white/15" />
+              <div className="absolute left-0 top-[4.4rem] h-[3px] rounded-full bg-gradient-to-r from-flame-500 to-flame-300" style={{ width: "calc(var(--k, 0.5) * 100%)" }} />
+              {ROUTE_STOPS.map((s, n) => (
+                <span key={s.name} className="absolute top-[4.4rem] flex -translate-x-1/2 -translate-y-[7px] flex-col items-center" style={{ left: `${(n / (ROUTE_STOPS.length - 1)) * 100}%` }}>
+                  <span className={cn("h-4 w-4 ring-4 ring-brand-900", "border" in s ? "rotate-45 rounded-[3px] bg-flame-400" : "rounded-full bg-white")} />
+                  <span className={cn("mt-3 whitespace-nowrap text-xs font-bold uppercase tracking-wider", "border" in s ? "text-flame-300" : "text-brand-100")}>{s.name}</span>
+                  {s.note ? <span className="mt-0.5 whitespace-nowrap text-[11px] text-brand-200/70">{s.note}</span> : null}
+                </span>
               ))}
-              <Image src="/brand/bus-route-v4.webp" alt="" width={254} height={120} sizes="140px" className="route-bus absolute bottom-3.5 w-[8.5rem]" />
+              <Image src="/brand/bus.webp" alt="" width={1000} height={627} sizes="120px" className="route-bus absolute top-[1.1rem] w-[7rem] drop-shadow-[0_10px_14px_rgba(0,0,0,0.4)]" />
             </div>
 
-            <ol className="mt-8 grid gap-6 md:mt-4 md:grid-cols-4">
+            <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {steps.map((s, i) => (
-                <Reveal as="li" index={i} key={s.label} className="relative">
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 font-display text-xl font-extrabold text-ink-950 shadow-glow">{i + 1}</span>
-                  <p className="mt-4 font-display text-xl font-bold leading-tight">{s.label}</p>
-                  <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-400">{s.sub}</p>
+                <Reveal as="li" index={i} key={s.title} className="rounded-2xl bg-white/7 p-5 ring-1 ring-white/12 backdrop-blur-sm">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-flame-500 text-ink-950 shadow-glow">
+                    <s.icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <p className="mt-4 font-display text-lg font-bold">
+                    <span className="mr-2 text-flame-300">{i + 1}.</span>
+                    {s.title}
+                  </p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-brand-100/85">{s.body}</p>
                 </Reveal>
               ))}
             </ol>
 
-            <Reveal className="mt-10 grid gap-3 text-sm sm:grid-cols-2">
-              <p className="flex items-center gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-                <Clock className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />
+            <Reveal className="mt-8 grid gap-3 text-sm sm:grid-cols-2">
+              <p className="flex items-center gap-3 rounded-xl bg-white/6 p-4 ring-1 ring-white/10">
+                <Clock className="h-5 w-5 shrink-0 text-flame-300" aria-hidden />
                 {t("landing.clockNote")}
               </p>
-              <p className="flex items-center gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-                <ShieldCheck className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />
+              <p className="flex items-center gap-3 rounded-xl bg-white/6 p-4 ring-1 ring-white/10">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-flame-300" aria-hidden />
                 {t("landing.passportNote")}
               </p>
             </Reveal>
           </div>
-          <TaisBand />
         </ScrollScene>
       </section>
 
-      {/* ───────────── Closing call to action ───────────── */}
-      <ScrollScene as="section" className="flush-footer tais-backdrop relative isolate overflow-hidden text-white">
-        <div aria-hidden className="plx absolute -left-20 top-0 -z-10 h-80 w-80 rounded-full bg-gold-400/30 blur-3xl" style={{ "--so": "var(--sp)", "--y": "120px" } as React.CSSProperties} />
+      {/* ───────────── On board ───────────── */}
+      <section id="onboard" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <Reveal className="relative">
+            <div aria-hidden className="absolute -left-2 -top-2 h-full w-full rounded-[2rem] border-2 border-flame-400/50 sm:-left-4 sm:-top-4" />
+            <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
+              <Image src="/brand/coach-lot.webp" alt={busAlt} width={1080} height={810} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/85 to-transparent p-6 pt-20">
+                <p className="font-display text-3xl font-extrabold text-white">{t("landing.stat1V")}</p>
+                <p className="text-sm font-medium text-brand-100/85">{t("landing.stat1L")} · 2 + 2</p>
+              </div>
+            </div>
+          </Reveal>
 
-        {/* Timor's ridgelines: two layers of mountains that drift at different speeds under the scene */}
-        <svg aria-hidden viewBox="0 0 1440 240" preserveAspectRatio="none" className="plx pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 w-full sm:h-60" style={{ "--so": "var(--sp)", "--y": "26px" } as React.CSSProperties}>
-          <path d="M0 240V150L90 120 180 152 300 84 410 134 520 98 640 158 760 76 880 136 990 104 1110 60 1230 122 1340 90 1440 132V240Z" fill="rgb(74 8 13 / 0.55)" />
-        </svg>
-        <svg aria-hidden viewBox="0 0 1440 240" preserveAspectRatio="none" className="plx pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-36 w-full sm:h-44" style={{ "--so": "var(--sp)", "--y": "56px" } as React.CSSProperties}>
-          <path d="M0 240V170L130 138 250 176 380 122 520 170 650 128 790 182 930 132 1070 176 1200 140 1330 172 1440 150V240Z" fill="rgb(13 7 7 / 0.6)" />
-        </svg>
+          <div>
+            <SectionHead eyebrow={t("nav.services")} title={t("facility.title")} sub={t("facility.sub")} />
+            <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+              {FACILITIES.map(({ key, icon: Icon }, i) => (
+                <Reveal as="li" index={i} key={key} className="flex flex-col items-center rounded-2xl bg-white px-3 py-5 text-center shadow-card ring-1 ring-ink-900/5">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+                    <Icon className="h-6 w-6" aria-hidden />
+                  </span>
+                  <span className="mt-3 text-sm font-bold leading-tight text-ink-800">{t(key)}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Fares ───────────── */}
+      <section id="fares" className="soft-backdrop scroll-mt-24 py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead center title={t("fares.title")} sub={t("fares.sub")} />
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.25fr]">
+            {/* headline fare */}
+            <Reveal className="night-backdrop relative isolate flex flex-col overflow-hidden rounded-3xl p-8 text-white shadow-lift">
+              <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-flame-400/25 blur-3xl" />
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-flame-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink-950">
+                <Utensils className="h-3.5 w-3.5" aria-hidden />
+                {t("facility.lunch")}
+              </span>
+              <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-brand-200">{t("fares.oneWay")}</p>
+              <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
+                <div>
+                  <p className="font-display text-6xl font-extrabold leading-none tracking-tight">${f.oneWay.usd}</p>
+                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-flame-200">{t("fares.fromDili")}</p>
+                </div>
+                <div>
+                  <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-flame-300">{idr(f.oneWay.idr)}</p>
+                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-flame-200">{t("fares.fromKupang")}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-brand-100/85">{t("fares.oneWayNote")}</p>
+              <Image src="/brand/bus.webp" alt="" width={1000} height={627} sizes="380px" className="pointer-events-none mt-auto -mb-6 ml-auto w-[92%] max-w-none translate-x-8 pt-8" />
+            </Reveal>
+
+            {/* the price list */}
+            <Reveal index={1} className="self-center overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-ink-900/5">
+              <table className="w-full text-left">
+                <caption className="sr-only">{t("fares.title")}</caption>
+                <thead>
+                  <tr className="bg-mist-100 text-xs font-bold uppercase tracking-[0.16em] text-ink-500">
+                    <th scope="col" className="px-6 py-4" />
+                    <th scope="col" className="px-4 py-4 text-right">{t("fares.fromDili")} · USD</th>
+                    <th scope="col" className="px-6 py-4 text-right">{t("fares.fromKupang")} · IDR</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-900/8">
+                  {[
+                    { label: t("fares.oneWay"), note: t("fares.oneWayNote"), usd: f.oneWay.usd, rp: f.oneWay.idr },
+                    { label: t("fares.roundTrip"), note: t("fares.roundTripNote"), usd: f.roundTrip.usd, rp: f.roundTrip.idr },
+                    { label: t("fares.group"), note: t("fares.groupNote"), usd: f.groupRoundTrip.usd, rp: f.groupRoundTrip.idr },
+                    { label: t("fares.atambua"), note: t("fares.atambuaNote"), usd: f.diliAtambua.usd, rp: f.kupangAtambua.idr },
+                  ].map((r) => (
+                    <tr key={r.label}>
+                      <th scope="row" className="px-6 py-5 align-top font-normal">
+                        <span className="block font-display text-base font-bold text-ink-950">{r.label}</span>
+                        <span className="mt-0.5 block text-sm text-ink-500">{r.note}</span>
+                      </th>
+                      <td className="px-4 py-5 text-right align-top font-display text-2xl font-extrabold tabular-nums text-brand-700">${r.usd}</td>
+                      <td className="px-6 py-5 text-right align-top font-display text-2xl font-extrabold tabular-nums text-ink-800">{idr(r.rp)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Reveal>
+          </div>
+
+          <Reveal className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-5 text-center">
+            <p className="text-[15px] leading-relaxed text-ink-500">{t("fares.note")}</p>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "crimson", size: "lg" }))}>
+              <MessageCircle className="h-5 w-5" aria-hidden />
+              {t("landing.whatsapp")}
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ───────────── Crew ───────────── */}
+      <section aria-label={t("landing.crewTitle")} className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
+        <Reveal className="relative overflow-hidden rounded-[2rem] shadow-lift">
+          <Image src="/brand/crew.webp" alt={t("landing.crewTitle")} width={1200} height={670} sizes="(min-width: 1280px) 1216px, 100vw" className="h-[420px] w-full object-cover object-[45%_30%] sm:h-[480px]" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/45 to-transparent" />
+          <div className="absolute inset-0 flex items-center p-6 sm:p-12">
+            <div className="max-w-md text-white">
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-300">
+                <span aria-hidden className="h-px w-8 bg-flame-400" />
+                {t("brand.tagline")}
+              </p>
+              <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t("landing.crewTitle")}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-brand-100/90">{t("landing.crewBody")}</p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ───────────── Rules & FAQ ───────────── */}
+      <section id="faq" className="mx-auto grid max-w-7xl scroll-mt-24 gap-14 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <SectionHead eyebrow={t("nav.about")} title={t("rules.title")} sub={t("rules.sub")} />
+          <ol className="mt-9 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+            {RULE_KEYS.map((k, i) => (
+              <Reveal as="li" index={i % 4} key={k} className="flex gap-4 border-b border-ink-900/8 py-4">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-extrabold text-brand-700 ring-1 ring-brand-100">{i + 1}</span>
+                <p className="text-[15px] leading-relaxed text-ink-700">{t(`rules.${k}` as TranslationKey)}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal className="mt-8 rounded-2xl bg-flame-50 p-6 ring-1 ring-flame-200">
+            <p className="flex items-center gap-2 font-display text-base font-bold text-flame-800">
+              <CigaretteOff className="h-5 w-5" aria-hidden />
+              {t("rules.specialTitle")}
+            </p>
+            <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-ink-700">
+              <li className="flex gap-3"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500" />{t("rules.sp1")}</li>
+              <li className="flex gap-3"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500" />{t("rules.sp2")}</li>
+            </ul>
+          </Reveal>
+        </div>
+
+        <div>
+          <SectionHead eyebrow="FAQ" title={t("faq.title")} />
+          <div className="mt-9 space-y-3">
+            {FAQ_KEYS.map((n, i) => (
+              <Reveal index={i} key={n}>
+                <details className="faq group rounded-2xl bg-white shadow-card ring-1 ring-ink-900/5 open:ring-brand-500/30">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-4 font-display text-[17px] font-bold text-ink-950">
+                    {t(`faq.q${n}` as TranslationKey)}
+                    <Plus className="faq-plus h-5 w-5 shrink-0 text-flame-600 transition-transform" aria-hidden />
+                  </summary>
+                  <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-500">{t(`faq.a${n}` as TranslationKey)}</p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Border & visa ───────────── */}
+      <section id="border" className="soft-backdrop scroll-mt-24 py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead center eyebrow={t("nav.immigration")} title={t("visa.title")} sub={t("visa.sub")} />
+          <ul className="mt-14 grid gap-5 md:grid-cols-3">
+            {[
+              { icon: Landmark, title: t("visa.idTitle"), body: t("visa.idBody") },
+              { icon: Landmark, title: t("visa.tlTitle"), body: t("visa.tlBody") },
+              { icon: FileText, title: t("visa.docsTitle"), body: t("visa.docsBody") },
+            ].map((c, i) => (
+              <Reveal as="li" index={i} key={c.title} className="rounded-3xl bg-white p-7 shadow-card ring-1 ring-ink-900/5">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-flame-100 text-flame-700">
+                  <c.icon className="h-6 w-6" aria-hidden />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold text-ink-950">{c.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{c.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────────── Contact ───────────── */}
+      <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6">
+        <Reveal className="night-backdrop relative isolate overflow-hidden rounded-[2rem] text-white shadow-lift">
+          <div aria-hidden className="absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-flame-500/20 blur-3xl" />
+          <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-300">
+                <span aria-hidden className="h-px w-8 bg-flame-400" />
+                {t("nav.contact")}
+              </p>
+              <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t("contact.title")}</h2>
+              <p className="mt-4 max-w-md text-lg text-brand-100/90">{t("contact.sub")}</p>
+
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.phoneTitle")}</p>
+              <ul className="mt-3 flex flex-wrap gap-3">
+                {PHONES.map((p) => (
+                  <li key={p.wa}>
+                    <a href={whatsappLink(p.wa)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/20 transition hover:bg-flame-500 hover:text-ink-950">
+                      <MessageCircle className="h-4 w-4" aria-hidden />
+                      {p.display}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.emailTitle")}</p>
+              <a href={`mailto:${EMAIL}`} className="mt-2 inline-flex items-center gap-2 break-all text-lg font-semibold hover:text-flame-300">
+                <Mail className="h-5 w-5 shrink-0 text-flame-300" aria-hidden />
+                {EMAIL}
+              </a>
+
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{t("contact.socialTitle")}</p>
+              <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+                <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="hover:text-flame-300">Instagram · @{INSTAGRAM.handle}</a>
+                <a href={FACEBOOK.url} target="_blank" rel="noopener noreferrer" className="hover:text-flame-300">Facebook · {FACEBOOK.name}</a>
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="rounded-2xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+                <p className="flex items-center gap-2 font-display text-lg font-bold">
+                  <MapPin className="h-5 w-5 text-flame-300" aria-hidden />
+                  {t("contact.officeTitle")}
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-brand-100/90">{t("contact.officeBody")}</p>
+              </div>
+              <div className="rounded-2xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+                <p className="font-display text-lg font-bold">{t("contact.pickupTitle")}</p>
+                <ul className="mt-3 space-y-2 text-[15px]">
+                  <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-flame-400" />{t("contact.pickupDili")} <span className="ml-auto text-brand-200">07:00 TLT</span></li>
+                  <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-white" />{t("contact.pickupKupang")} <span className="ml-auto text-brand-200">07:00 WITA</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ───────────── Closing call to action ───────────── */}
+      <ScrollScene as="section" className="flush-footer night-backdrop relative isolate overflow-hidden text-white">
+        <div aria-hidden className="plx absolute -left-20 top-0 -z-10 h-80 w-80 rounded-full bg-flame-400/25 blur-3xl" style={{ "--so": "var(--sp)", "--y": "120px" } as React.CSSProperties} />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <Reveal>
-            <h2 className="font-display text-5xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
-              {t("hero.title1")} <span className="text-gold-400">{t("hero.title2")}</span>
+            <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+              <span className="text-flame-gradient">{t("landing.ctaTitle")}</span>
             </h2>
-            <p className="mt-4 max-w-md text-lg text-cream-100/90">{t("hero.sub")}</p>
-            <Link href={`/${locale}#book`} className={cn(buttonVariants({ variant: "gold", size: "lg" }), "mt-8")}>
-              {t("nav.bookNow")}
-              <ArrowRight className="h-5 w-5" aria-hidden />
-            </Link>
+            <p className="mt-4 max-w-md text-lg text-brand-100/90">{t("landing.ctaBody")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/${locale}#book`} className={cn(buttonVariants({ variant: "gold", size: "lg" }))}>
+                {t("nav.bookNow")}
+                <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "onDark", size: "lg" }))}>
+                <MessageCircle className="h-5 w-5" aria-hidden />
+                {t("landing.whatsapp")}
+              </a>
+            </div>
           </Reveal>
 
-          {/* the scene behind the bus: sun, rings and a few woven diamonds, so the space around the bus is never empty */}
           <Reveal index={1} className="relative">
             <div className="relative mx-auto aspect-[1000/640] w-full max-w-[640px]">
-              <div className="plx absolute aspect-square" style={{ left: "20%", top: "-8%", width: "60%", "--so": "var(--sp)", "--y": "60px", "--s": 0.05 } as React.CSSProperties}>
-                <div aria-hidden className="sun h-full w-full rounded-full" />
-                <div aria-hidden className="spin-slow absolute -inset-[6%] rounded-full border border-dashed border-gold-300/45" />
-                <div aria-hidden className="absolute -inset-[13%] rounded-full border border-gold-400/20" />
-              </div>
-              {[
-                { l: "3%", t: "18%", s: "1.1rem", d: "0s" },
-                { l: "92%", t: "10%", s: "0.8rem", d: "1.2s" },
-                { l: "88%", t: "62%", s: "1.3rem", d: "2.1s" },
-                { l: "10%", t: "76%", s: "0.7rem", d: "0.7s" },
-              ].map((d) => (
-                <span key={d.l + d.t} aria-hidden className="float-diamond absolute rotate-45 rounded-[3px] bg-gold-400/80" style={{ left: d.l, top: d.t, width: d.s, height: d.s, animationDelay: d.d }} />
-              ))}
-              <div className="plx absolute inset-x-0" style={{ bottom: "4%", "--so": "var(--sp)", "--x": "-60px", "--s": 0.08 } as React.CSSProperties}>
+              <svg aria-hidden viewBox="0 0 1000 1000" className="ring-pulse absolute left-1/2 top-1/2 h-[135%] w-auto -translate-x-1/2 -translate-y-1/2 overflow-visible">
+                <g className="ring-turn" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="#ff944b" strokeLinecap="round" strokeOpacity="0.8">
+                  <circle cx="500" cy="500" r="330" strokeWidth="9" pathLength="100" strokeDasharray="62 38" />
+                  <circle cx="500" cy="500" r="395" strokeWidth="3" pathLength="100" strokeDasharray="30 70" />
+                </g>
+                <g className="ring-turn-rev" style={{ transformOrigin: "500px 500px" }} fill="none" stroke="#fff" strokeOpacity="0.3" strokeLinecap="round">
+                  <circle cx="500" cy="500" r="455" strokeWidth="2" pathLength="100" strokeDasharray="22 78" />
+                </g>
+              </svg>
+              <div className="plx absolute inset-x-0" style={{ bottom: "6%", "--so": "var(--sp)", "--x": "-50px", "--s": 0.06 } as React.CSSProperties}>
                 <GlowBus>
-                  <Image src="/brand/bus-hero.webp" alt="" width={1027} height={509} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
+                  <Image src="/brand/bus.webp" alt="" width={1000} height={627} sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
                 </GlowBus>
               </div>
             </div>

@@ -27,8 +27,8 @@ export default defineConfig({
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#160c0c",
-        theme_color: "#b3121c",
+        background_color: "#0B1530",
+        theme_color: "#174DB4",
         categories: ["travel", "business"],
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

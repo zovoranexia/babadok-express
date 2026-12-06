@@ -63,12 +63,12 @@ function Camera({ onCode }: { onCode: (code: string) => void }) {
     };
   }, []);
 
-  if (error) return <div className="grid aspect-[4/3] place-items-center rounded-2xl bg-ink-900 p-6 text-center text-sm font-semibold text-cream-100">{t("conductor.cameraOff")}</div>;
+  if (error) return <div className="grid aspect-[4/3] place-items-center rounded-2xl bg-ink-900 p-6 text-center text-sm font-semibold text-mist-100">{t("conductor.cameraOff")}</div>;
   return (
     <div className="relative overflow-hidden rounded-2xl bg-black">
       <video ref={video} muted playsInline className="aspect-[4/3] w-full object-cover" />
       <div className="pointer-events-none absolute inset-0 grid place-items-center">
-        <div className="h-48 w-48 rounded-3xl border-4 border-gold-400/90 shadow-[0_0_0_999px_rgba(0,0,0,.35)]" />
+        <div className="h-48 w-48 rounded-3xl border-4 border-flame-400/90 shadow-[0_0_0_999px_rgba(0,0,0,.35)]" />
       </div>
       <p className="absolute inset-x-0 bottom-2 text-center text-xs font-bold text-white drop-shadow">{t("conductor.pointCamera")}</p>
     </div>
@@ -78,9 +78,9 @@ function Camera({ onCode }: { onCode: (code: string) => void }) {
 const LOOK: Record<ScanDecision["result"], { bg: string; key: string; help?: string }> = {
   // the text colour lives here (not on the shared container): two `text-*` classes on one element fight by CSS order
   CHECKED_IN: { bg: "bg-emerald-600 text-white", key: "conductor.resCheckedIn" },
-  DUPLICATE: { bg: "bg-gold-500 text-ink-950", key: "conductor.resDuplicate", help: "conductor.helpDuplicate" },
+  DUPLICATE: { bg: "bg-flame-500 text-ink-950", key: "conductor.resDuplicate", help: "conductor.helpDuplicate" },
   NON_VERIFIED: { bg: "bg-orange-600 text-white", key: "conductor.resNonVerified", help: "conductor.helpNonVerified" },
-  INVALID: { bg: "bg-crimson-600 text-white", key: "conductor.resInvalid", help: "conductor.helpInvalid" },
+  INVALID: { bg: "bg-danger-600 text-white", key: "conductor.resInvalid", help: "conductor.helpInvalid" },
 };
 
 export function Scan({ data }: { data: ConsoleData }) {
