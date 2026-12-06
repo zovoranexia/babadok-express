@@ -1,7 +1,7 @@
 # Babadok Express
 
 Coach booking and operations for the **Dili ⇄ Kupang** cross-border service via the Mota'ain border (Dili · Batugade · Mota'ain · Atambua · Kefamenanu · Soe · Kupang). *Guarantee Your Safe Travel.*
-Languages: **English · Tetun · Português · Bahasa Indonesia**. Times shown in **WITA (UTC+8) / TLT (UTC+9)**, prices in **USD / IDR**.
+Languages: **English · Tetun · Português · Indonesia**. Times shown in **WITA (UTC+8) / TLT (UTC+9)**, prices in **USD / IDR**.
 
 ## Status
 

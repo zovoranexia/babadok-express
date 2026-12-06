@@ -214,7 +214,7 @@ export const en = {
     f3Title: "Clear fares",
     f3Body: "One simple price in US dollars and Rupiah, lunch included on the Dili–Kupang run.",
     f4Title: "Always supported",
-    f4Body: "Help in English, Tetun, Português and Bahasa Indonesia, by WhatsApp and at our Dili office.",
+    f4Body: "Help in English, Tetun, Português and Indonesian, by WhatsApp and at our Dili office.",
     stat1V: "33",
     stat1L: "seats per coach",
     stat2V: "≈ 07:00",

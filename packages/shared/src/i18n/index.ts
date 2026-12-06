@@ -11,7 +11,7 @@ export const LOCALE_LABELS: Record<Locale, { native: string; short: string; intl
   en: { native: "English", short: "EN", intl: "en-GB" },
   tet: { native: "Tetun", short: "TET", intl: "pt-TL" }, // no CLDR "tet" date data; pt-TL is the closest
   pt: { native: "Português", short: "PT", intl: "pt-PT" },
-  id: { native: "Bahasa Indonesia", short: "ID", intl: "id-ID" },
+  id: { native: "Indonesia", short: "ID", intl: "id-ID" },
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, tet, pt, id };

@@ -216,7 +216,7 @@ export const pt: Dictionary = {
     f3Title: "Tarifas claras",
     f3Body: "Um preço simples em dólares americanos e rupias, com almoço incluído na rota Díli–Kupang.",
     f4Title: "Sempre apoiado",
-    f4Body: "Ajuda em inglês, tétum, português e bahasa indonésio, por WhatsApp e no nosso escritório em Díli.",
+    f4Body: "Ajuda em inglês, tétum, português e indonésio, por WhatsApp e no nosso escritório em Díli.",
     stat1V: "33",
     stat1L: "lugares por autocarro",
     stat2V: "≈ 07:00",
