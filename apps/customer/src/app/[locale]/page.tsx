@@ -71,15 +71,21 @@ const ROUTE_STOPS = [
 ] as const;
 
 const FACILITIES = [
-  { key: "facility.wifi", icon: Wifi },
-  { key: "facility.ac", icon: Snowflake },
-  { key: "facility.toilet", icon: Toilet },
-  { key: "facility.charger", icon: PlugZap },
-  { key: "facility.seats", icon: Armchair },
-  { key: "facility.movie", icon: Clapperboard },
-  { key: "facility.freezer", icon: Refrigerator },
-  { key: "facility.lunch", icon: Utensils },
-] as const satisfies ReadonlyArray<{ key: TranslationKey; icon: unknown }>;
+  { key: "facility.wifi", icon: Wifi, tone: "plain" },
+  { key: "facility.ac", icon: Snowflake, tone: "plain" },
+  { key: "facility.toilet", icon: Toilet, tone: "plain" },
+  { key: "facility.charger", icon: PlugZap, tone: "plain" },
+  { key: "facility.seats", icon: Armchair, tone: "blue" },
+  { key: "facility.movie", icon: Clapperboard, tone: "plain" },
+  { key: "facility.freezer", icon: Refrigerator, tone: "plain" },
+  { key: "facility.lunch", icon: Utensils, tone: "flame" },
+] as const satisfies ReadonlyArray<{ key: TranslationKey; icon: unknown; tone: "plain" | "blue" | "flame" }>;
+
+const TILE_TONE = {
+  plain: { box: "bg-white ring-ink-900/5 text-ink-800", icon: "bg-brand-50 text-brand-700 ring-1 ring-brand-100" },
+  blue: { box: "bg-gradient-to-br from-brand-600 to-brand-800 text-white ring-brand-700", icon: "bg-white/15 text-white ring-1 ring-white/25" },
+  flame: { box: "bg-gradient-to-br from-flame-400 to-flame-500 text-ink-950 ring-flame-500", icon: "bg-white/30 text-ink-950 ring-1 ring-white/40" },
+} as const;
 
 const RULES = [
   { k: "r1", icon: Ticket },
@@ -394,27 +400,47 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* ───────────── On board ───────────── */}
       <section id="onboard" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
-          <Reveal className="relative">
-            <div aria-hidden className="absolute -left-2 -top-2 h-full w-full rounded-[2rem] border-2 border-flame-400/50 sm:-left-4 sm:-top-4" />
-            <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
-              <Image src="/brand/coach-lot.webp" alt={busAlt} width={1080} height={810} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/85 to-transparent p-6 pt-20">
-                <p className="font-display text-3xl font-extrabold text-white">{t("landing.stat1V")}</p>
-                <p className="text-sm font-medium text-brand-100/85">{t("landing.stat1L")} · 2 + 2</p>
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          {/* the coach on a navy stage, with the seat plan beside it */}
+          <ScrollScene range={[0.1, 0.5]} className="night-backdrop relative isolate overflow-hidden rounded-[2rem] px-6 pb-24 pt-12 shadow-lift sm:px-10">
+            <CoachStage motion="arrive" alt={busAlt} sizes="(min-width: 1024px) 560px, 92vw" className="mx-auto w-full max-w-[600px]">
+              <div className="absolute -bottom-[3.75rem] left-0">
+                <div className="flex items-center gap-4 rounded-2xl bg-white/12 px-4 py-3 text-white shadow-lift ring-1 ring-white/25 backdrop-blur-xl">
+                  <div aria-hidden className="flex flex-col gap-[3px]">
+                    {Array.from({ length: 7 }, (_, r) => (
+                      <div key={r} className="flex gap-[3px]">
+                        {[0, 1, 2, 3, 4].map((c) => (
+                          <span key={c} className={cn("h-[7px] w-[7px] rounded-[2px]", c === 2 ? "bg-transparent" : "bg-white/80")} />
+                        ))}
+                      </div>
+                    ))}
+                    <div className="mt-[3px] flex gap-[3px]">
+                      {[0, 1, 2, 3, 4].map((c) => (
+                        <span key={c} className="h-[7px] w-[7px] rounded-[2px] bg-flame-300" />
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="font-display text-3xl font-extrabold leading-none">{t("landing.stat1V")}</p>
+                    <p className="mt-1 text-[12px] font-medium leading-snug text-brand-100/90">
+                      {t("landing.stat1L")}
+                      <br />2 + 2 · {t("seat.rear").toLowerCase()}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </CoachStage>
+          </ScrollScene>
 
           <div>
             <SectionHead eyebrow={t("nav.services")} title={t("facility.title")} sub={t("facility.sub")} />
             <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-              {FACILITIES.map(({ key, icon: Icon }, i) => (
-                <Reveal as="li" index={i} key={key} className="flex flex-col items-center rounded-2xl bg-white px-3 py-5 text-center shadow-card ring-1 ring-ink-900/5">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+              {FACILITIES.map(({ key, icon: Icon, tone }, i) => (
+                <Reveal as="li" index={i} key={key} className={cn("group flex flex-col items-center rounded-2xl px-3 py-5 text-center shadow-card ring-1 transition duration-300 hover:-translate-y-1 hover:shadow-lift", TILE_TONE[tone].box)}>
+                  <span className={cn("flex h-12 w-12 items-center justify-center rounded-full transition duration-300 group-hover:scale-110", TILE_TONE[tone].icon)}>
                     <Icon className="h-6 w-6" aria-hidden />
                   </span>
-                  <span className="mt-3 text-sm font-bold leading-tight text-ink-800">{t(key)}</span>
+                  <span className="mt-3 text-sm font-bold leading-tight">{t(key)}</span>
                 </Reveal>
               ))}
             </ul>
@@ -436,7 +462,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="flex flex-col justify-center p-8 sm:p-12">
             <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-700">
               <span aria-hidden className="h-px w-8 bg-flame-600" />
-              {t("nav.services")}
+              {t("brand.name")}
             </p>
             <h2 className="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink-950 sm:text-4xl">{t("landing.crewTitle")}</h2>
             <p className="mt-4 text-lg leading-relaxed text-ink-500">{t("landing.crewBody")}</p>
