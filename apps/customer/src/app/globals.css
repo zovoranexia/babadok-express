@@ -297,6 +297,8 @@ main:has(.flush-footer) + footer { margin-top: 0; }
     transition-delay: calc(var(--i, 0) * 90ms);
   }
   .reveal[data-in] { opacity: 1; transform: none; }
+  .reveal .zoom-in-img { transform: scale(1.08); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal[data-in] .zoom-in-img { transform: none; }
 }
 
 /* The route: the bus drives along it as the section scrolls past */

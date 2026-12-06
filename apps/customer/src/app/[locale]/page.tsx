@@ -21,6 +21,7 @@ import {
   Clock,
   FileText,
   Headset,
+  HandHeart,
   Landmark,
   MapPin,
   MessageCircle,
@@ -421,6 +422,42 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      {/* ───────────── Crew ───────────── */}
+      <section aria-label={t("landing.crewTitle")} className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+        <Reveal className="grid overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-ink-900/5 lg:grid-cols-[1.15fr_1fr]">
+          <div className="relative min-h-[20rem] overflow-hidden sm:min-h-[26rem] lg:min-h-[30rem]">
+            <Image src="/brand/crew.webp" alt={t("landing.crewTitle")} fill sizes="(min-width: 1024px) 700px, 100vw" className="zoom-in-img object-cover object-[38%_30%]" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-950/55 to-transparent" />
+            <p className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white ring-1 ring-white/30 backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-flame-400" />
+              {t("brand.tagline")}
+            </p>
+          </div>
+          <div className="flex flex-col justify-center p-8 sm:p-12">
+            <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-700">
+              <span aria-hidden className="h-px w-8 bg-flame-600" />
+              {t("nav.services")}
+            </p>
+            <h2 className="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink-950 sm:text-4xl">{t("landing.crewTitle")}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-500">{t("landing.crewBody")}</p>
+            <ul className="mt-8 space-y-4">
+              {[
+                { icon: HandHeart, text: t("landing.crewP1") },
+                { icon: ClipboardCheck, text: t("landing.crewP2") },
+                { icon: Armchair, text: t("landing.crewP3") },
+              ].map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-center gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-md shadow-brand-700/25">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="font-display text-[17px] font-bold leading-snug text-ink-900">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ───────────── Fares ───────────── */}
       <section id="fares" className="soft-backdrop scroll-mt-24 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -499,24 +536,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </a>
           </Reveal>
         </div>
-      </section>
-
-      {/* ───────────── Crew ───────────── */}
-      <section aria-label={t("landing.crewTitle")} className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
-        <Reveal className="relative overflow-hidden rounded-[2rem] shadow-lift">
-          <Image src="/brand/crew.webp" alt={t("landing.crewTitle")} width={1200} height={670} sizes="(min-width: 1280px) 1216px, 100vw" className="h-[420px] w-full object-cover object-[45%_30%] sm:h-[480px]" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/45 to-transparent" />
-          <div className="absolute inset-0 flex items-center p-6 sm:p-12">
-            <div className="max-w-md text-white">
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-flame-300">
-                <span aria-hidden className="h-px w-8 bg-flame-400" />
-                {t("brand.tagline")}
-              </p>
-              <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t("landing.crewTitle")}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-brand-100/90">{t("landing.crewBody")}</p>
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       {/* ───────────── Rules & FAQ ───────────── */}
