@@ -1,0 +1,46 @@
+{
+  "name": "@babadok/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "dev": "nest start --watch",
+    "start": "node dist/main.js",
+    "db:migrate": "nest build && node dist/cli/migrate.js",
+    "db:reset": "nest build && node dist/cli/reset.js",
+    "staff:create": "nest build && node dist/cli/create-staff.js",
+    "seed:demo": "nest build && node dist/cli/seed-demo.js",
+    "workers": "nest build && node dist/cli/worker.js",
+    "workers:once": "nest build && node dist/cli/worker.js --once",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
+    "@babadok/shared": "workspace:*",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "exceljs": "^4.4.0",
+    "ioredis": "^5.6.0",
+    "nodemailer": "^10.6.3",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson-50: #fdf2f2;
+  --color-crimson-100: #fbe0e1;
+  --color-crimson-600: #b3121c;
+  --color-crimson-700: #8e0f18;
+  --color-crimson-800: #6b0c13;
+  --color-gold-100: #fdf0c8;
+  --color-gold-300: #f9d067;
+  --color-gold-400: #f5b921;
+  --color-gold-500: #f2a900;
+  --color-gold-700: #a36a00;
+  --color-ink-950: #0d0707;
+  --color-ink-900: #160c0c;
+  --color-ink-800: #231413;
+  --color-ink-700: #3a2625;
+  --color-ink-500: #6e5b58;
+  --color-ink-300: #b9aaa6;
+  --color-ink-100: #ece6e4;
+  --color-cream-50: #fffaf0;
+  --color-cream-100: #fbf0d9;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-cream-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain; /* no pull-to-refresh mid-scan */
+  -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; border-radius: 8px; }
+button { touch-action: manipulation; }
+
+.tais-strip {
+  height: 12px;
+  background-color: var(--color-crimson-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%238e0f18'/%3E%3Crect y='0' width='44' height='2' fill='%23f5b921'/%3E%3Crect y='20' width='44' height='2' fill='%23f5b921'/%3E%3Cpath d='M22 3 35 11 22 19 9 11Z' fill='%23f5b921'/%3E%3Cpath d='M22 7 29 11 22 15 15 11Z' fill='%23160c0c'/%3E%3Ccircle cx='22' cy='11' r='1.6' fill='%23fffaf0'/%3E%3C/svg%3E");
+  background-size: auto 12px;
+  background-repeat: repeat-x;
+}
+
+@keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.pop { animation: pop 140ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

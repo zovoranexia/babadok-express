@@ -1,0 +1,22 @@
+{
+  "name": "babadok-express",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Babadok Express — Liga Nasaun Rua. Cross-border bus booking & operations (Timor-Leste ⇄ Indonesia).",
+  "packageManager": "pnpm@12.18.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build:shared": "pnpm --filter @babadok/shared build",
+    "dev:api": "pnpm --filter @babadok/api dev",
+    "dev:customer": "pnpm --filter @babadok/customer dev",
+    "dev:backoffice": "pnpm --filter @babadok/backoffice dev",
+    "dev:conductor": "pnpm --filter @babadok/conductor dev",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "db:migrate": "pnpm --filter @babadok/api db:migrate",
+    "db:reset": "pnpm --filter @babadok/api db:reset",
+    "staff:create": "pnpm --filter @babadok/api staff:create",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  }
+}

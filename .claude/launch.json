@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@babadok/api", "dev"],
+      "port": 4100
+    },
+    {
+      "name": "customer",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@babadok/customer", "dev"],
+      "port": 3100
+    },
+    {
+      "name": "backoffice",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@babadok/backoffice", "dev"],
+      "port": 3101
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/*
+ * Babadok Express design tokens — drawn from the roundel logo:
+ * crimson + gold + black + white, with Timor-Leste "tais" ikat borders.
+ */
+@theme {
+  --color-crimson-50: #fdf2f2;
+  --color-crimson-100: #fbe0e1;
+  --color-crimson-200: #f6bcc0;
+  --color-crimson-500: #d4202b;
+  --color-crimson-600: #b3121c;
+  --color-crimson-700: #8e0f18;
+  --color-crimson-800: #6b0c13;
+  --color-crimson-900: #4a080d;
+
+  --color-gold-100: #fdf0c8;
+  --color-gold-300: #f9d067;
+  --color-gold-400: #f5b921;
+  --color-gold-500: #f2a900;
+  --color-gold-600: #d18a00;
+  --color-gold-700: #a36a00;
+
+  --color-ink-950: #0d0707;
+  --color-ink-900: #160c0c;
+  --color-ink-800: #231413;
+  --color-ink-700: #3a2625;
+  --color-ink-500: #6e5b58;
+  --color-ink-300: #b9aaa6;
+
+  --color-cream-50: #fffaf0;
+  --color-cream-100: #fbf0d9;
+  --color-cream-200: #f3e1bb;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-barlow), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(22 12 12 / 0.06), 0 8px 24px -8px rgb(22 12 12 / 0.18);
+  --shadow-glow: 0 10px 40px -10px rgb(242 169 0 / 0.55);
+
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-ink-950);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ───────── Tais (ikat) textures ───────── */
+
+/* Hero / section backdrop: deep crimson with a faint woven diamond lattice */
+.tais-backdrop {
+  background-color: var(--color-crimson-800);
+  background-image:
+    radial-gradient(120% 90% at 85% 10%, rgb(245 185 33 / 0.28) 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgb(13 7 7 / 0.65) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f5b921' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3Cg fill='%23f5b921' fill-opacity='.16'%3E%3Ccircle cx='28' cy='28' r='2'/%3E%3Crect x='0' y='0' width='4' height='4'/%3E%3Crect x='52' y='0' width='4' height='4'/%3E%3Crect x='0' y='52' width='4' height='4'/%3E%3Crect x='52' y='52' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Light variant for content sections */
+.tais-soft {
+  background-color: var(--color-cream-100);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b3121c' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Reusable ikat strip (also available as <TaisBand/> with real SVG for crispness) */
+.tais-strip {
+  height: 22px;
+  background-color: var(--color-crimson-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%238e0f18'/%3E%3Crect y='0' width='44' height='2' fill='%23f5b921'/%3E%3Crect y='20' width='44' height='2' fill='%23f5b921'/%3E%3Cpath d='M22 3 35 11 22 19 9 11Z' fill='%23f5b921'/%3E%3Cpath d='M22 7 29 11 22 15 15 11Z' fill='%23160c0c'/%3E%3Ccircle cx='22' cy='11' r='1.6' fill='%23fffaf0'/%3E%3Cpath d='M0 11 4 8v6ZM44 11 40 8v6Z' fill='%23fffaf0'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+/* Seat map */
+.seat {
+  transition: transform 120ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+.seat:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+/* ───────── Landing motion ───────── */
+
+/* Entrance animations wait for the intro on a first visit; returning visitors (data-intro="seen") get none. */
+:root { --d: 0s; }
+html:not([data-intro="seen"]) { --d: 2.1s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d) + var(--rd, 0s));
+}
+
+/* Scroll-linked parallax (variables come from <ScrollScene/>) */
+.plx {
+  transform: translate3d(calc(var(--so, 0) * var(--x, 0px)), calc(var(--so, 0) * var(--y, 0px)), 0) scale(calc(1 + var(--so, 0) * var(--s, 0)));
+  will-change: transform;
+}
+.plx-fade { opacity: calc(1 - var(--so, 0) * 1.6); }
+
+/* Hero bus: drives in, then idles with a slow float */
+@keyframes bus-in {
+  from { opacity: 0; transform: translate3d(16%, 0, 0) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -9px, 0); }
+}
+.bus-enter { animation: bus-in 1.4s cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--d) + 0.15s); }
+.bus-float { animation: float 6.5s ease-in-out infinite; animation-delay: calc(var(--d) + 1.6s); }
+
+/* Speed streaks trailing the bus */
+@keyframes streak {
+  0%   { transform: translate3d(60px, 0, 0); opacity: 0; }
+  25%  { opacity: 0.85; }
+  100% { transform: translate3d(-170px, 0, 0); opacity: 0; }
+}
+.streak { animation: streak 2.4s linear infinite; }
+
+/* Hero sun: a warm disc behind the bus, with a woven lattice woven into it and a soft halo */
+.sun {
+  position: relative;
+  background: radial-gradient(circle at 50% 38%, #fff4d6 0%, var(--color-gold-300) 24%, var(--color-gold-500) 48%, #d9680f 72%, var(--color-crimson-600) 100%);
+  box-shadow: 0 0 140px 30px rgb(245 185 33 / 0.3), inset 0 0 60px rgb(142 15 24 / 0.35);
+}
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b3121c' stroke-opacity='.7' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(45deg); opacity: 0.55; }
+  50%      { transform: translate3d(0, -12px, 0) rotate(45deg); opacity: 0.95; }
+}
+.float-diamond { animation: drift 5s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 70s linear infinite; }
+svg.spin-slow { animation-duration: 28s; }
+
+/* ───────── Glowing bus with blinking headlights (<GlowBus/>) ───────── */
+
+/* soft gold aura behind the bus; it breathes very slowly */
+@keyframes aura {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.62; }
+}
+.glow-bus__aura {
+  position: absolute;
+  inset: -14% -6% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(245 185 33 / 0.55), rgb(212 32 43 / 0.25) 55%, transparent 78%);
+  filter: blur(34px);
+  animation: aura 6s ease-in-out infinite;
+}
+
+/* the two headlights blink together: two quick flashes, then a pause, repeat */
+@keyframes blink {
+  0%, 30%   { opacity: 1; }
+  33%, 45%  { opacity: 0.06; }
+  48%, 60%  { opacity: 1; }
+  63%, 72%  { opacity: 0.06; }
+  75%, 100% { opacity: 1; }
+}
+.glow-bus__lamp {
+  position: absolute;
+  width: 8.5%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 12%, rgb(255 238 178 / 0.95) 26%, rgb(245 185 33 / 0.5) 50%, transparent 72%);
+  filter: blur(1.2px);
+  animation: blink 1.6s steps(1, end) infinite;
+}
+/* centres: corner lamp (8.6 %, 78.2 %), main lamp (24.7 %, 79.6 %); height of a square lamp = width * 1027 / 509 */
+.glow-bus__lamp--corner { left: calc(8.6% - 4.25%); top: calc(78.2% - 8.6%); width: 7.5%; }
+.glow-bus__lamp--main   { left: calc(24.7% - 4.25%); top: calc(79.6% - 8.6%); }
+
+/* a page that ends in a full-bleed section (the landing's call to action) sits directly on the footer: no cream gap */
+main:has(.flush-footer) + footer { margin-top: 0; }
+
+/* Stops ticker */
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+.marquee-track { width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Reveal on scroll — only hidden when scripting works and motion is allowed */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .reveal[data-in] { opacity: 1; transform: none; }
+}
+
+/* The route: the bus drives along it as the section scrolls past */
+.route-bus { left: calc(var(--k, 0.5) * (100% - 8.5rem)); }
+
+/* ───────── Logo intro ───────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: intro-failsafe 0.4s 5.5s forwards; /* if scripting never starts, still get out of the way */
+}
+html[data-intro="seen"] .intro { display: none; }
+html:has(.intro[data-phase="show"]) { overflow: hidden; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+
+.intro-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  /* flat colour + the same lattice as the hero; no per-panel gradients, so the two halves meet without a seam */
+  background-color: var(--color-crimson-800);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f5b921' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3Cg fill='%23f5b921' fill-opacity='.16'%3E%3Ccircle cx='28' cy='28' r='2'/%3E%3Crect x='0' y='0' width='4' height='4'/%3E%3Crect x='52' y='0' width='4' height='4'/%3E%3Crect x='0' y='52' width='4' height='4'/%3E%3Crect x='52' y='52' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.intro-top { top: 0; }
+.intro-bottom { bottom: 0; }
+.intro[data-phase="leaving"] .intro-top { transform: translate3d(0, -101%, 0); }
+.intro[data-phase="leaving"] .intro-bottom { transform: translate3d(0, 101%, 0); }
+
+.intro-core { position: relative; transition: opacity 0.4s ease, transform 0.6s ease; }
+.intro[data-phase="leaving"] .intro-core { opacity: 0; transform: scale(1.1); }
+
+@keyframes intro-ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.intro-ring-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-ring-draw 1.7s cubic-bezier(0.5, 0, 0.2, 1) 0.15s forwards; transform-origin: 50% 50%; transform: rotate(-90deg); }
+
+@keyframes intro-logo {
+  0%   { opacity: 0; transform: scale(0.55) rotate(-10deg); filter: blur(10px); }
+  55%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+}
+.intro-logo { animation: intro-logo 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) 0.1s both; }
+
+@keyframes intro-glow {
+  0%   { opacity: 0; transform: scale(0.6); }
+  60%  { opacity: 0.9; }
+  100% { opacity: 0.55; transform: scale(1.15); }
+}
+.intro-glow { background: radial-gradient(circle, rgb(245 185 33 / 0.55), transparent 65%); animation: intro-glow 1.8s ease-out 0.2s both; }
+
+@keyframes intro-word {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); letter-spacing: 0.25em; }
+  to   { opacity: 1; transform: none; }
+}
+.intro-word { animation: intro-word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both; }
+
+@keyframes intro-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro-bar { animation: intro-bar 1.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root, html:not([data-intro="seen"]) { --d: 0s; }
+  .marquee-track { animation: none !important; }
+}

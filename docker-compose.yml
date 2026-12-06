@@ -1,0 +1,49 @@
+# Local infrastructure for Babadok Express. Dev credentials only.
+name: babadok   # own compose project: containers and volumes never mix with other stacks that live in a folder called WebApps
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: babadok
+      POSTGRES_PASSWORD: babadok_dev
+      POSTGRES_DB: babadok
+    ports: ["127.0.0.1:5436:5432"]   # 5436 (not 5432) so it can sit beside other local Postgres containers
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Schema is applied by the API's migration runner (db/migrations/*.sql) — or `pnpm db:migrate` — not by the container.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U babadok"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Ex = publish expired-key events so seat locks releasing is pushed to clients (see seats/seat-expiry.listener.ts)
+    command: ["redis-server", "--appendonly", "yes", "--notify-keyspace-events", "Ex"]
+    ports: ["127.0.0.1:6382:6379"]   # 6382 (not 6379) to avoid clashing with other local Redis containers
+    volumes: [redisdata:/data]
+
+  # S3-compatible object store for DEV (passport photos). Production uses real private S3 / any S3-compatible service.
+  # (MinIO stopped publishing free container images, so dev uses Adobe's S3Mock; the API only needs the S3 protocol.)
+  s3:
+    image: adobe/s3mock:latest
+    restart: unless-stopped
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: babadok-passports
+      COM_ADOBE_TESTING_S3MOCK_STORE_RETAIN_FILES_ON_EXIT: "true"
+    ports: ["127.0.0.1:9001:9090"]
+    volumes: [s3data:/s3mock]
+
+  # Catches every email the comms worker sends in DEV (nothing leaves the machine).
+  # Point the API at it with SMTP_URL=smtp://localhost:1028, then read the mail at http://localhost:8028
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:1028:1025", "127.0.0.1:8028:8025"]   # off the defaults so it can sit beside other projects' Mailpit
+
+volumes:
+  pgdata:
+  redisdata:
+  s3data:
